@@ -193,6 +193,17 @@ const conceptShowcases = [
     frameBg: "#F6F2E9",
     demoHref: "/demos/carta-dispatch",
   },
+  {
+    slug: "kinetix-biomechanics",
+    subtitle: "KINETIX Clinical Lab · Pune & Mumbai · 2026",
+    title: "Sports Physio & Biomechanics Lab",
+    description:
+      "Explore an obsidian-and-volt sports physiotherapy flagship featuring live force-plate telemetry UI, a 30-second protocol matcher, diagnostic modalities, and Pitch Mode.",
+    tags: ["Biomechanics UI", "Protocol Matcher", "Lab Booking", "Pitch Mode"],
+    preview: "/previews/kinetix-biomechanics.png",
+    frameBg: "#0C0E10",
+    demoHref: "/demos/kinetix-biomechanics",
+  },
 ];
 
 function ProjectCard({ project, index }: { project: (typeof projects)[0]; index: number }) {

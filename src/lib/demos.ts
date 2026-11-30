@@ -81,6 +81,15 @@ export const DESIGN_DEMOS: DesignDemo[] = [
     badge: "Concept Design",
     frameBackground: "#F6F2E9",
   },
+  {
+    slug: "kinetix-biomechanics",
+    title: "KINETIX Biomechanics Lab",
+    subtitle: "Sports Physiotherapy & Force-Plate Lab · Pune & Mumbai",
+    htmlPath: "/designs/kinetix-biomechanics.html",
+    caseStudyPath: "/work/kinetix-biomechanics",
+    badge: "Concept Design",
+    frameBackground: "#0C0E10",
+  },
 ];
 
 export function getDesignDemo(slug: string): DesignDemo | null {

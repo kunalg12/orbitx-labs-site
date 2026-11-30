@@ -1,0 +1,25 @@
+{
+  "slug": "kinetix-biomechanics",
+  "title": "KINETIX Biomechanics Lab",
+  "category": "Web Platform",
+  "year": 2026,
+  "client": "KINETIX Clinical Lab · Baner, Pune & Worli, Mumbai",
+  "heroImage": "/previews/kinetix-biomechanics.png",
+  "thumbnailImage": "/previews/kinetix-biomechanics.png",
+  "emoji": "🦴",
+  "color": "#0C0E10",
+  "accentColor": "#C8F53B",
+  "tags": ["Sports Physio UI", "Protocol Matcher", "Biomechanics", "Concept"],
+  "badge": "Live Design",
+  "description": "A clinical obsidian-and-volt sports physiotherapy and biomechanics lab concept for KINETIX in Baner, Pune & Worli, Mumbai — featuring live diagnostic telemetry visuals, a 30-second Goal & Body Region protocol matcher, lab modalities filter, assessment booking with WhatsApp dispatch, and Pitch Mode.",
+  "challenge": "Sports physiotherapy clinics often present clinical assessment protocols and force-plate diagnostics as dense medical text, making athletes unsure which evaluation package fits their injury or performance goal.",
+  "solution": "Built an interactive clinical lab interface pairing Space Grotesk, Plus Jakarta Sans, and JetBrains Mono with a live force-symmetry telemetry hero card, a Goal × Body-Region protocol matcher, filterable diagnostic modalities, transparent plan pricing with WhatsApp booking, and Pitch Mode.",
+  "outcomes": [
+    { "metric": "30 sec", "label": "Interactive protocol matcher" },
+    { "metric": "Live", "label": "Force-symmetry telemetry UI" },
+    { "metric": "2 Labs", "label": "Baner Pune & Worli Mumbai" }
+  ],
+  "tech": ["HTML5", "CSS Grid", "Space Grotesk", "JetBrains Mono", "Interactive JS"],
+  "demoUrl": "/demos/kinetix-biomechanics",
+  "featured": true
+}

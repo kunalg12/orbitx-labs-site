@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINETIX — Sports Physiotherapy, Biomechanics &amp; Performance Lab | Pune &amp; Mumbai</title>
+  <meta name="description" content="Evidence-led sports physiotherapy, force-plate diagnostics, and strength longevity coaching in Baner, Pune and Worli, Mumbai." />
+
+  <!-- Google Fonts: Kinetic Display + Precision Sans + Telemetry Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-obsidian: #0C0E10;
+      --bg-graphite: #14171B;
+      --bg-panel: #1B1F24;
+      --bg-bone: #F3F4F1;
+      --bg-bone-card: #FFFFFF;
+      --ink-light: #F3F4F1;
+      --ink-muted-dark: #9AA2AE;
+      --ink-dark: #111316;
+      --ink-secondary: #525A66;
+      --volt: #C8F53B;
+      --volt-hover: #B6E327;
+      --volt-ink: #0C0E10;
+      --border-dark: rgba(243, 244, 241, 0.12);
+      --border-light: rgba(17, 19, 22, 0.12);
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --ease-kinetic: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: var(--bg-obsidian);
+      color: var(--ink-light);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 3.25rem);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .display-heading {
+      font-family: var(--font-display);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s var(--ease-kinetic), transform 0.75s var(--ease-kinetic);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navigation */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(12, 14, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink-light);
+    }
+
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--volt);
+      color: var(--volt-ink);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted-dark);
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink-light);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* OrbitX Labs Pitch Mode Pill */
+    .pitch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.46rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-dark);
+      background: var(--bg-panel);
+      color: var(--ink-light);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-kinetic);
+    }
+
+    .pitch-pill:hover {
+      border-color: var(--volt);
+    }
+
+    .pitch-pill.active {
+      background: var(--volt);
+      border-color: var(--volt);
+      color: var(--volt-ink);
+      font-weight: 600;
+    }
+
+    .pitch-indicator {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--volt);
+    }
+
+    .pitch-pill.active .pitch-indicator {
+      background: var(--volt-ink);
+    }
+
+    .btn-volt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      background: var(--volt);
+      color: var(--volt-ink);
+      border: 1px solid var(--volt);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.22s var(--ease-kinetic);
+    }
+
+    .btn-volt:hover {
+      background: var(--volt-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      background: transparent;
+      color: var(--ink-light);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink-light);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    /* Pitch Mode Inline Callouts */
+    .pitch-callout {
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.34rem 0.72rem;
+      border-radius: var(--radius-pill);
+      background: var(--volt);
+      color: var(--volt-ink);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      width: fit-content;
+    }
+
+    body.pitch-mode-on .pitch-callout {
+      display: inline-flex;
+    }
+
+    body.pitch-mode-on .pitch-target {
+      outline: 1.5px dashed var(--volt);
+      outline-offset: 8px;
+      border-radius: var(--radius-md);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: clamp(3rem, 6.5vw, 5.75rem) 0 clamp(3.5rem, 7vw, 6rem);
+      background:
+        radial-gradient(circle at 82% 22%, rgba(200, 245, 59, 0.11), transparent 42%),
+        linear-gradient(to bottom, #0C0E10, #111418);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      color: var(--ink-muted-dark);
+      margin-bottom: 1.4rem;
+    }
+
+    .status-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--volt);
+      box-shadow: 0 0 10px var(--volt);
+    }
+
+    .hero-title {
+      font-size: clamp(2.65rem, 5.6vw, 4.75rem);
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-title span {
+      color: var(--volt);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.25vw, 1.12rem);
+      color: var(--ink-muted-dark);
+      max-width: 54ch;
+      margin-bottom: 2.15rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: var(--ink-light);
+    }
+
+    .stat-caption {
+      font-size: 0.78rem;
+      color: var(--ink-muted-dark);
+    }
+
+    /* Interactive Biomechanical Telemetry Card (Hero Right) */
+    .telemetry-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+      position: relative;
+      box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.65);
+    }
+
+    .telemetry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .svg-lab-visual {
+      background: #101316;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .metric-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .bar-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .bar-track {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--volt);
+      border-radius: var(--radius-pill);
+      transition: width 0.6s var(--ease-kinetic);
+    }
+
+    /* Section 02: Interactive Clinical & Performance Diagnostic Matcher (Light Bone Surface) */
+    .light-section {
+      background: var(--bg-bone);
+      color: var(--ink-dark);
+      padding: clamp(4rem, 8vw, 6.75rem) 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .light-section .mono {
+      color: var(--ink-secondary);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      max-width: 18ch;
+    }
+
+    .matcher-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .matcher-controls, .matcher-result {
+      background: var(--bg-bone-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+    }
+
+    .step-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .choice-btn {
+      padding: 0.85rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-bone);
+      color: var(--ink-dark);
+      text-align: left;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--ink-dark);
+    }
+
+    .choice-btn.active {
+      background: var(--bg-obsidian);
+      border-color: var(--bg-obsidian);
+      color: var(--volt);
+    }
+
+    .matcher-result {
+      background: var(--bg-obsidian);
+      color: var(--ink-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .protocol-phases {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin: 1.4rem 0;
+    }
+
+    .p-stage {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+    }
+
+    /* Section 03: Filterable Lab Modalities & Specialists */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .f-pill {
+      padding: 0.52rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-light);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .f-pill:hover {
+      border-color: var(--ink-dark);
+      color: var(--ink-dark);
+    }
+
+    .f-pill.active {
+      background: var(--ink-dark);
+      border-color: var(--ink-dark);
+      color: var(--ink-light);
+    }
+
+    .modalities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .mod-card {
+      background: var(--bg-bone-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.28s var(--ease-kinetic), box-shadow 0.28s var(--ease-kinetic);
+    }
+
+    .mod-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -20px rgba(17, 19, 22, 0.16);
+    }
+
+    .mod-badge {
+      display: inline-block;
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-bone);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+
+    .mod-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+
+    .mod-desc {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      margin-bottom: 1.35rem;
+    }
+
+    .mod-meta {
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    /* Section 04: Assessment & Membership Configurator + WhatsApp Booking */
+    .booking-section {
+      background: var(--bg-obsidian);
+      color: var(--ink-light);
+      padding: clamp(4rem, 8vw, 6.75rem) 0;
+    }
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    .plan-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .plan-card {
+      padding: 1.15rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      text-align: left;
+      color: var(--ink-light);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .plan-card:hover {
+      border-color: rgba(200, 245, 59, 0.55);
+    }
+
+    .plan-card.active {
+      border-color: var(--volt);
+      background: rgba(200, 245, 59, 0.08);
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .dark-input {
+      width: 100%;
+      padding: 0.78rem 0.95rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      color: var(--ink-light);
+      font-size: 0.88rem;
+    }
+
+    .dark-input::placeholder {
+      color: var(--ink-muted-dark);
+    }
+
+    .summary-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 1.85rem;
+      position: sticky;
+      top: 94px;
+    }
+
+    .price-hero {
+      font-family: var(--font-display);
+      font-size: 2.65rem;
+      font-weight: 700;
+      color: var(--volt);
+      line-height: 1.1;
+      margin: 0.35rem 0 0.75rem;
+    }
+
+    .summary-lines {
+      margin: 1.25rem 0;
+      padding: 1rem 0;
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+    }
+
+    .s-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #08090B;
+      border-top: 1px solid var(--border-dark);
+      padding: 2.5rem 0 4.5rem;
+      color: var(--ink-muted-dark);
+      font-size: 0.84rem;
+    }
+
+    /* OrbitX Labs Client Pitch Drawer */
+    .pitch-drawer {
+      position: fixed;
+      bottom: 1.2rem;
+      right: 1.2rem;
+      left: 1.2rem;
+      max-width: 670px;
+      margin-left: auto;
+      background: #121519;
+      color: var(--ink-light);
+      border: 1px solid var(--volt);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.35rem;
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.75);
+      z-index: 120;
+      display: none;
+    }
+
+    body.pitch-mode-on .pitch-drawer {
+      display: block;
+    }
+
+    .pitch-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.65rem 0 0.85rem;
+    }
+
+    .pt-btn {
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-dark);
+      background: transparent;
+      color: var(--ink-muted-dark);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      cursor: pointer;
+    }
+
+    .pt-btn.active {
+      background: var(--volt);
+      border-color: var(--volt);
+      color: var(--volt-ink);
+      font-weight: 600;
+    }
+
+    .pitch-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .p-card {
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-dark);
+    }
+
+    .p-card.after {
+      background: rgba(200, 245, 59, 0.08);
+      border-color: rgba(200, 245, 59, 0.45);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .matcher-grid,
+      .config-grid {
+        grid-template-columns: 1fr;
+      }
+      .modalities-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .summary-box {
+        position: static;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+      .modalities-grid,
+      .plan-cards,
+      .choice-grid,
+      .protocol-phases,
+      .input-row,
+      .pitch-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand-logo">
+        <span class="brand-badge">KX</span>
+        <span class="brand-wordmark">KINETIX</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#diagnostic">Protocol Matcher</a></li>
+        <li><a href="#modalities">Lab Modalities</a></li>
+        <li><a href="#booking">Assessments &amp; Plans</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="pitch-pill" id="pitchToggleBtn" aria-pressed="false">
+          <span class="pitch-indicator"></span>
+          <span id="pitchBtnText">Pitch Mode: OFF</span>
+        </button>
+        <a href="#booking" class="btn-volt">Book Lab Assessment</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal pitch-target">
+        <div class="pitch-callout">01 / CLINICAL AUTHORITY &mdash; Replaces noisy gym discounts with medical-grade precision</div>
+        <div class="status-pill">
+          <span class="status-pulse"></span>
+          <span class="mono">BANER, PUNE &bull; WORLI, MUMBAI &bull; FORCE-PLATE LABS OPEN</span>
+        </div>
+
+        <h1 class="display-heading hero-title">
+          Rebuild pain-free strength with <span>measured biomechanics.</span>
+        </h1>
+        <p class="hero-sub">
+          KINETIX unites doctor-led sports physiotherapy, dual force-plate gait diagnostics, and individualized strength programming for runners, founders, and active adults.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#diagnostic" class="btn-volt">Run 30-Second Protocol Matcher &rarr;</a>
+          <a href="#modalities" class="btn-ghost">Explore Lab Diagnostics</a>
+        </div>
+
+        <div class="telemetry-strip">
+          <div>
+            <div class="stat-num">1,400+</div>
+            <div class="stat-caption">Athletes &amp; Desk Professionals Rehabilitated</div>
+          </div>
+          <div>
+            <div class="stat-num">94%</div>
+            <div class="stat-caption">Pain-Free Return Within 8 Weeks</div>
+          </div>
+          <div>
+            <div class="stat-num">1:1</div>
+            <div class="stat-caption">60-Min Physio + S&amp;C Supervision</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Live Telemetry Preview Card -->
+      <div class="telemetry-card reveal">
+        <div class="telemetry-header">
+          <div>
+            <span class="mono" style="color:var(--volt);">LIVE DIAGNOSTIC TELEMETRY</span>
+            <div style="font-family:var(--font-display);font-weight:600;font-size:1.1rem;margin-top:0.15rem;">Vald ForceDecks &amp; VO2 Profile</div>
+          </div>
+          <span class="mono" style="color:var(--ink-muted-dark);">ID #KX-409</span>
+        </div>
+
+        <div class="svg-lab-visual">
+          <svg viewBox="0 0 460 150" width="100%" height="145" xmlns="http://www.w3.org/2000/svg" aria-label="Asymmetry recovery curve">
+            <line x1="0" y1="30" x2="460" y2="30" stroke="rgba(255,255,255,0.06)" />
+            <line x1="0" y1="75" x2="460" y2="75" stroke="rgba(255,255,255,0.06)" />
+            <line x1="0" y1="120" x2="460" y2="120" stroke="rgba(255,255,255,0.06)" />
+            <path d="M 15 118 Q 110 105, 195 74 T 445 24" fill="none" stroke="#C8F53B" stroke-width="3" />
+            <path d="M 15 128 Q 125 122, 220 96 T 445 56" fill="none" stroke="rgba(243,244,241,0.32)" stroke-width="2" stroke-dasharray="5 5" />
+            <circle cx="195" cy="74" r="5" fill="#C8F53B" />
+            <circle cx="445" cy="24" r="6" fill="#C8F53B" />
+            <text x="16" y="20" fill="#9AA2AE" font-family="monospace" font-size="10">LEFT / RIGHT PEAK FORCE SYMMETRY (+28% OVER 8 WKS)</text>
+          </svg>
+        </div>
+
+        <div class="metric-bars">
+          <div>
+            <div class="bar-row-top">
+              <span>L/R LIMB SYMMETRY INDEX</span>
+              <span style="color:var(--volt);">97.4% OPTIMAL</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:97%;"></div></div>
+          </div>
+          <div>
+            <div class="bar-row-top">
+              <span>HIP &amp; THORACIC MOBILITY SCORE</span>
+              <span style="color:var(--volt);">89 / 100</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:89%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 02: Interactive Clinical & Performance Protocol Matcher -->
+  <section class="light-section" id="diagnostic">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="pitch-callout">02 / INTERACTIVE SELF-TRIAGE &mdash; Converts hesitant visitors into qualified assessment leads</div>
+          <span class="mono">Diagnostic Triage Engine</span>
+          <h2 class="display-heading section-title" style="margin-top:0.45rem;">Match your body to a clinical roadmap</h2>
+        </div>
+        <p style="max-width:44ch;color:var(--ink-secondary);font-size:0.94rem;">
+          Select your primary objective and focus area to preview the exact 3-stage rehabilitation or performance block our clinicians prescribe.
+        </p>
+      </div>
+
+      <div class="matcher-grid reveal pitch-target">
+        <div class="matcher-controls">
+          <span class="step-label">Step 01 &bull; Select Primary Objective</span>
+          <div class="choice-grid" id="goalChoices">
+            <button type="button" class="choice-btn active" data-goal="rehab">Injury Rehab &amp; Pain Relief</button>
+            <button type="button" class="choice-btn" data-goal="strength">Strength &amp; Longevity</button>
+            <button type="button" class="choice-btn" data-goal="endurance">Marathon &amp; Hybrid Prep</button>
+            <button type="button" class="choice-btn" data-goal="desk">Desk Posture &amp; Mobility</button>
+          </div>
+
+          <span class="step-label">Step 02 &bull; Primary Focus Area</span>
+          <div class="choice-grid" id="regionChoices" style="margin-bottom:0;">
+            <button type="button" class="choice-btn active" data-region="knee">Knee / ACL / Patellar</button>
+            <button type="button" class="choice-btn" data-region="spine">Lower Back &amp; Cervical Spine</button>
+            <button type="button" class="choice-btn" data-region="shoulder">Shoulder &amp; Rotator Cuff</button>
+            <button type="button" class="choice-btn" data-region="metabolic">Full-Body VO2 &amp; Power</button>
+          </div>
+        </div>
+
+        <div class="matcher-result" id="matcherOutput">
+          <!-- Updated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 03: Filterable Lab Modalities -->
+  <section class="light-section" id="modalities" style="background:#EAECE7;">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="mono">Integrated Clinical &amp; Training Floor</span>
+          <h2 class="display-heading section-title" style="margin-top:0.45rem;">Lab diagnostics &amp; coaching</h2>
+        </div>
+
+        <div class="filter-pills" role="tablist">
+          <button type="button" class="f-pill active" data-mod="all">All Specialties (6)</button>
+          <button type="button" class="f-pill" data-mod="physio">Sports Physiotherapy</button>
+          <button type="button" class="f-pill" data-mod="strength">Strength &amp; Conditioning</button>
+          <button type="button" class="f-pill" data-mod="testing">Biomechanical Testing</button>
+        </div>
+      </div>
+
+      <div class="modalities-grid reveal" id="modalitiesGrid">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 04: Assessment & Membership Configurator + WhatsApp Handoff -->
+  <section class="booking-section" id="booking">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="pitch-callout">03 / TRANSPARENT PRICING &amp; WHATSAPP BOOKING &mdash; Eliminates awkward price inquiries</div>
+          <span class="mono" style="color:var(--volt);">Direct Lab Scheduling</span>
+          <h2 class="display-heading section-title" style="margin-top:0.45rem;color:var(--ink-light);">Configure your assessment or block</h2>
+        </div>
+        <p style="max-width:44ch;color:var(--ink-muted-dark);font-size:0.92rem;">
+          Start with a 60-minute baseline biomechanical assessment or lock in a multi-week supervised rehab &amp; strength block at Baner or Worli.
+        </p>
+      </div>
+
+      <div class="config-grid reveal pitch-target">
+        <div>
+          <span class="step-label" style="color:var(--ink-muted-dark);">1. Choose Program Tier</span>
+          <div class="plan-cards" id="planCards">
+            <button type="button" class="plan-card active" data-name="Baseline Lab Assessment" data-price="3500" data-cadence="Single 60-Min Diagnostic" data-desc="Full force-plate asymmetry scan, joint mobility screen, and written 4-week corrective plan.">
+              <div class="mono" style="color:var(--volt);margin-bottom:0.35rem;">DIAGNOSTIC</div>
+              <div style="font-family:var(--font-display);font-weight:700;font-size:1.05rem;">Baseline Lab Scan</div>
+              <div style="font-family:var(--font-mono);font-size:0.85rem;margin-top:0.4rem;">&#8377;3,500</div>
+            </button>
+
+            <button type="button" class="plan-card" data-name="8-Week Return-to-Sport Rehab" data-price="28000" data-cadence="16 Supervised 1:1 Sessions" data-desc="Twice-weekly clinical physiotherapy + progressive load rehab with bi-weekly force-plate re-tests.">
+              <div class="mono" style="color:var(--volt);margin-bottom:0.35rem;">MOST POPULAR</div>
+              <div style="font-family:var(--font-display);font-weight:700;font-size:1.05rem;">8-Week Rehab Block</div>
+              <div style="font-family:var(--font-mono);font-size:0.85rem;margin-top:0.4rem;">&#8377;28,000</div>
+            </button>
+
+            <button type="button" class="plan-card" data-name="Quarterly Longevity & S&C" data-price="42000" data-cadence="36 Coached Sessions + VO2" data-desc="3x/week semi-private strength coaching, VO2 metabolic profiling, and contrast recovery access.">
+              <div class="mono" style="color:var(--volt);margin-bottom:0.35rem;">PERFORMANCE</div>
+              <div style="font-family:var(--font-display);font-weight:700;font-size:1.05rem;">12-Week S&amp;C Club</div>
+              <div style="font-family:var(--font-mono);font-size:0.85rem;margin-top:0.4rem;">&#8377;42,000</div>
+            </button>
+          </div>
+
+          <span class="step-label" style="color:var(--ink-muted-dark);">2. Lab Location &amp; Athlete Details</span>
+          <div class="input-row">
+            <select class="dark-input" id="labCenterSelect" aria-label="Select Lab Location">
+              <option value="Baner High Street Lab, Pune">Baner High Street Lab, Pune</option>
+              <option value="Worli Seaface Lab, Mumbai">Worli Seaface Lab, Mumbai</option>
+            </select>
+            <input type="text" class="dark-input" id="preferredSlotInput" placeholder="Preferred Day / Time (e.g., Sat 10 AM)" />
+          </div>
+          <input type="text" class="dark-input" id="athleteNameInput" placeholder="Your Name &amp; Sport / Injury Note (e.g., Aditya • Half-Marathon Runner)" />
+        </div>
+
+        <aside class="summary-box">
+          <span class="mono" style="color:var(--ink-muted-dark);">Selected Lab Pass</span>
+          <div class="price-hero" id="selectedPrice">&#8377;3,500</div>
+          <p style="font-size:0.86rem;color:var(--ink-muted-dark);" id="selectedDesc">
+            Full force-plate asymmetry scan, joint mobility screen, and written 4-week corrective plan.
+          </p>
+
+          <div class="summary-lines">
+            <div class="s-line">
+              <span style="color:var(--ink-muted-dark);">Program</span>
+              <strong id="sumProgram">Baseline Lab Assessment</strong>
+            </div>
+            <div class="s-line">
+              <span style="color:var(--ink-muted-dark);">Format</span>
+              <span class="mono" id="sumCadence">Single 60-Min Diagnostic</span>
+            </div>
+            <div class="s-line">
+              <span style="color:var(--ink-muted-dark);">Matched Focus</span>
+              <span class="mono" id="sumMatched">Injury Rehab &bull; Knee</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn-volt" style="width:100%;" id="bookWhatsappBtn">
+            Confirm Slot on WhatsApp &rarr;
+          </button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+      <div>
+        <strong style="font-family:var(--font-display);color:var(--ink-light);letter-spacing:0.04em;">KINETIX LABS</strong>
+        <span style="margin-left:0.65rem;">Baner, Pune &bull; Worli, Mumbai &bull; IAP Registered Sports Physios</span>
+      </div>
+      <div class="mono">
+        Flagship Vertical Prototype by <strong style="color:var(--volt);">OrbitX Labs</strong>
+      </div>
+    </div>
+  </footer>
+
+  <!-- OrbitX Labs Client Pitch Mode HUD -->
+  <aside class="pitch-drawer" aria-label="OrbitX Labs Client Pitch Walkthrough">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="mono" style="color:var(--volt);">ORBITX LABS &bull; CLIENT PITCH WALKTHROUGH</span>
+      <button type="button" id="closePitchBtn" style="background:none;border:none;color:var(--ink-muted-dark);font-family:var(--font-mono);font-size:0.7rem;cursor:pointer;">[HIDE &times;]</button>
+    </div>
+
+    <div class="pitch-tabs" id="pitchTabs">
+      <button type="button" class="pt-btn active" data-pidx="0">1. Clinical Authority</button>
+      <button type="button" class="pt-btn" data-pidx="1">2. Diagnostic Matcher</button>
+      <button type="button" class="pt-btn" data-pidx="2">3. Pass Configurator</button>
+    </div>
+
+    <div class="pitch-cards" id="pitchCards">
+      <!-- Populated via JS -->
+    </div>
+  </aside>
+
+  <script>
+    // 1. Diagnostic Protocol Matcher Logic
+    const PROTOCOLS = {
+      rehab: {
+        title: "Clinical Load-Progression & Pain Resolution",
+        lead: "Dr. Rohan Deshmukh (MPT Sports) • 60-Min 1:1 Assessment",
+        p1: "01. Force-Plate & Joint Screen",
+        p2: "02. Isometric Pain Modulation",
+        p3: "03. Eccentric Return-to-Load",
+        note: "Eliminates guesswork by measuring left-vs-right force deficits before clearing you for running or heavy lifts."
+      },
+      strength: {
+        title: "Hypertrophy, Tendon Stiffness & Longevity Block",
+        lead: "Kabir Malhotra (CSCS) • Individualized 12-Week Cycle",
+        p1: "01. DEXA & Movement Audit",
+        p2: "02. Compound Strength Progression",
+        p3: "03. Power & Zone-2 Conditioning",
+        note: "Combines barbell strength, rotational core stability, and aerobic base work without joint wear-and-tear."
+      },
+      endurance: {
+        title: "Marathon Gait Efficiency & VO2 Threshold Lab",
+        lead: "Dr. Ananya Nair (Sports Biomechanist)",
+        p1: "01. High-Speed Gait & Cadence",
+        p2: "02. Calf/Soleus Capacity Build",
+        p3: "03. Race-Pace Lactate Threshold",
+        note: "Built for Pune/Mumbai half- and full-marathoners seeking faster splits with zero shin-splint or IT-band flare-ups."
+      },
+      desk: {
+        title: "Executive Spine Decompression & Thoracic Reset",
+        lead: "Dr. Rohan Deshmukh • Twice-Weekly Mobility & Strength",
+        p1: "01. Cervical & Hip Flexor Audit",
+        p2: "02. Scapular & Posterior Chain",
+        p3: "03. Sustainable Daily Ergonomics",
+        note: "Reverses 10-hour laptop stiffness by strengthening deep spinal stabilizers rather than relying on temporary passive massage."
+      }
+    };
+
+    const REGION_LABELS = {
+      knee: "Knee / ACL",
+      spine: "Lower Back & Spine",
+      shoulder: "Shoulder & Rotator",
+      metabolic: "Full-Body VO2 & Power"
+    };
+
+    let selectedGoal = "rehab";
+    let selectedRegion = "knee";
+
+    function renderProtocol() {
+      const p = PROTOCOLS[selectedGoal];
+      const regionName = REGION_LABELS[selectedRegion];
+      document.getElementById("matcherOutput").innerHTML = `
+        <div>
+          <span class="mono" style="color:var(--volt);">RECOMMENDED PROTOCOL &bull; ${regionName.toUpperCase()}</span>
+          <h3 class="display-heading" style="font-size:1.75rem;margin:0.5rem 0 0.45rem;">${p.title}</h3>
+          <div style="font-size:0.84rem;color:var(--ink-muted-dark);">${p.lead}</div>
+
+          <div class="protocol-phases">
+            <div class="p-stage">
+              <div class="mono" style="color:var(--volt);font-size:0.62rem;margin-bottom:0.25rem;">WEEKS 1&ndash;2</div>
+              <div style="font-size:0.8rem;font-weight:600;">${p.p1}</div>
+            </div>
+            <div class="p-stage">
+              <div class="mono" style="color:var(--volt);font-size:0.62rem;margin-bottom:0.25rem;">WEEKS 3&ndash;5</div>
+              <div style="font-size:0.8rem;font-weight:600;">${p.p2}</div>
+            </div>
+            <div class="p-stage">
+              <div class="mono" style="color:var(--volt);font-size:0.62rem;margin-bottom:0.25rem;">WEEKS 6&ndash;8</div>
+              <div style="font-size:0.8rem;font-weight:600;">${p.p3}</div>
+            </div>
+          </div>
+
+          <p style="font-size:0.88rem;color:#CBD1DA;margin-bottom:1.5rem;">${p.note}</p>
+        </div>
+
+        <a href="#booking" class="btn-volt" style="width:100%;">Book ${regionName} Assessment &rarr;</a>
+      `;
+      document.getElementById("sumMatched").textContent = `${p.title.split(" ")[0]} • ${regionName}`;
+    }
+
+    document.querySelectorAll("#goalChoices .choice-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#goalChoices .choice-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedGoal = btn.dataset.goal;
+        renderProtocol();
+      });
+    });
+
+    document.querySelectorAll("#regionChoices .choice-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#regionChoices .choice-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedRegion = btn.dataset.region;
+        renderProtocol();
+      });
+    });
+    renderProtocol();
+
+    // 2. Lab Modalities Grid
+    const MODALITIES = [
+      {
+        cat: "physio",
+        badge: "SPORTS PHYSIOTHERAPY",
+        title: "Post-Op ACL & Meniscus Rehab",
+        desc: "Milestone-driven neuromuscular re-education using Vald force plates and blood-flow restriction training.",
+        duration: "60 MIN 1:1",
+        price: "₹2,200 / SESSION"
+      },
+      {
+        cat: "testing",
+        badge: "BIOMECHANICAL TESTING",
+        title: "Dual Force-Plate Jump & Gait Scan",
+        desc: "Quantifies left-right peak landing force, ground contact time, and asymmetry down to 0.1% accuracy.",
+        duration: "45 MIN LAB",
+        price: "₹3,500 / REPORT"
+      },
+      {
+        cat: "strength",
+        badge: "STRENGTH & CONDITIONING",
+        title: "Small-Group Athletic Strength (Max 4)",
+        desc: "Periodized barbell, kettlebell, and sled programming tailored to your injury history and mobility score.",
+        duration: "60 MIN POD",
+        price: "₹14,500 / MONTH"
+      },
+      {
+        cat: "physio",
+        badge: "SPINE & DESK CARE",
+        title: "Cervical & Lumbar McKenzie Clinic",
+        desc: "Targeted manual therapy, dry needling, and deep core stabilization for chronic disc and desk pain.",
+        duration: "50 MIN 1:1",
+        price: "₹2,000 / SESSION"
+      },
+      {
+        cat: "testing",
+        badge: "METABOLIC LAB",
+        title: "VO2 Max & Lactate Threshold Profile",
+        desc: "Breath-by-breath metabolic cart testing to pinpoint exact Zone-2 fat-burn and race heart-rate zones.",
+        duration: "60 MIN TEST",
+        price: "₹4,800 / PROFILE"
+      },
+      {
+        cat: "strength",
+        badge: "RECOVERY SUITE",
+        title: "8°C Cold Plunge & Infrared Contrast",
+        desc: "Guided thermal contrast protocol to accelerate post-long-run CNS recovery and reduce inflammation.",
+        duration: "45 MIN CYCLE",
+        price: "₹1,400 / PASS"
+      }
+    ];
+
+    const modGrid = document.getElementById("modalitiesGrid");
+    function renderModalities(filter = "all") {
+      const list = filter === "all" ? MODALITIES : MODALITIES.filter(m => m.cat === filter);
+      modGrid.innerHTML = list.map(m => `
+        <article class="mod-card">
+          <div>
+            <span class="mod-badge">${m.badge}</span>
+            <h3 class="mod-title">${m.title}</h3>
+            <p class="mod-desc">${m.desc}</p>
+          </div>
+          <div class="mod-meta">
+            <span style="color:var(--ink-secondary);">${m.duration}</span>
+            <strong style="color:var(--ink-dark);">${m.price}</strong>
+          </div>
+        </article>
+      `).join("");
+    }
+    renderModalities();
+
+    document.querySelectorAll(".f-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".f-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        renderModalities(pill.dataset.mod);
+      });
+    });
+
+    // 3. Assessment & Membership Configurator + WhatsApp Booking
+    let activePlan = {
+      name: "Baseline Lab Assessment",
+      price: "3500",
+      cadence: "Single 60-Min Diagnostic",
+      desc: "Full force-plate asymmetry scan, joint mobility screen, and written 4-week corrective plan."
+    };
+
+    document.querySelectorAll("#planCards .plan-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll("#planCards .plan-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        activePlan = {
+          name: card.dataset.name,
+          price: card.dataset.price,
+          cadence: card.dataset.cadence,
+          desc: card.dataset.desc
+        };
+        document.getElementById("selectedPrice").textContent = `₹${Number(activePlan.price).toLocaleString("en-IN")}`;
+        document.getElementById("selectedDesc").textContent = activePlan.desc;
+        document.getElementById("sumProgram").textContent = activePlan.name;
+        document.getElementById("sumCadence").textContent = activePlan.cadence;
+      });
+    });
+
+    document.getElementById("bookWhatsappBtn").addEventListener("click", () => {
+      const center = document.getElementById("labCenterSelect").value;
+      const slot = document.getElementById("preferredSlotInput").value.trim() || "Next Available Morning Slot";
+      const athlete = document.getElementById("athleteNameInput").value.trim() || "Prospective Athlete";
+      const matched = document.getElementById("sumMatched").textContent;
+
+      const msg = [
+        `Hello KINETIX Lab, I'd like to book an appointment:`,
+        `• Name / Note: ${athlete}`,
+        `• Lab Center: ${center}`,
+        `• Selected Pass: ${activePlan.name} (₹${Number(activePlan.price).toLocaleString("en-IN")})`,
+        `• Protocol Focus: ${matched}`,
+        `• Preferred Slot: ${slot}`
+      ].join("\n");
+
+      window.open(`https://wa.me/919822000000?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
+
+    // 4. Scroll Reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // 5. OrbitX Labs Client Pitch Mode Walkthrough
+    const PITCH_STEPS = [
+      {
+        target: null,
+        before: "Generic commercial gym template with loud '50% OFF' banners and stock stock-photo models—looks indistinguishable from a ₹999/month budget gym.",
+        after: "Clinical obsidian-and-volt telemetry visual language immediately commands ₹3,500+ assessment fees and ₹28k+ rehab packages."
+      },
+      {
+        target: "diagnostic",
+        before: "Visitors with knee or back pain leave because they don't know if they need an orthopedic surgeon, a physio, or a personal trainer.",
+        after: "Interactive 30-second Protocol Matcher diagnoses their goal + focus region and prescribes a clear 8-week roadmap on the spot."
+      },
+      {
+        target: "booking",
+        before: "Dead 'Contact Us' forms that take 24 hours to get a callback—by which time the prospect has already booked elsewhere.",
+        after: "Transparent Pass Configurator pre-loads their chosen center, program tier, and injury focus directly into WhatsApp in one tap."
+      }
+    ];
+
+    const pitchCards = document.getElementById("pitchCards");
+    function setPitch(idx) {
+      const s = PITCH_STEPS[idx];
+      pitchCards.innerHTML = `
+        <div class="p-card">
+          <strong class="mono" style="color:var(--ink-muted-dark);display:block;margin-bottom:0.25rem;">BEFORE (TYPICAL CLINIC / GYM SITE)</strong>
+          <span>${s.before}</span>
+        </div>
+        <div class="p-card after">
+          <strong class="mono" style="color:var(--volt);display:block;margin-bottom:0.25rem;">AFTER (ORBITX LABS BUILD)</strong>
+          <span>${s.after}</span>
+        </div>
+      `;
+      if (s.target) {
+        document.getElementById(s.target)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+    setPitch(0);
+
+    document.querySelectorAll(".pt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pt-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        setPitch(Number(btn.dataset.pidx));
+      });
+    });
+
+    const pitchBtn = document.getElementById("pitchToggleBtn");
+    function togglePitchMode(force) {
+      const next = typeof force === "boolean" ? force : !document.body.classList.contains("pitch-mode-on");
+      document.body.classList.toggle("pitch-mode-on", next);
+      pitchBtn.classList.toggle("active", next);
+      pitchBtn.setAttribute("aria-pressed", String(next));
+      document.getElementById("pitchBtnText").textContent = next ? "Pitch Mode: ON" : "Pitch Mode: OFF";
+    }
+
+    pitchBtn.addEventListener("click", () => togglePitchMode());
+    document.getElementById("closePitchBtn").addEventListener("click", () => togglePitchMode(false));
+  </script>
+</body>
+</html>
