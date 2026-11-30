@@ -1,0 +1,25 @@
+{
+  "slug": "aaroha-atelier",
+  "title": "Aaroha Atelier",
+  "category": "Web Platform",
+  "year": 2026,
+  "client": "Aaroha Atelier · Pune & Mumbai",
+  "heroImage": "/previews/aaroha-atelier.png",
+  "thumbnailImage": "/previews/aaroha-atelier.png",
+  "emoji": "🏛️",
+  "color": "#F6F3EE",
+  "accentColor": "#9E5A3C",
+  "tags": ["Architecture UI", "Scope Estimator", "Interactive Archive", "Concept"],
+  "badge": "Live Design",
+  "description": "An editorial architecture and spatial design showcase for Aaroha Atelier in Pune and Mumbai — featuring a filterable works archive with case study modals, an interactive 5-phase practice walkthrough, a live investment scope estimator, and Pitch Mode.",
+  "challenge": "Boutique architecture practices rarely translate the materiality of stone, timber, and natural light onto the web while still giving prospective residential and hospitality clients clarity on scope, timelines, and budgets.",
+  "solution": "Built an architectural editorial experience combining Cormorant Garamond, Plus Jakarta Sans, and JetBrains Mono over warm travertine tones, complete with filterable project case studies, interactive phase breakdowns, a real-time sq.ft. scope & budget estimator with WhatsApp brief export, and an OrbitX Labs Pitch Mode overlay.",
+  "outcomes": [
+    { "metric": "5", "label": "Interactive process phases" },
+    { "metric": "Live", "label": "Sq.ft. scope & budget estimator" },
+    { "metric": "2 Cities", "label": "Pune & Mumbai showcase" }
+  ],
+  "tech": ["HTML5", "CSS Variables", "Cormorant Garamond", "JetBrains Mono", "Interactive JS"],
+  "demoUrl": "/demos/aaroha-atelier",
+  "featured": true
+}

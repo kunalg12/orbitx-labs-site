@@ -5,6 +5,7 @@ export interface DesignDemo {
   htmlPath: string;
   caseStudyPath: string;
   badge: string;
+  frameBackground?: string;
 }
 
 export const DESIGN_DEMOS: DesignDemo[] = [
@@ -15,6 +16,16 @@ export const DESIGN_DEMOS: DesignDemo[] = [
     htmlPath: "/designs/wood-sand-cafe.html",
     caseStudyPath: "/work/wood-sand-cafe",
     badge: "Concept Design",
+    frameBackground: "#F6F1EA",
+  },
+  {
+    slug: "aaroha-atelier",
+    title: "Aaroha Atelier",
+    subtitle: "Architecture & Spatial Design · Pune & Mumbai",
+    htmlPath: "/designs/aaroha-atelier.html",
+    caseStudyPath: "/work/aaroha-atelier",
+    badge: "Concept Design",
+    frameBackground: "#F6F3EE",
   },
 ];
 

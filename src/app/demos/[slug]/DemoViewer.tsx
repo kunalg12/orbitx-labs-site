@@ -205,7 +205,7 @@ export function DemoViewer({ demo }: { demo: DesignDemo }) {
             overflow: "hidden",
             border: isConstrained ? "1px solid var(--color-border-strong)" : "none",
             boxShadow: isConstrained ? "var(--shadow-float)" : "none",
-            background: "#F6F1EA",
+            background: demo.frameBackground ?? "#F6F1EA",
             transition: "width 280ms cubic-bezier(0.25, 1, 0.5, 1), border-radius 280ms ease",
           }}
         >

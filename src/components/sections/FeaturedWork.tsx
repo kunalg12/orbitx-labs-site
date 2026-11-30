@@ -104,6 +104,31 @@ const projects = [
   },
 ];
 
+const conceptShowcases = [
+  {
+    slug: "wood-sand-cafe",
+    subtitle: "Wood & Sand Cafe · Savedi, Ahilyanagar · 2026",
+    title: "Luxury Editorial Cafe Redesign",
+    description:
+      "Explore our live interactive hospitality concept featuring pure-veg and category menu filters, a zero-commission WhatsApp table tray, day-to-night mood switcher, and agency Pitch Mode.",
+    tags: ["Editorial UI", "Interactive Menu", "Table Tray", "Pitch Mode"],
+    preview: "/previews/wood-sand-cafe.png",
+    frameBg: "#F6F1EA",
+    demoHref: "/demos/wood-sand-cafe",
+  },
+  {
+    slug: "aaroha-atelier",
+    subtitle: "Aaroha Atelier · Pune & Mumbai · 2026",
+    title: "Architecture & Spatial Design Studio",
+    description:
+      "Explore an interactive residential architecture showcase with filterable project case studies, a 5-phase practice explorer, a live sq.ft. investment estimator, and Pitch Mode.",
+    tags: ["Architecture UI", "Scope Estimator", "Case Archive", "Pitch Mode"],
+    preview: "/previews/aaroha-atelier.png",
+    frameBg: "#F6F3EE",
+    demoHref: "/demos/aaroha-atelier",
+  },
+];
+
 function ProjectCard({ project, index }: { project: (typeof projects)[0]; index: number }) {
   return (
     <motion.div
@@ -405,165 +430,177 @@ export function FeaturedWork() {
           ))}
         </div>
 
-        {/* Interactive Design Concept Spotlight */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5, ease: [0.25, 1, 0.5, 1] }}
-          className="apple-card concept-spotlight"
+        {/* Interactive Design Concept Spotlights */}
+        <div
           style={{
-            marginTop: "24px",
-            overflow: "hidden",
-            borderRadius: "var(--radius-2xl)",
             display: "grid",
-            gridTemplateColumns: "1.15fr 1fr",
-            alignItems: "stretch",
+            gridTemplateColumns: "repeat(2, 1fr)",
+            gap: "24px",
+            marginTop: "24px",
           }}
+          className="concept-grid"
         >
-          <div
-            style={{
-              position: "relative",
-              minHeight: "260px",
-              background: "#F6F1EA",
-              overflow: "hidden",
-            }}
-          >
-            <Image
-              src="/previews/wood-sand-cafe.png"
-              alt="Wood & Sand Cafe interactive luxury editorial design preview"
-              fill
-              sizes="(max-width: 900px) 100vw, 55vw"
+          {conceptShowcases.map((concept, i) => (
+            <motion.div
+              key={concept.slug}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, delay: i * 0.08, ease: [0.25, 1, 0.5, 1] }}
+              className="apple-card"
               style={{
-                objectFit: "cover",
-                objectPosition: "top center",
-                transition: "transform 400ms ease",
-              }}
-              className="preview-img"
-            />
-            <div
-              style={{
-                position: "absolute",
-                top: "14px",
-                left: "14px",
+                overflow: "hidden",
+                borderRadius: "var(--radius-2xl)",
                 display: "flex",
-                gap: "6px",
+                flexDirection: "column",
               }}
             >
-              <span
+              <div
                 style={{
-                  padding: "4px 10px",
-                  borderRadius: "var(--radius-full)",
-                  background: "rgba(0, 0, 0, 0.65)",
-                  backdropFilter: "blur(12px) saturate(180%)",
-                  fontSize: "11px",
-                  fontWeight: 600,
-                  color: "#FFFFFF",
+                  position: "relative",
+                  height: "220px",
+                  background: concept.frameBg,
+                  overflow: "hidden",
                 }}
               >
-                Design Concept
-              </span>
-              <span
-                style={{
-                  padding: "4px 9px",
-                  borderRadius: "var(--radius-full)",
-                  background: "rgba(52, 199, 89, 0.88)",
-                  backdropFilter: "blur(12px)",
-                  fontSize: "10px",
-                  fontWeight: 700,
-                  color: "#FFFFFF",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "4px",
-                }}
-              >
-                <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#FFF" }} />
-                Interactive
-              </span>
-            </div>
-          </div>
-
-          <div
-            style={{
-              padding: "28px 32px",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-            }}
-          >
-            <div
-              style={{
-                fontSize: "12px",
-                color: "var(--color-text-muted)",
-                fontWeight: 500,
-                marginBottom: "6px",
-              }}
-            >
-              Wood & Sand Cafe · Savedi, Ahilyanagar · 2026
-            </div>
-
-            <h3
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "24px",
-                fontWeight: 700,
-                color: "var(--color-text-primary)",
-                letterSpacing: "-0.02em",
-                marginBottom: "10px",
-                lineHeight: 1.2,
-              }}
-            >
-              Luxury Editorial Cafe Redesign
-            </h3>
-
-            <p
-              style={{
-                fontSize: "14px",
-                color: "var(--color-text-secondary)",
-                lineHeight: 1.6,
-                marginBottom: "20px",
-              }}
-            >
-              Explore our live interactive hospitality concept featuring pure-veg and category menu filters, a zero-commission WhatsApp table tray, day-to-night mood switcher, and agency Pitch Mode.
-            </p>
-
-            <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", marginBottom: "22px" }}>
-              {["Editorial UI", "Interactive Menu", "Table Tray", "Pitch Mode"].map((tag) => (
-                <span
-                  key={tag}
+                <Image
+                  src={concept.preview}
+                  alt={`${concept.title} interactive design preview`}
+                  fill
+                  sizes="(max-width: 900px) 100vw, 50vw"
                   style={{
-                    fontSize: "11px",
-                    fontWeight: 500,
-                    padding: "3px 9px",
-                    borderRadius: "var(--radius-sm)",
-                    background: "color-mix(in srgb, var(--color-bg-surface) 80%, transparent)",
-                    color: "var(--color-text-secondary)",
-                    border: "1px solid var(--color-border)",
+                    objectFit: "cover",
+                    objectPosition: "top center",
+                    transition: "transform 400ms ease",
+                  }}
+                  className="preview-img"
+                />
+                <div
+                  style={{
+                    position: "absolute",
+                    top: "14px",
+                    left: "14px",
+                    display: "flex",
+                    gap: "6px",
                   }}
                 >
-                  {tag}
-                </span>
-              ))}
-            </div>
+                  <span
+                    style={{
+                      padding: "4px 10px",
+                      borderRadius: "var(--radius-full)",
+                      background: "rgba(0, 0, 0, 0.65)",
+                      backdropFilter: "blur(12px) saturate(180%)",
+                      fontSize: "11px",
+                      fontWeight: 600,
+                      color: "#FFFFFF",
+                    }}
+                  >
+                    Design Concept
+                  </span>
+                  <span
+                    style={{
+                      padding: "4px 9px",
+                      borderRadius: "var(--radius-full)",
+                      background: "rgba(52, 199, 89, 0.88)",
+                      backdropFilter: "blur(12px)",
+                      fontSize: "10px",
+                      fontWeight: 700,
+                      color: "#FFFFFF",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "4px",
+                    }}
+                  >
+                    <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#FFF" }} />
+                    Interactive
+                  </span>
+                </div>
+              </div>
 
-            <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-              <Link
-                href="/demos/wood-sand-cafe"
-                className="btn-apple-primary"
-                style={{ fontSize: "13px", padding: "10px 18px" }}
+              <div
+                style={{
+                  padding: "24px 28px 28px",
+                  display: "flex",
+                  flexDirection: "column",
+                  flex: 1,
+                }}
               >
-                Launch Live Design ↗
-              </Link>
-              <Link
-                href="/work/wood-sand-cafe"
-                className="btn-apple-secondary"
-                style={{ fontSize: "13px", padding: "10px 16px" }}
-              >
-                Case Study
-              </Link>
-            </div>
-          </div>
-        </motion.div>
+                <div
+                  style={{
+                    fontSize: "12px",
+                    color: "var(--color-text-muted)",
+                    fontWeight: 500,
+                    marginBottom: "6px",
+                  }}
+                >
+                  {concept.subtitle}
+                </div>
+
+                <h3
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    fontSize: "21px",
+                    fontWeight: 700,
+                    color: "var(--color-text-primary)",
+                    letterSpacing: "-0.02em",
+                    marginBottom: "8px",
+                    lineHeight: 1.25,
+                  }}
+                >
+                  {concept.title}
+                </h3>
+
+                <p
+                  style={{
+                    fontSize: "14px",
+                    color: "var(--color-text-secondary)",
+                    lineHeight: 1.55,
+                    marginBottom: "18px",
+                    flex: 1,
+                  }}
+                >
+                  {concept.description}
+                </p>
+
+                <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", marginBottom: "20px" }}>
+                  {concept.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      style={{
+                        fontSize: "11px",
+                        fontWeight: 500,
+                        padding: "3px 9px",
+                        borderRadius: "var(--radius-sm)",
+                        background: "color-mix(in srgb, var(--color-bg-surface) 80%, transparent)",
+                        color: "var(--color-text-secondary)",
+                        border: "1px solid var(--color-border)",
+                      }}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+                  <Link
+                    href={concept.demoHref}
+                    className="btn-apple-primary"
+                    style={{ fontSize: "13px", padding: "10px 18px" }}
+                  >
+                    Launch Live Design ↗
+                  </Link>
+                  <Link
+                    href={`/work/${concept.slug}`}
+                    className="btn-apple-secondary"
+                    style={{ fontSize: "13px", padding: "10px 16px" }}
+                  >
+                    Case Study
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
 
       <style>{`
@@ -572,7 +609,7 @@ export function FeaturedWork() {
         }
         @media (max-width: 900px) {
           .work-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 18px !important; }
-          .concept-spotlight { grid-template-columns: 1fr !important; }
+          .concept-grid { grid-template-columns: 1fr !important; }
         }
         @media (max-width: 640px) {
           .work-grid { grid-template-columns: 1fr !important; }
