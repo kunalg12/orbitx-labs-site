@@ -138,6 +138,17 @@ const conceptShowcases = [
     frameBg: "#0E0F10",
     demoHref: "/demos/kinetix-sanctuary",
   },
+  {
+    slug: "aurelia-residences",
+    subtitle: "Aurelia Residences · Kalyani Nagar & KP, Pune · 2026",
+    title: "Luxury Sky Villas & Real Estate Flagship",
+    description:
+      "Explore a sunlit limestone flagship featuring an interactive blueprint with clickable room hotspots, RERA typology breakdown, live EMI & yield calculator, and Pitch Mode.",
+    tags: ["Real Estate UI", "Blueprint Hotspots", "EMI Calculator", "Pitch Mode"],
+    preview: "/previews/aurelia-residences.png",
+    frameBg: "#F5F2EC",
+    demoHref: "/demos/aurelia-residences",
+  },
 ];
 
 function ProjectCard({ project, index }: { project: (typeof projects)[0]; index: number }) {
@@ -445,7 +456,7 @@ export function FeaturedWork() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
+            gridTemplateColumns: "repeat(2, 1fr)",
             gap: "24px",
             marginTop: "24px",
           }}

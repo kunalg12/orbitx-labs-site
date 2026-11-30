@@ -1,0 +1,25 @@
+{
+  "slug": "aurelia-residences",
+  "title": "Aurelia Residences & Sky Villas",
+  "category": "Web Platform",
+  "year": 2026,
+  "client": "Aurelia Residences · Kalyani Nagar & Koregaon Park, Pune",
+  "heroImage": "/previews/aurelia-residences.png",
+  "thumbnailImage": "/previews/aurelia-residences.png",
+  "emoji": "🏙️",
+  "color": "#F5F2EC",
+  "accentColor": "#B08448",
+  "tags": ["Real Estate Flagship", "Interactive Blueprint", "EMI Calculator", "Concept"],
+  "badge": "Live Design",
+  "description": "A sunlit limestone-and-brass luxury real estate flagship for Aurelia Residences & Sky Villas in Pune — featuring an interactive floorplan blueprint with clickable spatial hotspots, typology & Vastu explorer, live EMI and stamp-duty acquisition calculator, neighborhood connectivity tabs, and OrbitX Pitch Mode.",
+  "challenge": "Ultra-prime residential developments often hide floorplans, RERA carpet breakdowns, and financing math behind generic brochure PDFs, leaving high-intent buyers without interactive spatial clarity.",
+  "solution": "Built an editorial architectural flagship combining Cormorant Garamond, Plus Jakarta Sans, and JetBrains Mono over warm limestone tones, complete with an interactive SVG floorplan hotspot inspector, 3/4/5 BHK typology selector, real-time loan/stamp-duty/yield calculator, and OrbitX Pitch Mode.",
+  "outcomes": [
+    { "metric": "44", "label": "Exclusive sky villas showcase" },
+    { "metric": "Live", "label": "Interactive floorplan hotspots" },
+    { "metric": "Instant", "label": "EMI, stamp duty & yield math" }
+  ],
+  "tech": ["HTML5", "Tailwind CSS", "Cormorant Garamond", "JetBrains Mono", "Interactive JS"],
+  "demoUrl": "/demos/aurelia-residences",
+  "featured": true
+}

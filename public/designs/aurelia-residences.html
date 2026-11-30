@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurelia Residences & Sky Villas — Kalyani Nagar & Koregaon Park, Pune</title>
+
+    <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        limestone: '#F5F2EC',
+                        alabaster: '#FCFBF8',
+                        stoneSand: '#EAE5DB',
+                        slateBronze: '#1B1A18',
+                        mutedInk: '#5B5852',
+                        oliveSage: '#4D5A4B',
+                        brass: '#B08448',
+                        brassLight: '#C89E63',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    transitionTimingFunction: {
+                        'editorial': 'cubic-bezier(0.16, 1, 0.3, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Sunlit Architectural Modernism Surface & Limestone Grain */
+        body {
+            background-color: #F5F2EC;
+            color: #1B1A18;
+            background-image: 
+                radial-gradient(circle at 88% 12%, rgba(176, 132, 72, 0.08), transparent 42%),
+                radial-gradient(circle at 8% 65%, rgba(77, 90, 75, 0.07), transparent 45%);
+        }
+
+        .limestone-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .arch-border {
+            border-color: rgba(27, 26, 24, 0.12);
+        }
+        .arch-border-strong {
+            border-color: rgba(27, 26, 24, 0.22);
+        }
+
+        /* Smooth Scroll-Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-1 { transition-delay: 100ms; }
+        .delay-2 { transition-delay: 200ms; }
+        .delay-3 { transition-delay: 300ms; }
+
+        /* Blueprint Hotspot Pulse */
+        @keyframes hotspotRing {
+            0% { transform: scale(0.95); opacity: 0.85; }
+            70% { transform: scale(1.65); opacity: 0; }
+            100% { transform: scale(1.65); opacity: 0; }
+        }
+        .hotspot-pulse::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 1.5px solid #B08448;
+            animation: hotspotRing 2.2s infinite;
+        }
+
+        /* Custom Range Sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 5px;
+            background: rgba(27, 26, 24, 0.14);
+            border-radius: 9999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: #1B1A18;
+            border: 2.5px solid #B08448;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            background: #B08448;
+        }
+
+        /* OrbitX Pitch Mode Overlay */
+        .pitch-callout {
+            display: none;
+        }
+        body.pitch-mode-active .pitch-callout {
+            display: inline-flex;
+        }
+        body.pitch-mode-active .pitch-frame {
+            outline: 1.5px dashed #B08448;
+            outline-offset: 8px;
+            border-radius: 1.75rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #F5F2EC; }
+        ::-webkit-scrollbar-thumb { background: #C8C1B4; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B08448; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brass selection:text-alabaster overflow-x-hidden">
+
+    <div class="limestone-grain" aria-hidden="true"></div>
+
+    <!-- FROSTED STICKY ARCHITECTURAL NAVIGATION -->
+    <header class="fixed top-0 inset-x-0 z-30 px-4 sm:px-8 pt-4 transition-all duration-500">
+        <nav class="max-w-7xl mx-auto rounded-2xl bg-alabaster/85 backdrop-blur-xl border arch-border px-4 sm:px-7 py-3 flex items-center justify-between gap-4 shadow-[0_12px_36px_rgba(27,26,24,0.06)]">
+            
+            <!-- Brand Crest & Title -->
+            <a href="#" class="flex items-center gap-3.5 group shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-slateBronze text-alabaster flex items-center justify-center border border-brass/50 group-hover:bg-brass transition-colors duration-300">
+                    <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M5 24V12C5 7.029 9.029 3 14 3C18.971 3 23 7.029 23 12V24" stroke-linecap="round"/>
+                        <path d="M9 24V14C9 11.239 11.239 9 14 9C16.761 9 19 11.239 19 14V24" stroke="#B08448" stroke-linecap="round"/>
+                        <path d="M3 24H25" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-slateBronze block leading-none">AURELIA</span>
+                    <span class="font-mono text-[9px] uppercase tracking-[0.22em] text-mutedInk block mt-1">Residences & Sky Villas</span>
+                </div>
+            </a>
+
+            <!-- Center Navigation Links -->
+            <div class="hidden lg:flex items-center gap-7 text-xs font-mono uppercase tracking-widest text-mutedInk">
+                <a href="#philosophy" class="hover:text-slateBronze transition-colors">Philosophy</a>
+                <a href="#floorplans" class="hover:text-slateBronze transition-colors">Floorplans</a>
+                <a href="#amenities" class="hover:text-slateBronze transition-colors">Sanctuary</a>
+                <a href="#calculator" class="hover:text-slateBronze transition-colors">Investment</a>
+                <a href="#connectivity" class="hover:text-slateBronze transition-colors">Location</a>
+            </div>
+
+            <!-- RERA Badge + Private Walkthrough CTA -->
+            <div class="flex items-center gap-3">
+                <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-limestone border arch-border font-mono text-[10px] text-mutedInk">
+                    <span class="w-1.5 h-1.5 rounded-full bg-oliveSage"></span>
+                    <span>MAHARERA: <strong class="text-slateBronze">P52100054892</strong></span>
+                </div>
+
+                <button 
+                    onclick="openWalkthroughDrawer('4 BHK Duplex Villa (3,480 sq.ft.)')" 
+                    class="px-4 sm:px-5 py-2.5 rounded-xl bg-slateBronze hover:bg-brass text-alabaster font-mono text-xs uppercase tracking-wider font-semibold transition-all duration-300 shadow-md"
+                >
+                    Book Private Walkthrough
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 1. EDITORIAL ARCHITECTURAL HERO -->
+    <section class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 px-4 sm:px-8 border-b arch-border overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            
+            <!-- Left Editorial Statement (7 Cols) -->
+            <div class="lg:col-span-7 space-y-7 pitch-frame p-2">
+                <div class="pitch-callout items-center gap-2 px-3.5 py-1 rounded-full bg-brass text-alabaster font-mono text-[11px] font-semibold shadow">
+                    <span>✦ PITCH UPGRADE 01:</span> Direct HNWI Brand Authority Eliminating 2–3% Property Portal Lead Leakage
+                </div>
+
+                <!-- Coordinates & Location Eyebrow -->
+                <div class="reveal inline-flex flex-wrap items-center gap-3 px-4 py-1.5 rounded-full bg-alabaster border arch-border font-mono text-[11px] text-mutedInk">
+                    <span class="text-brass font-semibold">18.5463° N, 73.9033° E</span>
+                    <span class="text-slateBronze/25">·</span>
+                    <span>KALYANI NAGAR — KOREGAON PARK CORRIDOR, PUNE</span>
+                </div>
+
+                <!-- Display Headline -->
+                <h1 class="reveal delay-1 font-serif text-5xl sm:text-6xl lg:text-[4.65rem] font-normal leading-[1.02] tracking-tight text-slateBronze">
+                    Skyline Living, Sculpted in <span class="italic font-normal text-brass">Limestone</span> & Light.
+                </h1>
+
+                <!-- Architectural Narrative -->
+                <p class="reveal delay-2 text-base sm:text-lg text-mutedInk max-w-xl leading-relaxed">
+                    Forty-four limited-edition single-floor Sky Suites, Duplex Villas, and Crown Penthouses overlooking the Mula-Mutha riverfront canopy—crafted with hand-dressed travertine facades and private biometric lift lobbies.
+                </p>
+
+                <!-- Dual CTAs -->
+                <div class="reveal delay-3 flex flex-wrap items-center gap-3.5 pt-1">
+                    <a href="#floorplans" class="px-7 py-4 rounded-xl bg-slateBronze hover:bg-brass text-alabaster font-mono text-xs uppercase tracking-widest font-semibold transition-all duration-300 shadow-lg shadow-slateBronze/15 inline-flex items-center gap-3 group">
+                        <span>Explore Floorplans</span>
+                        <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+                    </a>
+                    <button 
+                        onclick="openWalkthroughDrawer('3 BHK Sky Suite (2,150 sq.ft.)')" 
+                        class="px-7 py-4 rounded-xl bg-alabaster hover:bg-stoneSand text-slateBronze border arch-border-strong font-mono text-xs uppercase tracking-widest font-semibold transition-all"
+                    >
+                        Schedule Site Visit
+                    </button>
+                </div>
+
+                <!-- Project Possession & RERA Metadata Strip -->
+                <div class="reveal delay-3 pt-6 border-t arch-border grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider text-mutedInk block">POSSESSION TARGET</span>
+                        <span class="text-sm font-semibold text-slateBronze mt-0.5 block">December 2027</span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider text-mutedInk block">CONFIGURATION</span>
+                        <span class="text-sm font-semibold text-slateBronze mt-0.5 block">3, 4 & 5 BHK Sky Villas</span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider text-mutedInk block">MAHARERA REGISTERED</span>
+                        <span class="text-sm font-semibold text-oliveSage mt-0.5 block">P52100054892</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Arched Architectural Frame with Bespoke SVG/CSS Layered Terrace & Pool Illustration (5 Cols) -->
+            <div class="lg:col-span-5 relative reveal delay-1">
+                <div class="relative mx-auto max-w-md lg:max-w-none">
+                    
+                    <!-- Tall Arched Architectural Frame -->
+                    <div class="rounded-t-[14rem] rounded-b-[2rem] bg-alabaster border-2 arch-border-strong p-4 shadow-[0_24px_60px_rgba(27,26,24,0.09)] relative overflow-hidden">
+                        <div class="rounded-t-[13rem] rounded-b-[1.5rem] overflow-hidden bg-gradient-to-b from-[#EDE6D8] via-[#E5DEC9] to-[#D6CEBC] aspect-[4/5] relative flex flex-col justify-between">
+                            
+                            <!-- Bespoke Architectural Elevation & Sky Terrace Pool SVG Illustration -->
+                            <svg viewBox="0 0 420 520" class="w-full h-full object-cover" aria-label="Architectural elevation of Aurelia limestone tower and cantilevered sky pool">
+                                <defs>
+                                    <linearGradient id="skyWarm" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#F7F3EA"/>
+                                        <stop offset="65%" stop-color="#EAE2D2"/>
+                                        <stop offset="100%" stop-color="#DDD3C0"/>
+                                    </linearGradient>
+                                    <linearGradient id="limestoneWall" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#FCFBF8"/>
+                                        <stop offset="65%" stop-color="#EFECE4"/>
+                                        <stop offset="100%" stop-color="#DDD6C7"/>
+                                    </linearGradient>
+                                    <linearGradient id="poolWater" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#6F8A7D"/>
+                                        <stop offset="100%" stop-color="#4D5A4B"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Sunlit Backdrop -->
+                                <rect width="420" height="520" fill="url(#skyWarm)"/>
+                                
+                                <!-- Soft Golden Sun Disc -->
+                                <circle cx="315" cy="115" r="46" fill="#B08448" opacity="0.16"/>
+                                <circle cx="315" cy="115" r="28" fill="#B08448" opacity="0.24"/>
+
+                                <!-- Architectural Grid Hairlines -->
+                                <line x1="55" y1="0" x2="55" y2="520" stroke="#1B1A18" stroke-opacity="0.06" stroke-width="1"/>
+                                <line x1="365" y1="0" x2="365" y2="520" stroke="#1B1A18" stroke-opacity="0.06" stroke-width="1"/>
+                                <line x1="0" y1="430" x2="420" y2="430" stroke="#1B1A18" stroke-opacity="0.12" stroke-width="1"/>
+
+                                <!-- Main Limestone Tower Volume -->
+                                <rect x="85" y="95" width="210" height="335" fill="url(#limestoneWall)" stroke="#1B1A18" stroke-width="1.4"/>
+                                
+                                <!-- Vertical Brass Louvers / Fins -->
+                                <line x1="115" y1="95" x2="115" y2="430" stroke="#B08448" stroke-width="1.5" opacity="0.65"/>
+                                <line x1="145" y1="95" x2="145" y2="430" stroke="#B08448" stroke-width="1.5" opacity="0.65"/>
+                                <line x1="255" y1="95" x2="255" y2="430" stroke="#B08448" stroke-width="1.5" opacity="0.65"/>
+
+                                <!-- Floor Plates & Glazed Sky Villa Windows -->
+                                <!-- Level 4 Crown -->
+                                <rect x="98" y="115" width="184" height="52" fill="#2A2C2A" opacity="0.88"/>
+                                <line x1="160" y1="115" x2="160" y2="167" stroke="#B08448" stroke-width="1.2"/>
+                                <line x1="220" y1="115" x2="220" y2="167" stroke="#B08448" stroke-width="1.2"/>
+
+                                <!-- Level 3 Cantilevered Sky Deck & Lap Pool -->
+                                <rect x="98" y="185" width="184" height="56" fill="#2A2C2A" opacity="0.86"/>
+                                <rect x="235" y="226" width="125" height="16" rx="2" fill="#FCFBF8" stroke="#1B1A18" stroke-width="1.3"/>
+                                <rect x="242" y="222" width="112" height="6" rx="1" fill="url(#poolWater)"/>
+                                <!-- Terrace Planters -->
+                                <circle cx="248" cy="216" r="7" fill="#4D5A4B"/>
+                                <circle cx="260" cy="218" r="5" fill="#637360"/>
+
+                                <!-- Level 2 Double-Height Loggia -->
+                                <rect x="98" y="260" width="184" height="64" fill="#2A2C2A" opacity="0.84"/>
+                                <rect x="70" y="308" width="90" height="16" rx="2" fill="#FCFBF8" stroke="#1B1A18" stroke-width="1.3"/>
+                                <circle cx="84" cy="300" r="8" fill="#4D5A4B"/>
+                                <circle cx="98" cy="302" r="6" fill="#637360"/>
+
+                                <!-- Level 1 Lobby Colonnade -->
+                                <path d="M110 430 V365 C110 350 135 350 135 365 V430" fill="#232220" stroke="#B08448" stroke-width="1.2"/>
+                                <path d="M152 430 V365 C152 350 177 350 177 365 V430" fill="#232220" stroke="#B08448" stroke-width="1.2"/>
+                                <path d="M194 430 V365 C194 350 219 350 219 365 V430" fill="#232220" stroke="#B08448" stroke-width="1.2"/>
+                                <path d="M236 430 V365 C236 350 261 350 261 365 V430" fill="#232220" stroke="#B08448" stroke-width="1.2"/>
+
+                                <!-- Biophilic Riverfront Foliage Foreground -->
+                                <circle cx="62" cy="418" r="24" fill="#4D5A4B" opacity="0.9"/>
+                                <circle cx="86" cy="424" r="18" fill="#5D6B5A"/>
+                                <circle cx="332" cy="416" r="28" fill="#4D5A4B" opacity="0.9"/>
+                                <circle cx="305" cy="423" r="20" fill="#5D6B5A"/>
+
+                                <!-- Elevation Caption -->
+                                <text x="210" y="462" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#1B1A18" opacity="0.65" letter-spacing="2">
+                                    FIG 01 — SOUTH-EAST RIVERFRONT ELEVATION
+                                </text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Floating Tower Specs Card -->
+                    <div class="rounded-2xl bg-slateBronze text-alabaster p-5 shadow-2xl border border-brass/40 max-w-[295px] relative sm:absolute -mt-8 sm:mt-0 mx-auto sm:mx-0 sm:-left-8 sm:bottom-6 z-20">
+                        <div class="flex items-center justify-between border-b border-alabaster/15 pb-2.5 mb-2.5">
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-brass">ARCHITECTURAL BRIEF</span>
+                            <span class="font-mono text-[10px] text-alabaster/60">TOWER A & B</span>
+                        </div>
+                        <p class="font-serif text-xl italic leading-snug text-alabaster">
+                            “Single-floor residences with 270° riverfront & botanical canopy views.”
+                        </p>
+                        <div class="mt-3 pt-2.5 border-t border-alabaster/10 flex items-center justify-between font-mono text-[11px] text-alabaster/75">
+                            <span>Starting ₹4.25 Cr*</span>
+                            <span class="text-brass font-semibold">44 Exclusive Homes</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ARCHITECTURAL PHILOSOPHY & LANDMARKS STRIP -->
+    <section id="philosophy" class="py-20 sm:py-28 px-4 sm:px-8 border-b arch-border bg-alabaster/70">
+        <div class="max-w-7xl mx-auto space-y-14">
+            
+            <!-- Editorial Philosophy Header -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end reveal">
+                <div class="lg:col-span-6">
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-brass block">[01] ARCHITECTURAL PHILOSOPHY</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal text-slateBronze mt-2 leading-tight">
+                        Low-density stillness in Pune’s <span class="italic">most coveted</span> postcode.
+                    </h2>
+                </div>
+                <div class="lg:col-span-6">
+                    <p class="text-sm sm:text-base text-mutedInk leading-relaxed">
+                        Conceived by award-winning biophilic architects, Aurelia dedicates nearly four-fifths of its 2.8-acre riverfront estate to mature rain trees, water courts, and zero-vehicular ground podiums—ensuring absolute acoustic privacy between Kalyani Nagar and Koregaon Park.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 4 Signature Project Metrics Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="reveal p-7 rounded-3xl bg-alabaster border arch-border hover:border-brass/60 transition-all duration-500 shadow-xs space-y-3">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-brass font-semibold block">01 / ESTATE FOOTPRINT</span>
+                    <p class="font-serif text-4xl sm:text-5xl font-medium text-slateBronze">2.8 Acres</p>
+                    <p class="font-mono text-xs uppercase tracking-wider text-oliveSage font-semibold">Low-Density Masterplan</p>
+                    <p class="text-xs sm:text-sm text-mutedInk leading-relaxed pt-1">
+                        Only 44 residences across two boutique 22-storey limestone towers—just one residence per floor plate.
+                    </p>
+                </div>
+
+                <div class="reveal delay-1 p-7 rounded-3xl bg-alabaster border arch-border hover:border-brass/60 transition-all duration-500 shadow-xs space-y-3">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-brass font-semibold block">02 / BIOPHILIC RATIO</span>
+                    <p class="font-serif text-4xl sm:text-5xl font-medium text-slateBronze">78% Open</p>
+                    <p class="font-mono text-xs uppercase tracking-wider text-oliveSage font-semibold">Landscaped Greens & Water</p>
+                    <p class="text-xs sm:text-sm text-mutedInk leading-relaxed pt-1">
+                        Vehicle-free podium gardens, preserved 40-year-old banyan & gulmohar trees, and reflective lotus courts.
+                    </p>
+                </div>
+
+                <div class="reveal delay-2 p-7 rounded-3xl bg-alabaster border arch-border hover:border-brass/60 transition-all duration-500 shadow-xs space-y-3">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-brass font-semibold block">03 / SPATIAL VOLUME</span>
+                    <p class="font-serif text-4xl sm:text-5xl font-medium text-slateBronze">11.5 ft</p>
+                    <p class="font-mono text-xs uppercase tracking-wider text-oliveSage font-semibold">Floor-to-Ceiling Height</p>
+                    <p class="text-xs sm:text-sm text-mutedInk leading-relaxed pt-1">
+                        Floor-to-ceiling double-glazed acoustic Schüco windows flooding every living salon with natural daylight.
+                    </p>
+                </div>
+
+                <div class="reveal delay-3 p-7 rounded-3xl bg-slateBronze text-alabaster border border-slateBronze shadow-xl space-y-3">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-brass font-semibold block">04 / ARRIVAL PRIVACY</span>
+                    <p class="font-serif text-4xl sm:text-5xl font-medium text-alabaster">Private Lift</p>
+                    <p class="font-mono text-xs uppercase tracking-wider text-brassLight font-semibold">Biometric Foyer Access</p>
+                    <p class="text-xs sm:text-sm text-alabaster/75 leading-relaxed pt-1">
+                        Two high-speed Mitsubishi elevators open directly into your private marble arrival vestibule and staff service core.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. INTERACTIVE FLOORPLAN & RESIDENCE TYPOLOGY STUDIO -->
+    <section id="floorplans" class="py-24 sm:py-32 px-4 sm:px-8 border-b arch-border relative">
+        <div class="max-w-7xl mx-auto pitch-frame p-2 sm:p-4">
+            <div class="pitch-callout items-center gap-2 px-3.5 py-1 rounded-full bg-brass text-alabaster font-mono text-[11px] font-semibold shadow mb-4">
+                <span>✦ PITCH UPGRADE 02:</span> Interactive SVG Blueprint Studio with Clickable Room Hotspots Pre-Qualifies Serious Buyers
+            </div>
+
+            <!-- Section Header + Typology Tabs -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-brass block">[02] FLOORPLAN & TYPOLOGY STUDIO</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal text-slateBronze mt-2">
+                        Inspect every <span class="italic">spatial</span> proportion.
+                    </h2>
+                </div>
+
+                <!-- 3 Residence Typology Tabs -->
+                <div class="flex flex-wrap gap-2" id="typology-tabs">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Interactive Blueprint + Specifications Split Container -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+                
+                <!-- Left Interactive Architectural SVG Blueprint Canvas (7 Cols) -->
+                <div class="lg:col-span-7 rounded-3xl bg-alabaster border arch-border-strong p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b arch-border font-mono text-xs">
+                        <span id="bp-sheet-code" class="text-slateBronze font-semibold">SHEET A-101 • SINGLE-FLOOR PLATE</span>
+                        <span class="text-brass">TAP PULSING HOTSPOTS TO INSPECT ROOMS</span>
+                    </div>
+
+                    <!-- Interactive SVG Blueprint Wrapper -->
+                    <div id="blueprint-canvas" class="my-6 rounded-2xl bg-limestone/80 border arch-border p-4 sm:p-6 relative">
+                        <!-- Dynamic SVG injected via JS -->
+                    </div>
+
+                    <!-- Selected Hotspot Room Inspector Readout -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slateBronze text-alabaster flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-brass block" id="hotspot-zone-tag">SELECTED ZONE • MASTER SUITE</span>
+                            <h4 class="font-serif text-xl sm:text-2xl font-medium text-alabaster mt-0.5" id="hotspot-title">Riverfront Master Suite & Walk-In Wardrobe</h4>
+                            <p class="text-xs text-alabaster/75 mt-1" id="hotspot-desc">420 sq.ft. corner suite with Italian Botticino marble bath, freestanding soaking tub, and private east balcony.</p>
+                        </div>
+                        <span id="hotspot-dim" class="font-mono text-xs px-3 py-1.5 rounded-lg bg-alabaster/10 text-brassLight shrink-0 self-start sm:self-center">
+                            22'0" × 19'0"
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right Residence Dossier & WhatsApp PDF CTA (5 Cols) -->
+                <div class="lg:col-span-5 rounded-3xl bg-alabaster border arch-border-strong p-6 sm:p-8 flex flex-col justify-between shadow-sm space-y-6">
+                    <div class="space-y-5">
+                        <div class="flex items-center justify-between">
+                            <span id="typo-badge" class="font-mono text-[11px] px-3 py-1 rounded-full bg-oliveSage/15 text-oliveSage font-semibold">EAST-WEST VASTU COMPLIANT</span>
+                            <span id="typo-towers" class="font-mono text-xs text-mutedInk">Levels 04 – 16</span>
+                        </div>
+
+                        <div>
+                            <h3 id="typo-name" class="font-serif text-3xl sm:text-4xl font-medium text-slateBronze">3 BHK Sky Suite</h3>
+                            <p id="typo-subtitle" class="text-sm text-mutedInk mt-1.5 leading-relaxed">
+                                Expands across an entire wing with a 28-foot cantilevered river-facing deck, dry & wet gourmet kitchens, and private lift foyer.
+                            </p>
+                        </div>
+
+                        <!-- RERA Carpet Area Breakdown Table -->
+                        <div class="rounded-2xl bg-limestone border arch-border divide-y divide-slateBronze/10 font-mono text-xs">
+                            <div class="p-3.5 flex justify-between">
+                                <span class="text-mutedInk">RERA CARPET AREA</span>
+                                <span id="typo-carpet" class="font-bold text-slateBronze">2,150 sq.ft.</span>
+                            </div>
+                            <div class="p-3.5 flex justify-between">
+                                <span class="text-mutedInk">PRIVATE SKY DECK & FOYER</span>
+                                <span id="typo-deck" class="font-semibold text-slateBronze">410 sq.ft.</span>
+                            </div>
+                            <div class="p-3.5 flex justify-between">
+                                <span class="text-mutedInk">TOTAL USABLE AREA</span>
+                                <span id="typo-total-area" class="font-bold text-oliveSage">2,560 sq.ft.</span>
+                            </div>
+                            <div class="p-3.5 flex justify-between">
+                                <span class="text-mutedInk">VASTU ORIENTATION</span>
+                                <span id="typo-vastu" class="font-semibold text-slateBronze">East Entry • North-East Deck</span>
+                            </div>
+                            <div class="p-3.5 flex justify-between">
+                                <span class="text-mutedInk">COVERED EV PARKING</span>
+                                <span id="typo-parking" class="font-semibold text-slateBronze">3 Dedicated Bays</span>
+                            </div>
+                        </div>
+
+                        <!-- Indicative Starting Price Box -->
+                        <div class="p-5 rounded-2xl bg-limestone border border-brass/40 flex items-baseline justify-between">
+                            <div>
+                                <span class="font-mono text-[10px] uppercase tracking-wider text-mutedInk block">INDICATIVE STARTING VALUE</span>
+                                <span id="typo-price" class="font-serif text-3xl sm:text-4xl font-semibold text-slateBronze">₹4.25 Cr*</span>
+                            </div>
+                            <span class="font-mono text-[11px] text-brass font-semibold">+ Taxes & Reg.</span>
+                        </div>
+                    </div>
+
+                    <!-- Dual Actions: WhatsApp PDF + Schedule Walkthrough -->
+                    <div class="space-y-2.5 pt-2">
+                        <button 
+                            onclick="requestFloorplanPDF()" 
+                            class="w-full py-4 rounded-xl bg-slateBronze hover:bg-brass text-alabaster font-mono text-xs uppercase tracking-widest font-semibold transition-all shadow-lg flex items-center justify-center gap-2"
+                        >
+                            <span>Request Floorplan PDF on WhatsApp</span>
+                            <span>↗</span>
+                        </button>
+                        <button 
+                            onclick="openWalkthroughDrawer(currentTypology.fullTitle)" 
+                            class="w-full py-3.5 rounded-xl bg-limestone hover:bg-stoneSand text-slateBronze border arch-border-strong font-mono text-xs uppercase tracking-wider font-semibold transition-colors"
+                        >
+                            Book Private Residence Walkthrough
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CURATED LIFESTYLE & SANCTUARY AMENITIES BENTO GRID -->
+    <section id="amenities" class="py-24 sm:py-32 px-4 sm:px-8 border-b arch-border bg-alabaster/60">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-brass block">[03] CURATED LIFESTYLE & SANCTUARY</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal text-slateBronze mt-2">
+                        Private club amenities, <span class="italic">unshared</span> by crowds.
+                    </h2>
+                </div>
+                <p class="text-sm sm:text-base text-mutedInk max-w-md">
+                    Over 32,000 sq.ft. of residents-only wellness, culinary, and automotive infrastructure curated exclusively for Aurelia’s 44 families.
+                </p>
+            </div>
+
+            <!-- 4-Card Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                
+                <!-- Card 1: Sky Infinity Lap Pool (7 Cols) -->
+                <div class="md:col-span-7 rounded-3xl bg-slateBronze text-alabaster p-7 sm:p-9 border border-slateBronze flex flex-col justify-between relative overflow-hidden reveal group">
+                    <div class="absolute -right-12 -bottom-12 w-64 h-64 rounded-full bg-brass/15 blur-2xl pointer-events-none"></div>
+                    <div class="space-y-3 relative z-10">
+                        <div class="flex items-center justify-between font-mono text-[11px]">
+                            <span class="text-brass uppercase tracking-widest">LEVEL 23 • ROOFTOP CROWN</span>
+                            <span class="px-2.5 py-0.5 rounded bg-alabaster/10 text-alabaster/80">28°C HEATED OZONE WATER</span>
+                        </div>
+                        <h3 class="font-serif text-3xl sm:text-4xl font-medium text-alabaster">Sky Infinity Lap Pool & Sunset Cabanas</h3>
+                        <p class="text-sm text-alabaster/75 max-w-xl leading-relaxed">
+                            A 35-meter cantilevered saltwater infinity edge suspended 260 feet above the Mula-Mutha riverfront, flanked by sunken teak cabanas, infrared cedar saunas, and private massage suites.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-alabaster/15 grid grid-cols-3 gap-4 font-mono text-xs relative z-10">
+                        <div>
+                            <span class="text-[10px] text-alabaster/50 block">LENGTH</span>
+                            <span class="font-semibold text-brassLight">35 Meters</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-alabaster/50 block">ELEVATION</span>
+                            <span class="font-semibold text-alabaster">260 ft Above Grade</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-alabaster/50 block">HOURS</span>
+                            <span class="font-semibold text-alabaster">06 AM – 10 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Private Residents' Club & Wine Lounge (5 Cols) -->
+                <div class="md:col-span-5 rounded-3xl bg-alabaster border arch-border p-7 sm:p-9 flex flex-col justify-between reveal delay-1">
+                    <div class="space-y-3">
+                        <span class="font-mono text-[11px] uppercase tracking-widest text-brass font-semibold block">PRIVATE HOSPITALITY</span>
+                        <h3 class="font-serif text-3xl font-medium text-slateBronze">Private Residents’ Club & Wine Lounge</h3>
+                        <p class="text-sm text-mutedInk leading-relaxed">
+                            Temperature-controlled personal wine lockers, a 16-seat private chef’s tasting dining room for hosted dinners, and sound-isolated executive boardrooms.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-4 border-t arch-border flex items-center justify-between font-mono text-xs text-slateBronze">
+                        <span>24/7 CONCIERGE & SOMMELIER</span>
+                        <span class="text-brass">✦</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Biophilic Forest Walk (5 Cols) -->
+                <div class="md:col-span-5 rounded-3xl bg-oliveSage text-alabaster p-7 sm:p-9 border border-oliveSage flex flex-col justify-between reveal">
+                    <div class="space-y-3">
+                        <span class="font-mono text-[11px] uppercase tracking-widest text-alabaster/75 block">PODIUM SANCTUARY</span>
+                        <h3 class="font-serif text-3xl font-medium text-alabaster">Biophilic Forest Walk & Reflexology Courts</h3>
+                        <p class="text-sm text-alabaster/85 leading-relaxed">
+                            A 450-meter shaded botanical trail woven through native bamboo groves, medicinal herb gardens, open-air yoga pavilions, and acoustic water cascades.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-alabaster/20 flex items-center justify-between font-mono text-xs">
+                        <span>100% PEDESTRIAN GROUND PLANE</span>
+                        <span>78% GREEN</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: EV-Ready Automated Valet Parking (7 Cols) -->
+                <div class="md:col-span-7 rounded-3xl bg-alabaster border arch-border p-7 sm:p-9 flex flex-col justify-between reveal delay-1">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div class="space-y-2 max-w-xl">
+                            <span class="font-mono text-[11px] uppercase tracking-widest text-brass font-semibold block">MOBILITY & SECURITY</span>
+                            <h3 class="font-serif text-3xl font-medium text-slateBronze">EV-Ready Automated Valet & Super-Car Bays</h3>
+                            <p class="text-sm text-mutedInk leading-relaxed">
+                                Wide-radius low-gradient ramps engineered for low-slung sports cars, dedicated 22kW fast-charging wallboxes at every bay, and ANPR license-plate recognition arrival.
+                            </p>
+                        </div>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-xl bg-limestone border arch-border text-slateBronze font-semibold">
+                            3–5 BAYS / RESIDENCE
+                        </span>
+                    </div>
+
+                    <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
+                        <div class="p-3.5 rounded-2xl bg-limestone border arch-border">
+                            <span class="text-mutedInk text-[10px] block">CHARGING</span>
+                            <span class="font-semibold text-slateBronze mt-0.5 block">22kW Dedicated EV</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-limestone border arch-border">
+                            <span class="text-mutedInk text-[10px] block">CLEARANCE</span>
+                            <span class="font-semibold text-slateBronze mt-0.5 block">3.6m Clear Height</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-limestone border arch-border">
+                            <span class="text-mutedInk text-[10px] block">SECURITY</span>
+                            <span class="font-semibold text-oliveSage mt-0.5 block">5-Tier Biometric</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. INTERACTIVE EMI, STAMP DUTY & INVESTMENT CALCULATOR -->
+    <section id="calculator" class="py-24 sm:py-32 px-4 sm:px-8 border-b arch-border relative">
+        <div class="max-w-7xl mx-auto pitch-frame p-2 sm:p-4">
+            <div class="pitch-callout items-center gap-2 px-3.5 py-1 rounded-full bg-brass text-alabaster font-mono text-[11px] font-semibold shadow mb-4">
+                <span>✦ PITCH UPGRADE 03:</span> Interactive Maharashtra Stamp Duty & Yield Estimator Captures High-Intent NRI & HNI Inquiries
+            </div>
+
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="font-mono text-xs uppercase tracking-[0.24em] text-brass block">[04] PRIVATE WEALTH & ACQUISITION DESK</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-normal text-slateBronze mt-2">
+                    Investment, Stamp Duty & <span class="italic">EMI</span> Planner.
+                </h2>
+                <p class="text-sm sm:text-base text-mutedInk mt-2.5">
+                    Model your acquisition structure for Kalyani Nagar–Koregaon Park, including Pune Municipal Corporation (PMC) stamp duty and projected luxury rental yields.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+                
+                <!-- Left Interactive Sliders & Tier Selector (7 Cols) -->
+                <div class="lg:col-span-7 rounded-3xl bg-alabaster border arch-border-strong p-6 sm:p-9 space-y-7 shadow-sm">
+                    
+                    <!-- Residence Tier Selector -->
+                    <div>
+                        <label class="block font-mono text-xs uppercase tracking-wider text-mutedInk mb-2.5">01. SELECT RESIDENCE TYPOLOGY</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="calc-tier-buttons">
+                            <button type="button" onclick="setCalcTier(4.25, '3 BHK Sky Suite')" data-price="4.25" class="calc-tier-btn p-3.5 rounded-xl bg-slateBronze text-alabaster font-mono text-xs text-left transition-all">
+                                <span class="block font-bold">3 BHK Sky Suite</span>
+                                <span class="text-brassLight text-[11px]">₹4.25 Cr Base</span>
+                            </button>
+                            <button type="button" onclick="setCalcTier(6.85, '4 BHK Duplex Villa')" data-price="6.85" class="calc-tier-btn p-3.5 rounded-xl bg-limestone border arch-border text-slateBronze font-mono text-xs text-left hover:border-brass transition-all">
+                                <span class="block font-bold">4 BHK Duplex Villa</span>
+                                <span class="text-mutedInk text-[11px]">₹6.85 Cr Base</span>
+                            </button>
+                            <button type="button" onclick="setCalcTier(10.50, '5 BHK Crown Penthouse')" data-price="10.50" class="calc-tier-btn p-3.5 rounded-xl bg-limestone border arch-border text-slateBronze font-mono text-xs text-left hover:border-brass transition-all">
+                                <span class="block font-bold">5 BHK Penthouse</span>
+                                <span class="text-mutedInk text-[11px]">₹10.50 Cr Base</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Down Payment Slider (20% - 60%) -->
+                    <div class="space-y-2.5">
+                        <div class="flex justify-between font-mono text-xs">
+                            <span class="text-mutedInk uppercase">02. DOWN PAYMENT CONTRIBUTION</span>
+                            <span class="font-bold text-slateBronze"><span id="dp-percent-val">30</span>% (<span id="dp-amount-val">₹1.28 Cr</span>)</span>
+                        </div>
+                        <input type="range" id="dp-slider" min="20" max="60" step="5" value="30" oninput="calculateAcquisition()">
+                        <div class="flex justify-between font-mono text-[10px] text-mutedInk">
+                            <span>20% Min</span>
+                            <span>40%</span>
+                            <span>60% Equity</span>
+                        </div>
+                    </div>
+
+                    <!-- Loan Tenure Slider (10 - 25 Yrs) -->
+                    <div class="space-y-2.5">
+                        <div class="flex justify-between font-mono text-xs">
+                            <span class="text-mutedInk uppercase">03. HOME LOAN TENURE</span>
+                            <span class="font-bold text-slateBronze"><span id="tenure-val">20</span> Years</span>
+                        </div>
+                        <input type="range" id="tenure-slider" min="10" max="25" step="1" value="20" oninput="calculateAcquisition()">
+                        <div class="flex justify-between font-mono text-[10px] text-mutedInk">
+                            <span>10 Yrs</span>
+                            <span>15 Yrs</span>
+                            <span>25 Yrs</span>
+                        </div>
+                    </div>
+
+                    <!-- Interest Rate Slider (8.25% - 9.5%) -->
+                    <div class="space-y-2.5">
+                        <div class="flex justify-between font-mono text-xs">
+                            <span class="text-mutedInk uppercase">04. PRIVATE BANKING INTEREST RATE</span>
+                            <span class="font-bold text-brass"><span id="rate-val">8.50</span>% p.a.</span>
+                        </div>
+                        <input type="range" id="rate-slider" min="8.25" max="9.50" step="0.05" value="8.50" oninput="calculateAcquisition()">
+                        <div class="flex justify-between font-mono text-[10px] text-mutedInk">
+                            <span>8.25% Prime</span>
+                            <span>8.85%</span>
+                            <span>9.50%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Live Financial Summary Card (5 Cols) -->
+                <div class="lg:col-span-5 rounded-3xl bg-slateBronze text-alabaster p-7 sm:p-9 border border-brass/40 shadow-2xl flex flex-col justify-between space-y-6">
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between border-b border-alabaster/15 pb-3">
+                            <span class="font-mono text-[11px] uppercase tracking-widest text-brass">ACQUISITION SUMMARY</span>
+                            <span id="calc-selected-name" class="font-mono text-xs text-alabaster/80">3 BHK Sky Suite</span>
+                        </div>
+
+                        <!-- Primary Monthly EMI Readout -->
+                        <div>
+                            <span class="font-mono text-[10px] uppercase tracking-wider text-alabaster/60 block">ESTIMATED MONTHLY EMI</span>
+                            <div class="flex items-baseline gap-2 mt-1">
+                                <span id="emi-output" class="font-serif text-5xl sm:text-6xl font-medium text-alabaster">₹2.58 L</span>
+                                <span class="font-mono text-xs text-alabaster/65">/ month</span>
+                            </div>
+                            <p class="font-mono text-[11px] text-alabaster/60 mt-1">
+                                Loan Principal: <strong id="loan-principal-output" class="text-alabaster">₹2.98 Cr</strong>
+                            </p>
+                        </div>
+
+                        <!-- Maharashtra Stamp Duty, Registration & Rental Yield Breakdown -->
+                        <div class="rounded-2xl bg-alabaster/5 border border-alabaster/10 divide-y divide-alabaster/10 font-mono text-xs">
+                            <div class="p-3.5 flex justify-between">
+                                <span class="text-alabaster/70">MAHARASHTRA STAMP DUTY (7% PMC)</span>
+                                <span id="stamp-duty-output" class="font-semibold text-alabaster">₹29.75 L</span>
+                            </div>
+                            <div class="p-3.5 flex justify-between">
+                                <span class="text-alabaster/70">REGISTRATION & LEGAL ESTIMATE</span>
+                                <span class="font-semibold text-alabaster">₹0.30 L (Capped)</span>
+                            </div>
+                            <div class="p-3.5 flex justify-between">
+                                <span class="text-alabaster/70">PROJECTED ANNUAL RENTAL YIELD</span>
+                                <span id="rental-yield-output" class="font-bold text-brassLight">₹22.8 L / yr (5.4%)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button 
+                        onclick="sendFinancialSheetWhatsApp()" 
+                        class="w-full py-4 rounded-xl bg-brass hover:bg-brassLight text-alabaster font-mono text-xs uppercase tracking-widest font-semibold transition-all shadow-lg"
+                    >
+                        Receive Custom Cost Sheet on WhatsApp →
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. NEIGHBORHOOD CONNECTIVITY & CONCIERGE FOOTER -->
+    <section id="connectivity" class="py-24 sm:py-32 px-4 sm:px-8 bg-alabaster/75">
+        <div class="max-w-7xl mx-auto space-y-12">
+            
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-brass block">[05] NEIGHBORHOOD CONNECTIVITY</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal text-slateBronze mt-2">
+                        At the nexus of <span class="italic">Pune’s</span> finest addresses.
+                    </h2>
+                </div>
+
+                <!-- Interactive Proximity Filter Tabs -->
+                <div class="flex flex-wrap gap-2" id="proximity-tabs">
+                    <button onclick="selectProximity('airport')" data-prox="airport" class="prox-tab px-4 py-2.5 rounded-xl bg-slateBronze text-alabaster font-mono text-xs font-semibold transition-all">
+                        ✈ Pune Airport • 12 Min
+                    </button>
+                    <button onclick="selectProximity('kp')" data-prox="kp" class="prox-tab px-4 py-2.5 rounded-xl bg-limestone border arch-border text-slateBronze font-mono text-xs font-semibold hover:border-brass transition-all">
+                        🌿 Koregaon Park • 6 Min
+                    </button>
+                    <button onclick="selectProximity('eon')" data-prox="eon" class="prox-tab px-4 py-2.5 rounded-xl bg-limestone border arch-border text-slateBronze font-mono text-xs font-semibold hover:border-brass transition-all">
+                        🏢 EON IT Park • 14 Min
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Connectivity Detail Card -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl bg-alabaster border arch-border-strong p-6 sm:p-10 shadow-sm reveal">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-oliveSage/15 text-oliveSage font-mono text-xs font-semibold" id="prox-badge">
+                        4.8 KM • SIGNAL-FREE VIP CORRIDOR
+                    </div>
+                    <h3 id="prox-title" class="font-serif text-3xl sm:text-4xl font-medium text-slateBronze">
+                        Pune International Airport (Lohegaon) — 12 Minutes
+                    </h3>
+                    <p id="prox-desc" class="text-sm sm:text-base text-mutedInk leading-relaxed">
+                        Effortless domestic and international departures via Kalyani Nagar Bridge and Airport Road—ideal for founders, diplomats, and frequent global flyers.
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 font-mono text-xs" id="prox-landmarks">
+                        <div class="p-3 rounded-xl bg-limestone border arch-border">
+                            <span class="text-mutedInk text-[10px] block">CORRIDOR</span>
+                            <span class="font-semibold text-slateBronze">Kalyani Nagar Bridge</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-limestone border arch-border">
+                            <span class="text-mutedInk text-[10px] block">DRIVE TIME</span>
+                            <span class="font-semibold text-brass">12 Mins Off-Peak</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-limestone border arch-border col-span-2 sm:col-span-1">
+                            <span class="text-mutedInk text-[10px] block">PRIVATE AVIATION</span>
+                            <span class="font-semibold text-slateBronze">General Aviation Gate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Site Address & Direct Walkthrough Card (5 Cols) -->
+                <div class="lg:col-span-5 rounded-2xl bg-limestone border arch-border p-6 sm:p-7 space-y-5">
+                    <div>
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-brass font-semibold block">EXPERIENCE GALLERY & SITE ADDRESS</span>
+                        <h4 class="font-serif text-2xl font-semibold text-slateBronze mt-1">Aurelia Residences & Sky Villas</h4>
+                        <p class="text-sm text-mutedInk mt-1 leading-relaxed">
+                            Lane 4 Riverfront Promenade, Kalyani Nagar – Koregaon Park Link, Pune 411006
+                        </p>
+                    </div>
+
+                    <div class="pt-3 border-t arch-border space-y-2.5 font-mono text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-mutedInk">PRIVATE VIEWINGS</span>
+                            <span class="font-semibold text-slateBronze">10:00 AM – 07:30 PM Daily</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-mutedInk">DIRECT ADVISORY DESK</span>
+                            <span class="font-semibold text-slateBronze">+91 98220 71400</span>
+                        </div>
+                    </div>
+
+                    <button 
+                        onclick="openWalkthroughDrawer('4 BHK Duplex Villa (3,480 sq.ft.)')" 
+                        class="w-full py-3.5 rounded-xl bg-slateBronze hover:bg-brass text-alabaster font-mono text-xs uppercase tracking-widest font-semibold transition-colors"
+                    >
+                        Schedule Chauffeur-Assisted Site Visit →
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CLEAN ARCHITECTURAL FOOTER -->
+    <footer class="bg-slateBronze text-alabaster/75 py-12 px-4 sm:px-8 border-t border-alabaster/10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs font-mono">
+            <div>
+                <span class="font-serif text-2xl font-semibold text-alabaster tracking-tight block">AURELIA RESIDENCES & SKY VILLAS</span>
+                <span class="text-alabaster/55 mt-1 block">Kalyani Nagar & Koregaon Park, Pune • MahaRERA: P52100054892</span>
+            </div>
+            <div class="text-alabaster/55 md:text-right">
+                <p>© 2026 Aurelia Realty Estates Pvt. Ltd. All Rights Reserved.</p>
+                <p class="text-brassLight mt-1">Crafted by OrbitX Labs • Luxury Real Estate Digital Flagship</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SLIDE-OVER PRIVATE WALKTHROUGH & WHATSAPP CONCIERGE DRAWER -->
+    <div id="walkthrough-backdrop" onclick="closeWalkthroughDrawer()" class="fixed inset-0 bg-slateBronze/60 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="walkthrough-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-alabaster text-slateBronze z-50 border-l arch-border-strong shadow-2xl transform translate-x-full transition-transform duration-500 ease-editorial flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-6 border-b arch-border bg-limestone flex items-center justify-between">
+            <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-brass font-bold">DIRECT DEVELOPER CONCIERGE</span>
+                <h3 class="font-serif text-2xl font-semibold text-slateBronze mt-0.5">Private Walkthrough</h3>
+            </div>
+            <button onclick="closeWalkthroughDrawer()" class="w-9 h-9 rounded-xl bg-alabaster hover:bg-slateBronze hover:text-alabaster border arch-border font-mono text-sm transition-colors">✕</button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-5">
+            <div class="p-4 rounded-2xl bg-limestone border border-brass/35">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-brass font-semibold block">SELECTED RESIDENCE INTEREST</span>
+                <p id="drawer-selected-typology" class="font-serif text-2xl font-medium text-slateBronze mt-0.5">4 BHK Duplex Villa (3,480 sq.ft.)</p>
+            </div>
+
+            <form id="walkthrough-form" onsubmit="submitWalkthrough(event)" class="space-y-4">
+                <div>
+                    <label class="block font-mono text-[11px] uppercase tracking-wider text-mutedInk mb-1.5">Full Name</label>
+                    <input type="text" id="wt-name" required placeholder="e.g. Vikramaditya Kirloskar" class="w-full px-4 py-3 rounded-xl bg-limestone border arch-border text-sm focus:outline-none focus:border-brass">
+                </div>
+
+                <div>
+                    <label class="block font-mono text-[11px] uppercase tracking-wider text-mutedInk mb-1.5">WhatsApp / Mobile Number</label>
+                    <input type="tel" id="wt-phone" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-limestone border arch-border text-sm focus:outline-none focus:border-brass">
+                </div>
+
+                <div>
+                    <label class="block font-mono text-[11px] uppercase tracking-wider text-mutedInk mb-1.5">Residence Typology</label>
+                    <select id="wt-typology-select" class="w-full px-4 py-3 rounded-xl bg-limestone border arch-border text-sm focus:outline-none focus:border-brass">
+                        <option value="3 BHK Sky Suite (2,150 sq.ft.)">3 BHK Sky Suite (2,150 sq.ft.) — ₹4.25 Cr*</option>
+                        <option value="4 BHK Duplex Villa (3,480 sq.ft.)">4 BHK Duplex Villa (3,480 sq.ft.) — ₹6.85 Cr*</option>
+                        <option value="5 BHK Crown Penthouse (5,200 sq.ft.)">5 BHK Crown Penthouse (5,200 sq.ft.) — ₹10.50 Cr*</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-mono text-[11px] uppercase tracking-wider text-mutedInk mb-1.5">Preferred Date</label>
+                        <input type="date" id="wt-date" required class="w-full px-3.5 py-3 rounded-xl bg-limestone border arch-border text-sm focus:outline-none focus:border-brass">
+                    </div>
+                    <div>
+                        <label class="block font-mono text-[11px] uppercase tracking-wider text-mutedInk mb-1.5">Time Slot</label>
+                        <select id="wt-time" class="w-full px-3.5 py-3 rounded-xl bg-limestone border arch-border text-sm focus:outline-none focus:border-brass">
+                            <option>11:00 AM (Morning Light)</option>
+                            <option>03:30 PM (Afternoon)</option>
+                            <option selected>05:30 PM (Sunset Deck)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2.5 pt-1">
+                    <input type="checkbox" id="wt-chauffeur" checked class="w-4 h-4 accent-brass rounded">
+                    <label for="wt-chauffeur" class="text-xs text-mutedInk">Request complimentary Mercedes-Maybach / E-Class pickup in Pune</label>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-xl bg-slateBronze hover:bg-brass text-alabaster font-mono text-xs uppercase tracking-widest font-semibold transition-all shadow-lg mt-2">
+                    Send Structured Inquiry to WhatsApp →
+                </button>
+            </form>
+
+            <!-- Confirmation Pass Card -->
+            <div id="wt-confirmation" class="hidden rounded-2xl bg-slateBronze text-alabaster p-5 space-y-3 border border-brass">
+                <div class="flex items-center justify-between border-b border-alabaster/15 pb-2.5 font-mono text-xs">
+                    <span class="text-brassLight font-bold">● PRIVATE PASS GENERATED</span>
+                    <span id="wt-pass-code">#AUR-411006</span>
+                </div>
+                <p id="wt-pass-details" class="font-serif text-xl text-alabaster leading-snug"></p>
+                <a id="wt-wa-direct" href="#" target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-brass text-alabaster font-mono text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2">
+                    <span>Open WhatsApp Concierge Chat</span>
+                    <span>↗</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- TOGGLEABLE BOTTOM-LEFT "ORBITX PITCH MODE" PILL -->
+    <div class="fixed bottom-5 left-5 z-40">
+        <div id="orbitx-pitch-panel" class="hidden mb-3 w-80 sm:w-96 p-5 rounded-3xl bg-slateBronze text-alabaster border border-brass shadow-2xl space-y-3">
+            <div class="flex items-center justify-between border-b border-alabaster/15 pb-2.5">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-brass">ORBITX LABS • REAL ESTATE PITCH MODE</span>
+                <button onclick="toggleOrbitXPitch()" class="font-mono text-xs text-alabaster/60 hover:text-alabaster">✕</button>
+            </div>
+            <p class="text-xs text-alabaster/80 leading-relaxed">
+                How this bespoke flagship saves boutique developers lakhs in portal commissions and captures high-intent HNWI buyers directly:
+            </p>
+            <ul class="space-y-2 text-xs text-alabaster/90">
+                <li class="flex items-start gap-2">
+                    <span class="font-mono text-brass font-bold">01.</span>
+                    <span><strong>Zero Portal Lead Leakage:</strong> Eliminates 99acres/Housing aggregator clutter where your ₹4 Cr+ buyers get poached by rival brokers.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-mono text-brass font-bold">02.</span>
+                    <span><strong>Interactive SVG Blueprint Studio:</strong> Clickable room hotspots let buyers experience carpet proportions before stepping onto the site.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-mono text-brass font-bold">03.</span>
+                    <span><strong>PMC Stamp Duty & Yield Calculator:</strong> Pre-qualifies financial readiness and sends structured WhatsApp cost-sheet leads directly to your sales head.</span>
+                </li>
+            </ul>
+        </div>
+
+        <button onclick="toggleOrbitXPitch()" class="px-4 py-3 rounded-full bg-slateBronze hover:bg-brass text-alabaster border border-brass/60 shadow-2xl font-mono text-xs font-semibold flex items-center gap-2.5 transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-brass animate-pulse"></span>
+            <span id="orbitx-pitch-label">OrbitX Pitch Mode: Off</span>
+        </button>
+    </div>
+
+    <!-- TOAST FEEDBACK -->
+    <div id="toast-pill" class="fixed bottom-5 right-5 z-50 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300 bg-slateBronze text-alabaster px-5 py-3 rounded-full shadow-2xl font-mono text-xs font-semibold flex items-center gap-2.5 border border-brass/40">
+        <span class="w-2 h-2 rounded-full bg-brass"></span>
+        <span id="toast-text">Updated</span>
+    </div>
+
+    <!-- INTERACTIVE APPLICATION SCRIPT -->
+    <script>
+        // 1. Floorplan & Residence Typology Studio Data
+        const typologies = [
+            {
+                id: "3bhk",
+                tabLabel: "3 BHK Sky Suite (2,150 sq.ft.)",
+                fullTitle: "3 BHK Sky Suite (2,150 sq.ft.)",
+                name: "3 BHK Sky Suite",
+                sheet: "SHEET A-101 • EAST-WEST RIVERFRONT WING",
+                badge: "EAST-WEST VASTU COMPLIANT",
+                towers: "Levels 04 – 14",
+                subtitle: "Expands across a private wing with a 28-foot cantilevered river-facing deck, dry & wet gourmet kitchens, and biometric lift foyer.",
+                carpet: "2,150 sq.ft.",
+                deck: "410 sq.ft.",
+                totalArea: "2,560 sq.ft.",
+                vastu: "East Entry • North-East Deck",
+                parking: "3 Covered EV Bays",
+                price: "₹4.25 Cr*",
+                hotspots: [
+                    { id: "master", x: 112, y: 112, tag: "MASTER SUITE", title: "Riverfront Master Suite & Walk-In Wardrobe", dim: "22'0\" × 19'0\"", desc: "420 sq.ft. corner suite with Italian Botticino marble bath, freestanding soaking tub, and private east balcony." },
+                    { id: "deck", x: 295, y: 155, tag: "SKY DECK", title: "28-Foot Cantilevered Riverfront Deck", dim: "28'0\" × 11'6\"", desc: "Frameless glass balustrade overlooking the Mula-Mutha canopy with integrated outdoor bar counter." },
+                    { id: "foyer", x: 185, y: 245, tag: "PRIVATE FOYER", title: "Biometric Lift Vestibule & Formal Salon", dim: "34'0\" × 21'0\"", desc: "Dual Mitsubishi elevators open directly into your private arrival gallery separated from staff service access." }
+                ],
+                svg: `
+                    <svg viewBox="0 0 420 310" class="w-full h-auto">
+                        <!-- Outer Structural Walls -->
+                        <rect x="45" y="35" width="330" height="240" fill="#FCFBF8" stroke="#1B1A18" stroke-width="2.2"/>
+                        <!-- Interior Partition Walls -->
+                        <line x1="165" y1="35" x2="165" y2="180" stroke="#1B1A18" stroke-width="1.5"/>
+                        <line x1="45" y1="180" x2="265" y2="180" stroke="#1B1A18" stroke-width="1.5"/>
+                        <line x1="265" y1="35" x2="265" y2="275" stroke="#B08448" stroke-width="1.6" stroke-dasharray="4 3"/>
+                        <!-- Sky Deck Hatching -->
+                        <rect x="266" y="36" width="108" height="238" fill="#4D5A4B" opacity="0.1"/>
+                        <!-- Architectural Labels -->
+                        <text x="105" y="85" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#1B1A18" font-weight="600">MASTER SUITE</text>
+                        <text x="215" y="105" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#1B1A18" font-weight="600">FORMAL SALON</text>
+                        <text x="115" y="232" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#5B5852">SUITE 02 & 03</text>
+                        <text x="215" y="220" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#5B5852">PRIVATE FOYER</text>
+                        <text x="320" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#4D5A4B" font-weight="600">28' SKY DECK</text>
+                        <!-- Compass -->
+                        <circle cx="388" cy="24" r="11" fill="none" stroke="#1B1A18" stroke-width="1"/>
+                        <text x="388" y="27" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#B08448" font-weight="700">N</text>
+                    </svg>
+                `
+            },
+            {
+                id: "4bhk",
+                tabLabel: "4 BHK Duplex Villa (3,480 sq.ft.)",
+                fullTitle: "4 BHK Duplex Villa (3,480 sq.ft.)",
+                name: "4 BHK Duplex Villa",
+                sheet: "SHEET B-204 • DOUBLE-HEIGHT SKY VILLA",
+                badge: "22-FT DOUBLE-HEIGHT VOLUME",
+                towers: "Levels 15 – 20",
+                subtitle: "A two-level villa in the sky featuring a dramatic 22-foot double-height living atrium, floating travertine staircase, and private plunge terrace.",
+                carpet: "3,480 sq.ft.",
+                deck: "640 sq.ft.",
+                totalArea: "4,120 sq.ft.",
+                vastu: "North-East Entry • East Plunge Deck",
+                parking: "4 Covered EV Bays",
+                price: "₹6.85 Cr*",
+                hotspots: [
+                    { id: "atrium", x: 185, y: 120, tag: "DOUBLE-HEIGHT ATRIUM", title: "22-Foot Triple-Aspect Living Salon", dim: "38'0\" × 24'0\"", desc: "Soaring double-height glazing with motorized solar shades and a sculptural cantilevered travertine stair." },
+                    { id: "plunge", x: 315, y: 165, tag: "PRIVATE PLUNGE", title: "Heated Sky Plunge & Timber Lounge", dim: "32'0\" × 14'0\"", desc: "Private outdoor splash pool with automated cover, herb planter wall, and sunset dining pergola." },
+                    { id: "master4", x: 95, y: 215, tag: "UPPER SANCTUARY", title: "Upper-Level Owner’s Wing & Study", dim: "26'0\" × 20'0\"", desc: "Entire upper mezzanine dedicated to the primary suite, private library study, and dual dressing rooms." }
+                ],
+                svg: `
+                    <svg viewBox="0 0 420 310" class="w-full h-auto">
+                        <rect x="35" y="30" width="350" height="250" fill="#FCFBF8" stroke="#1B1A18" stroke-width="2.2"/>
+                        <!-- Double Height Void Cross -->
+                        <rect x="130" y="55" width="145" height="135" fill="#B08448" opacity="0.08" stroke="#B08448" stroke-width="1.2"/>
+                        <line x1="130" y1="55" x2="275" y2="190" stroke="#B08448" stroke-width="0.9" stroke-dasharray="3 3"/>
+                        <line x1="275" y1="55" x2="130" y2="190" stroke="#B08448" stroke-width="0.9" stroke-dasharray="3 3"/>
+                        <!-- Plunge Pool Zone -->
+                        <rect x="285" y="45" width="88" height="220" fill="#4D5A4B" opacity="0.16" stroke="#4D5A4B" stroke-width="1.4"/>
+                        <!-- Labels -->
+                        <text x="202" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#1B1A18" font-weight="600">22' DOUBLE-HEIGHT</text>
+                        <text x="82" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#5B5852">SHOW KITCHEN</text>
+                        <text x="105" y="242" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#1B1A18" font-weight="600">OWNER'S WING</text>
+                        <text x="329" y="135" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#4D5A4B" font-weight="600">SKY PLUNGE</text>
+                    </svg>
+                `
+            },
+            {
+                id: "5bhk",
+                tabLabel: "5 BHK Crown Penthouse (5,200 sq.ft.)",
+                fullTitle: "5 BHK Crown Penthouse (5,200 sq.ft.)",
+                name: "5 BHK Crown Penthouse",
+                sheet: "SHEET C-220 • CROWN ROOFTOP MANSION",
+                badge: "360° PANORAMIC CROWN RESIDENCE",
+                towers: "Levels 21 & 22 (Top Crown)",
+                subtitle: "One of only two crowning residences in Kalyani Nagar—complete with a private rooftop lap pool, home cinema, and 1,150 sq.ft. landscaped sky garden.",
+                carpet: "5,200 sq.ft.",
+                deck: "1,150 sq.ft.",
+                totalArea: "6,350 sq.ft.",
+                vastu: "100% Vastu Sovereign Plate",
+                parking: "5 Covered EV Super-Bays",
+                price: "₹10.50 Cr*",
+                hotspots: [
+                    { id: "garden", x: 310, y: 125, tag: "ROOFTOP GARDEN", title: "1,150 sq.ft. Private Sky Garden & Lap Pool", dim: "45'0\" × 25'0\"", desc: "Private temperature-controlled lap pool, outdoor teppanyaki kitchen, and mature frangipani courtyard." },
+                    { id: "cinema", x: 105, y: 115, tag: "PRIVATE CINEMA", title: "Acoustic Dolby Atmos Screening Lounge", dim: "24'0\" × 18'0\"", desc: "Sound-isolated private screening room with custom Italian leather recliners and walk-in wine cellar." },
+                    { id: "grand", x: 195, y: 215, tag: "GRAND PAVILION", title: "360° River & Park Panoramic Living Pavilion", dim: "46'0\" × 28'0\"", desc: "Uninterrupted views across Koregaon Park’s green canopy and the Mula-Mutha riverfront." }
+                ],
+                svg: `
+                    <svg viewBox="0 0 420 310" class="w-full h-auto">
+                        <rect x="30" y="28" width="360" height="254" fill="#FCFBF8" stroke="#1B1A18" stroke-width="2.4"/>
+                        <rect x="44" y="42" width="130" height="115" fill="#1B1A18" opacity="0.06" stroke="#1B1A18" stroke-width="1.2"/>
+                        <rect x="260" y="42" width="116" height="226" fill="#4D5A4B" opacity="0.18" stroke="#4D5A4B" stroke-width="1.5"/>
+                        <line x1="44" y1="172" x2="260" y2="172" stroke="#B08448" stroke-width="1.5"/>
+                        <text x="109" y="92" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#1B1A18" font-weight="600">PRIVATE CINEMA</text>
+                        <text x="160" y="242" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#1B1A18" font-weight="600">GRAND PAVILION</text>
+                        <text x="318" y="98" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#4D5A4B" font-weight="600">SKY GARDEN</text>
+                    </svg>
+                `
+            }
+        ];
+
+        let currentTypology = typologies[0];
+        let activeHotspotId = typologies[0].hotspots[0].id;
+
+        function renderTypologyTabs() {
+            const container = document.getElementById('typology-tabs');
+            container.innerHTML = typologies.map(t => {
+                const isActive = t.id === currentTypology.id;
+                return `
+                    <button 
+                        onclick="selectTypology('${t.id}')" 
+                        class="px-4 py-2.5 rounded-xl font-mono text-xs font-semibold transition-all ${
+                            isActive 
+                            ? 'bg-slateBronze text-alabaster shadow-md' 
+                            : 'bg-alabaster hover:bg-stoneSand text-slateBronze border arch-border'
+                        }"
+                    >
+                        ${t.tabLabel}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectTypology(id) {
+            const found = typologies.find(t => t.id === id);
+            if (!found) return;
+            currentTypology = found;
+            activeHotspotId = found.hotspots[0].id;
+            renderTypologyTabs();
+            renderBlueprintAndSpecs();
+        }
+
+        function selectHotspot(hsId) {
+            activeHotspotId = hsId;
+            renderBlueprintAndSpecs();
+        }
+
+        function renderBlueprintAndSpecs() {
+            const t = currentTypology;
+            document.getElementById('bp-sheet-code').textContent = t.sheet;
+            document.getElementById('typo-badge').textContent = t.badge;
+            document.getElementById('typo-towers').textContent = t.towers;
+            document.getElementById('typo-name').textContent = t.name;
+            document.getElementById('typo-subtitle').textContent = t.subtitle;
+            document.getElementById('typo-carpet').textContent = t.carpet;
+            document.getElementById('typo-deck').textContent = t.deck;
+            document.getElementById('typo-total-area').textContent = t.totalArea;
+            document.getElementById('typo-vastu').textContent = t.vastu;
+            document.getElementById('typo-parking').textContent = t.parking;
+            document.getElementById('typo-price').textContent = t.price;
+
+            // Render Blueprint + Interactive Pulsing Room Hotspots
+            const canvas = document.getElementById('blueprint-canvas');
+            const hotspotButtons = t.hotspots.map((hs, index) => {
+                const leftPct = (hs.x / 420) * 100;
+                const topPct = (hs.y / 310) * 100;
+                const isSelected = hs.id === activeHotspotId;
+                return `
+                    <button 
+                        type="button"
+                        onclick="selectHotspot('${hs.id}')"
+                        style="left: ${leftPct}%; top: ${topPct}%;"
+                        class="hotspot-pulse -translate-x-1/2 -translate-y-1/2 absolute w-7 h-7 rounded-full font-mono text-[11px] font-bold flex items-center justify-center transition-transform hover:scale-110 shadow-lg ${
+                            isSelected 
+                            ? 'bg-brass text-alabaster ring-4 ring-brass/30' 
+                            : 'bg-slateBronze text-alabaster'
+                        }"
+                        title="Inspect ${hs.tag}"
+                    >
+                        0${index + 1}
+                    </button>
+                `;
+            }).join('');
+
+            canvas.innerHTML = `<div class="relative w-full">${t.svg}${hotspotButtons}</div>`;
+
+            // Update Room Inspector Readout
+            const activeHs = t.hotspots.find(h => h.id === activeHotspotId) || t.hotspots[0];
+            document.getElementById('hotspot-zone-tag').textContent = `SELECTED ZONE • ${activeHs.tag}`;
+            document.getElementById('hotspot-title').textContent = activeHs.title;
+            document.getElementById('hotspot-desc').textContent = activeHs.desc;
+            document.getElementById('hotspot-dim').textContent = activeHs.dim;
+        }
+
+        function requestFloorplanPDF() {
+            const msg = `Hello Aurelia Residences Advisory Desk (Pune)!%0APlease share the detailed *RERA Floorplan PDF & Cost Sheet* for:%0A• Residence: ${currentTypology.fullTitle}%0A• Indicative Value: ${currentTypology.price}`;
+            showToast("Opening WhatsApp to receive Floorplan PDF...");
+            window.open(`https://wa.me/919822071400?text=${msg}`, '_blank');
+        }
+
+        // 2. Interactive EMI, Stamp Duty & Investment Calculator
+        let calcPriceCr = 4.25;
+        let calcTierName = "3 BHK Sky Suite";
+
+        function setCalcTier(priceCr, name) {
+            calcPriceCr = priceCr;
+            calcTierName = name;
+            document.getElementById('calc-selected-name').textContent = name;
+
+            document.querySelectorAll('#calc-tier-buttons .calc-tier-btn').forEach(btn => {
+                const match = parseFloat(btn.getAttribute('data-price')) === priceCr;
+                if (match) {
+                    btn.className = "calc-tier-btn p-3.5 rounded-xl bg-slateBronze text-alabaster font-mono text-xs text-left transition-all shadow-md";
+                    btn.querySelector('span:last-child').className = "text-brassLight text-[11px]";
+                } else {
+                    btn.className = "calc-tier-btn p-3.5 rounded-xl bg-limestone border arch-border text-slateBronze font-mono text-xs text-left hover:border-brass transition-all";
+                    btn.querySelector('span:last-child').className = "text-mutedInk text-[11px]";
+                }
+            });
+            calculateAcquisition();
+        }
+
+        function calculateAcquisition() {
+            const dpPct = parseFloat(document.getElementById('dp-slider').value);
+            const tenureYrs = parseInt(document.getElementById('tenure-slider').value, 10);
+            const annualRate = parseFloat(document.getElementById('rate-slider').value);
+
+            const totalRupees = calcPriceCr * 10000000;
+            const downPaymentRupees = totalRupees * (dpPct / 100);
+            const loanPrincipalRupees = totalRupees - downPaymentRupees;
+
+            const monthlyRate = annualRate / 12 / 100;
+            const months = tenureYrs * 12;
+            const emiRupees = (loanPrincipalRupees * monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
+
+            const emiLakhs = emiRupees / 100000;
+            const stampDutyLakhs = (totalRupees * 0.07) / 100000; // 7% PMC Maharashtra Stamp Duty
+            const annualRentalLakhs = (totalRupees * 0.054) / 100000; // ~5.4% Kalyani Nagar Luxury Yield
+
+            document.getElementById('dp-percent-val').textContent = dpPct;
+            document.getElementById('dp-amount-val').textContent = `₹${(downPaymentRupees / 10000000).toFixed(2)} Cr`;
+            document.getElementById('tenure-val').textContent = tenureYrs;
+            document.getElementById('rate-val').textContent = annualRate.toFixed(2);
+
+            document.getElementById('emi-output').textContent = `₹${emiLakhs.toFixed(2)} L`;
+            document.getElementById('loan-principal-output').textContent = `₹${(loanPrincipalRupees / 10000000).toFixed(2)} Cr`;
+            document.getElementById('stamp-duty-output').textContent = `₹${stampDutyLakhs.toFixed(2)} L`;
+            document.getElementById('rental-yield-output').textContent = `₹${annualRentalLakhs.toFixed(1)} L / yr (5.4%)`;
+        }
+
+        function sendFinancialSheetWhatsApp() {
+            const emi = document.getElementById('emi-output').textContent;
+            const dp = document.getElementById('dp-percent-val').textContent;
+            const msg = `Hello Aurelia Advisory Desk!%0APlease send the detailed payment schedule & cost sheet:%0A• Residence: ${calcTierName} (₹${calcPriceCr.toFixed(2)} Cr)%0A• Down Payment: ${dp}%%0A• Estimated Monthly EMI: ${emi}`;
+            window.open(`https://wa.me/919822071400?text=${msg}`, '_blank');
+        }
+
+        // 3. Neighborhood Connectivity Tabs
+        const proximityData = {
+            airport: {
+                badge: "4.8 KM • SIGNAL-FREE VIP CORRIDOR",
+                title: "Pune International Airport (Lohegaon) — 12 Minutes",
+                desc: "Effortless domestic and international departures via Kalyani Nagar Bridge and Airport Road—ideal for founders, diplomats, and frequent global flyers.",
+                items: [
+                    { label: "CORRIDOR", val: "Kalyani Nagar Bridge" },
+                    { label: "DRIVE TIME", val: "12 Mins Off-Peak" },
+                    { label: "PRIVATE AVIATION", val: "General Aviation Gate" }
+                ]
+            },
+            kp: {
+                badge: "1.9 KM • TREE-LINED LANE ACCESS",
+                title: "Koregaon Park North Main Road — 6 Minutes",
+                desc: "Immediate proximity to Pune’s premier fine-dining restaurants, boutique art galleries, Osho Teerth Park, and private wellness clubs while preserving riverfront serenity.",
+                items: [
+                    { label: "ACCESS", val: "North Main Road Link" },
+                    { label: "FINE DINING", val: "6 Mins Chauffeur Drive" },
+                    { label: "GREENS", val: "Osho Teerth Park Adjacent" }
+                ]
+            },
+            eon: {
+                badge: "6.4 KM • RIVERFRONT EXPRESS LINK",
+                title: "EON IT Park & World Trade Center Kharadi — 14 Minutes",
+                desc: "Direct eastbound connectivity along the Kharadi riverfront bypass for C-suite executives and global technology leaders.",
+                items: [
+                    { label: "BUSINESS HUB", val: "WTC & EON Free Zone" },
+                    { label: "COMMUTE", val: "14 Mins Riverfront Link" },
+                    { label: "METRO ACCESS", val: "Kalyani Nagar Station (3 Min)" }
+                ]
+            }
+        };
+
+        function selectProximity(key) {
+            const data = proximityData[key];
+            if (!data) return;
+            document.getElementById('prox-badge').textContent = data.badge;
+            document.getElementById('prox-title').textContent = data.title;
+            document.getElementById('prox-desc').textContent = data.desc;
+            document.getElementById('prox-landmarks').innerHTML = data.items.map(item => `
+                <div class="p-3 rounded-xl bg-limestone border arch-border">
+                    <span class="text-mutedInk text-[10px] block">${item.label}</span>
+                    <span class="font-semibold text-slateBronze">${item.val}</span>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('#proximity-tabs .prox-tab').forEach(btn => {
+                const match = btn.getAttribute('data-prox') === key;
+                btn.className = match
+                    ? "prox-tab px-4 py-2.5 rounded-xl bg-slateBronze text-alabaster font-mono text-xs font-semibold transition-all"
+                    : "prox-tab px-4 py-2.5 rounded-xl bg-limestone border arch-border text-slateBronze font-mono text-xs font-semibold hover:border-brass transition-all";
+            });
+        }
+
+        // 4. Slide-Over Private Walkthrough Drawer
+        function openWalkthroughDrawer(typologyTitle) {
+            document.getElementById('drawer-selected-typology').textContent = typologyTitle;
+            const sel = document.getElementById('wt-typology-select');
+            if (sel) sel.value = typologyTitle;
+
+            document.getElementById('wt-confirmation').classList.add('hidden');
+            document.getElementById('walkthrough-form').classList.remove('hidden');
+
+            const drawer = document.getElementById('walkthrough-drawer');
+            const backdrop = document.getElementById('walkthrough-backdrop');
+            backdrop.classList.remove('hidden');
+            setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+            drawer.classList.remove('translate-x-full');
+        }
+
+        function closeWalkthroughDrawer() {
+            const drawer = document.getElementById('walkthrough-drawer');
+            const backdrop = document.getElementById('walkthrough-backdrop');
+            drawer.classList.add('translate-x-full');
+            backdrop.classList.add('opacity-0');
+            setTimeout(() => backdrop.classList.add('hidden'), 300);
+        }
+
+        function submitWalkthrough(e) {
+            e.preventDefault();
+            const name = document.getElementById('wt-name').value.trim();
+            const phone = document.getElementById('wt-phone').value.trim();
+            const typo = document.getElementById('wt-typology-select').value;
+            const date = document.getElementById('wt-date').value;
+            const time = document.getElementById('wt-time').value;
+            const chauffeur = document.getElementById('wt-chauffeur').checked ? "Yes (Chauffeur Pickup)" : "Self-Arrival";
+            const code = `#AUR-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            document.getElementById('wt-pass-code').textContent = code;
+            document.getElementById('wt-pass-details').textContent = `${name} • ${typo} on ${date} (${time})`;
+
+            const waText = `Hello Aurelia Residences & Sky Villas (Pune)!%0APrivate Walkthrough Request (${code}):%0A• Guest: ${name} (${phone})%0A• Residence: ${typo}%0A• Date & Slot: ${date} at ${time}%0A• Arrival: ${chauffeur}`;
+            document.getElementById('wt-wa-direct').href = `https://wa.me/919822071400?text=${encodeURIComponent(waText).replace(/%250A/g, '%0A')}`;
+
+            document.getElementById('walkthrough-form').classList.add('hidden');
+            document.getElementById('wt-confirmation').classList.remove('hidden');
+            showToast("Private Walkthrough Pass Issued!");
+        }
+
+        // 5. OrbitX Pitch Mode Toggle
+        function toggleOrbitXPitch() {
+            document.body.classList.toggle('pitch-mode-active');
+            const active = document.body.classList.contains('pitch-mode-active');
+            document.getElementById('orbitx-pitch-label').textContent = active ? "OrbitX Pitch Mode: Active" : "OrbitX Pitch Mode: Off";
+            const panel = document.getElementById('orbitx-pitch-panel');
+            if (active) panel.classList.remove('hidden');
+            else panel.classList.add('hidden');
+        }
+
+        // 6. Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            const pill = document.getElementById('toast-pill');
+            document.getElementById('toast-text').textContent = msg;
+            pill.classList.remove('translate-y-10', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                pill.classList.add('translate-y-10', 'opacity-0');
+            }, 2800);
+        }
+
+        // 7. Initialize on Window Load
+        window.onload = function () {
+            const wtDate = document.getElementById('wt-date');
+            if (wtDate) wtDate.valueAsDate = new Date();
+
+            renderTypologyTabs();
+            renderBlueprintAndSpecs();
+            calculateAcquisition();
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        };
+    </script>
+</body>
+</html>

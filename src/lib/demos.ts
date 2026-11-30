@@ -36,6 +36,15 @@ export const DESIGN_DEMOS: DesignDemo[] = [
     badge: "Concept Design",
     frameBackground: "#0E0F10",
   },
+  {
+    slug: "aurelia-residences",
+    title: "Aurelia Residences & Sky Villas",
+    subtitle: "Luxury Real Estate Flagship · Kalyani Nagar & Koregaon Park, Pune",
+    htmlPath: "/designs/aurelia-residences.html",
+    caseStudyPath: "/work/aurelia-residences",
+    badge: "Concept Design",
+    frameBackground: "#F5F2EC",
+  },
 ];
 
 export function getDesignDemo(slug: string): DesignDemo | null {
