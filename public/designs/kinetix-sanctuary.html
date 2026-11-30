@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINETIX — Performance & Recovery Sanctuary • Baner-Balewadi, Pune</title>
+
+    <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0E0F10',
+                        basalt: '#16181A',
+                        slateCard: '#1D2023',
+                        bone: '#EFECE6',
+                        stone: '#9A968E',
+                        ember: '#C87A4B',
+                        emberLight: '#DDA077',
+                        sage: '#6E8576',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    transitionTimingFunction: {
+                        'sanctuary': 'cubic-bezier(0.16, 1, 0.3, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Nocturnal Architectural Surface & Subtle Grain */
+        body {
+            background-color: #0E0F10;
+            color: #EFECE6;
+            background-image: 
+                radial-gradient(circle at 85% 15%, rgba(200, 122, 75, 0.08), transparent 45%),
+                radial-gradient(circle at 10% 75%, rgba(110, 133, 118, 0.06), transparent 45%);
+        }
+
+        .film-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .hairline {
+            border-color: rgba(239, 236, 230, 0.1);
+        }
+        .hairline-strong {
+            border-color: rgba(239, 236, 230, 0.18);
+        }
+
+        /* Editorial Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-1 { transition-delay: 100ms; }
+        .delay-2 { transition-delay: 200ms; }
+        .delay-3 { transition-delay: 300ms; }
+
+        /* Smooth Panel Crossfade */
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .panel-animate {
+            animation: panelFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* OrbitX Labs Pitch Mode Overlay Highlights */
+        .pitch-note {
+            display: none;
+        }
+        body.pitch-active .pitch-note {
+            display: inline-flex;
+        }
+        body.pitch-active .pitch-frame {
+            outline: 1.5px dashed #C87A4B;
+            outline-offset: 8px;
+            border-radius: 1.75rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #0E0F10; }
+        ::-webkit-scrollbar-thumb { background: #2D3136; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C87A4B; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-ember selection:text-obsidian overflow-x-hidden">
+
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- 1. FROSTED GLASS ARCHITECTURAL NAVIGATION -->
+    <header class="fixed top-0 inset-x-0 z-30 px-4 sm:px-8 pt-4 transition-all duration-500">
+        <nav class="max-w-7xl mx-auto rounded-2xl bg-obsidian/80 backdrop-blur-xl border hairline px-4 sm:px-7 py-3 flex items-center justify-between gap-4 shadow-[0_16px_40px_rgba(0,0,0,0.45)]">
+            
+            <!-- Brand Monogram -->
+            <a href="#" class="flex items-center gap-3.5 group shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-basalt border hairline-strong flex items-center justify-center group-hover:border-ember transition-colors">
+                    <svg class="w-5 h-5 text-ember" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M6 5V23M6 14L19 5M11.5 10.5L21 23" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="21" cy="7" r="2" fill="#C87A4B" stroke="none"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wider text-bone block leading-none">KINETIX</span>
+                    <span class="font-mono text-[9px] uppercase tracking-[0.24em] text-stone block mt-1">Performance & Recovery</span>
+                </div>
+            </a>
+
+            <!-- Center Anchor Links -->
+            <div class="hidden lg:flex items-center gap-8 text-xs font-mono uppercase tracking-widest text-stone">
+                <a href="#sanctuary" class="hover:text-bone transition-colors">Sanctuary</a>
+                <a href="#disciplines" class="hover:text-bone transition-colors">Disciplines</a>
+                <a href="#schedule" class="hover:text-bone transition-colors">Schedule</a>
+                <a href="#membership" class="hover:text-bone transition-colors">Membership</a>
+            </div>
+
+            <!-- Live Sanctuary Capacity + CTA -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <div class="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-basalt border hairline font-mono text-[11px] text-stone">
+                    <span class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
+                    <span>Baner Sanctuary · <strong class="text-bone">14/28</strong> Spots Active</span>
+                </div>
+
+                <button 
+                    onclick="openPassDrawer('Private Sanctuary Tour', 'Complimentary 1-on-1 Walkthrough & Biometric Consult')" 
+                    class="px-4 sm:px-5 py-2.5 rounded-xl bg-ember hover:bg-emberLight text-obsidian font-mono text-xs uppercase tracking-wider font-semibold transition-all duration-300 shadow-lg shadow-ember/20"
+                >
+                    Book Private Tour
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="sanctuary" class="relative min-h-screen flex items-end pt-32 pb-14 sm:pb-20 px-4 sm:px-8 overflow-hidden border-b hairline">
+        <!-- Full-Bleed Atmospheric Architectural Fitness Photography -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85" 
+                onerror="this.src='https://placehold.co/1600x1000/16181A/EFECE6?text=KINETIX+Architectural+Sanctuary'"
+                alt="Moody architectural performance training sanctuary" 
+                class="w-full h-full object-cover object-center scale-105 opacity-45"
+            >
+            <!-- Warm Dark Gradient Vignette -->
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/80 to-obsidian/45"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/65 to-transparent"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto w-full relative z-10 space-y-12">
+            <!-- Hero Content Block -->
+            <div class="max-w-3xl space-y-6 pitch-frame p-2">
+                <div class="pitch-note items-center gap-2 px-3.5 py-1 rounded-full bg-ember text-obsidian font-mono text-[11px] font-bold">
+                    <span>✦ PITCH UPGRADE 01:</span> High-Ticket Positioning vs. Discount Gym Flyers
+                </div>
+
+                <!-- Coordinates Eyebrow -->
+                <div class="reveal inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-basalt/90 backdrop-blur-md border hairline font-mono text-[11px] tracking-widest text-ember">
+                    <span>18.5679° N, 73.7707° E</span>
+                    <span class="text-stone/40">·</span>
+                    <span class="text-bone/85">BANER-BALEWADI, PUNE</span>
+                </div>
+
+                <!-- Expressive Serif Headline -->
+                <h1 class="reveal delay-1 font-serif text-5xl sm:text-7xl lg:text-[5.25rem] font-normal leading-[0.98] tracking-tight text-bone">
+                    Where <span class="italic font-light text-ember">Strength</span><br>
+                    Meets Stillness.
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="reveal delay-2 text-base sm:text-lg text-stone max-w-xl leading-relaxed font-normal">
+                    Pune’s first private architectural training club, bespoke oak Reformer Pilates studio, and Nordic contrast thermal bathhouse—capped strictly at 220 founding members.
+                </p>
+
+                <!-- Dual CTAs -->
+                <div class="reveal delay-3 flex flex-wrap items-center gap-4 pt-2">
+                    <a href="#membership" class="px-7 py-4 rounded-xl bg-bone hover:bg-ember text-obsidian font-mono text-xs uppercase tracking-widest font-semibold transition-all duration-300 shadow-xl inline-flex items-center gap-3 group">
+                        <span>Configure Membership</span>
+                        <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+                    </a>
+                    <a href="#disciplines" class="px-7 py-4 rounded-xl bg-basalt/85 hover:bg-slateCard text-bone border hairline-strong font-mono text-xs uppercase tracking-widest font-semibold transition-all backdrop-blur-md">
+                        Explore Disciplines
+                    </a>
+                </div>
+            </div>
+
+            <!-- Floating Glass KPI Strip -->
+            <div class="reveal delay-3 rounded-2xl bg-basalt/75 backdrop-blur-xl border hairline-strong p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-bone/10">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-obsidian border hairline flex items-center justify-center font-mono text-sm font-bold text-ember shrink-0">01</div>
+                    <div>
+                        <p class="font-serif text-xl sm:text-2xl text-bone">Max 12 Per Studio</p>
+                        <p class="font-mono text-[11px] text-stone uppercase tracking-wider mt-0.5">Zero Crowding • Dedicated Coaching</p>
+                    </div>
+                </div>
+
+                <div class="pt-4 md:pt-0 md:pl-6 flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-obsidian border hairline flex items-center justify-center font-mono text-sm font-bold text-ember shrink-0">02</div>
+                    <div>
+                        <p class="font-serif text-xl sm:text-2xl text-bone">3°C Cold Plunge + 85°C Infrared</p>
+                        <p class="font-mono text-[11px] text-stone uppercase tracking-wider mt-0.5">Contrast Thermal Recovery Suite</p>
+                    </div>
+                </div>
+
+                <div class="pt-4 md:pt-0 md:pl-6 flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-obsidian border hairline flex items-center justify-center font-mono text-sm font-bold text-sage shrink-0">03</div>
+                    <div>
+                        <p class="font-serif text-xl sm:text-2xl text-bone">1-on-1 Biometric Onboarding</p>
+                        <p class="font-mono text-[11px] text-stone uppercase tracking-wider mt-0.5">DEXA Body Scan & VO2 Baseline</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FOUR SIGNATURE DISCIPLINES SHOWCASE (INTERACTIVE EXPLORER) -->
+    <section id="disciplines" class="py-24 sm:py-32 px-4 sm:px-8 border-b hairline relative">
+        <div class="max-w-7xl mx-auto">
+            <!-- Header -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 reveal">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-ember block">[01] ARCHITECTURAL MODALITIES</span>
+                    <h2 class="font-serif text-4xl sm:text-6xl font-normal text-bone mt-2 leading-tight">
+                        Four pillars of <span class="italic text-ember">human</span> longevity.
+                    </h2>
+                </div>
+                <p class="text-sm sm:text-base text-stone max-w-md leading-relaxed">
+                    Select a studio discipline below to inspect equipment specifications, coach-to-member ratios, and reserve an introductory session.
+                </p>
+            </div>
+
+            <!-- Interactive Split Explorer -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+                
+                <!-- Left Selector Tabs (5 Cols) -->
+                <div class="lg:col-span-5 flex flex-col justify-between gap-3" id="discipline-tabs">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Right Rich Detail Preview Panel (7 Cols) -->
+                <div class="lg:col-span-7">
+                    <div id="discipline-panel" class="panel-animate h-full rounded-3xl bg-basalt border hairline-strong overflow-hidden flex flex-col justify-between shadow-2xl">
+                        <!-- Top Image Banner -->
+                        <div class="relative h-64 sm:h-72 overflow-hidden bg-obsidian">
+                            <img 
+                                id="disc-img"
+                                src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=85" 
+                                onerror="this.src='https://placehold.co/900x500/16181A/EFECE6?text=KINETIX+Studio'"
+                                alt="Discipline Studio" 
+                                class="w-full h-full object-cover transition-transform duration-700"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-basalt via-basalt/25 to-transparent"></div>
+                            <div class="absolute top-4 left-4 flex items-center gap-2">
+                                <span id="disc-room" class="px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border hairline font-mono text-[11px] text-ember">
+                                    STUDIO 01 • GROUND ATRIUM
+                                </span>
+                            </div>
+                            <div class="absolute bottom-4 left-6 right-6 flex items-end justify-between gap-4">
+                                <h3 id="disc-title" class="font-serif text-3xl sm:text-4xl font-medium text-bone">Strength & Hypertrophy Lab</h3>
+                            </div>
+                        </div>
+
+                        <!-- Body Specs -->
+                        <div class="p-6 sm:p-8 space-y-6 flex-1 flex flex-col justify-between">
+                            <p id="disc-desc" class="text-sm sm:text-base text-stone leading-relaxed">
+                                Engineered for measurable progressive overload without commercial gym chaos. Outfitted with calibrated Eleiko competition racks, velocity-based bar trackers, and custom-knurled dumbbells.
+                            </p>
+
+                            <!-- 3 Precision Metric Boxes -->
+                            <div class="grid grid-cols-3 gap-3 font-mono">
+                                <div class="p-3.5 rounded-2xl bg-obsidian border hairline">
+                                    <span class="text-[10px] text-stone uppercase block">DURATION</span>
+                                    <span id="disc-duration" class="text-xs sm:text-sm font-semibold text-bone mt-1 block">60 Minutes</span>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-obsidian border hairline">
+                                    <span class="text-[10px] text-stone uppercase block">INTENSITY</span>
+                                    <span id="disc-intensity" class="text-xs sm:text-sm font-semibold text-ember mt-1 block">High • RPE 8–9</span>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-obsidian border hairline">
+                                    <span class="text-[10px] text-stone uppercase block">COACH RATIO</span>
+                                    <span id="disc-ratio" class="text-xs sm:text-sm font-semibold text-bone mt-1 block">Max 10 Athletes</span>
+                                </div>
+                            </div>
+
+                            <!-- Key Equipment Chips + CTA -->
+                            <div class="pt-4 border-t hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <span class="font-mono text-[10px] uppercase tracking-wider text-stone block mb-1.5">KEY APPARATUS</span>
+                                    <div id="disc-equipment" class="flex flex-wrap gap-1.5">
+                                        <!-- Chips injected via JS -->
+                                    </div>
+                                </div>
+
+                                <button 
+                                    onclick="reserveCurrentDiscipline()" 
+                                    class="px-5 py-3.5 rounded-xl bg-ember hover:bg-emberLight text-obsidian font-mono text-xs uppercase tracking-wider font-semibold transition-all shrink-0 shadow-lg shadow-ember/15"
+                                >
+                                    Reserve Trial Session →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. LIVE DAILY STUDIO SCHEDULE -->
+    <section id="schedule" class="py-24 sm:py-32 px-4 sm:px-8 border-b hairline bg-basalt/45 relative">
+        <div class="max-w-7xl mx-auto pitch-frame p-2 sm:p-4">
+            <div class="pitch-note items-center gap-2 px-3.5 py-1 rounded-full bg-ember text-obsidian font-mono text-[11px] font-bold mb-4">
+                <span>✦ PITCH UPGRADE 02:</span> Live Class Scarcity Engine Filling Off-Peak Reformer Slots
+            </div>
+
+            <!-- Header & Dual Filter Bars -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-ember block">[02] LIVE STUDIO TIMETABLE</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal text-bone mt-2">
+                        Daily small-group <span class="italic">programming.</span>
+                    </h2>
+                </div>
+
+                <!-- Day Filter Pills -->
+                <div class="inline-flex p-1.5 rounded-xl bg-obsidian border hairline self-start lg:self-auto font-mono text-xs" id="day-filter-pills">
+                    <button onclick="setScheduleDay('Mon–Wed')" data-day="Mon–Wed" class="day-pill px-4 py-2 rounded-lg bg-bone text-obsidian font-semibold transition-all">Mon–Wed</button>
+                    <button onclick="setScheduleDay('Thu–Fri')" data-day="Thu–Fri" class="day-pill px-4 py-2 rounded-lg text-stone hover:text-bone transition-all">Thu–Fri</button>
+                    <button onclick="setScheduleDay('Weekend')" data-day="Weekend" class="day-pill px-4 py-2 rounded-lg text-stone hover:text-bone transition-all">Weekend</button>
+                </div>
+            </div>
+
+            <!-- Discipline Filter Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-6 no-scrollbar reveal" id="sched-disc-pills">
+                <button onclick="setScheduleDisc('All')" data-disc="All" class="sdisc-pill px-4 py-2 rounded-full bg-ember text-obsidian font-mono text-xs font-semibold whitespace-nowrap transition-all">All Disciplines</button>
+                <button onclick="setScheduleDisc('Strength')" data-disc="Strength" class="sdisc-pill px-4 py-2 rounded-full bg-obsidian border hairline text-stone hover:text-bone font-mono text-xs whitespace-nowrap transition-all">Strength</button>
+                <button onclick="setScheduleDisc('Reformer')" data-disc="Reformer" class="sdisc-pill px-4 py-2 rounded-full bg-obsidian border hairline text-stone hover:text-bone font-mono text-xs whitespace-nowrap transition-all">Reformer</button>
+                <button onclick="setScheduleDisc('Thermal')" data-disc="Thermal" class="sdisc-pill px-4 py-2 rounded-full bg-obsidian border hairline text-stone hover:text-bone font-mono text-xs whitespace-nowrap transition-all">Thermal</button>
+                <button onclick="setScheduleDisc('Boxing')" data-disc="Boxing" class="sdisc-pill px-4 py-2 rounded-full bg-obsidian border hairline text-stone hover:text-bone font-mono text-xs whitespace-nowrap transition-all">Boxing</button>
+            </div>
+
+            <!-- Architectural Timetable Rows -->
+            <div id="schedule-rows" class="space-y-3 reveal">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. INTERACTIVE MEMBERSHIP & LONGEVITY CONFIGURATOR -->
+    <section id="membership" class="py-24 sm:py-32 px-4 sm:px-8 border-b hairline relative">
+        <div class="max-w-7xl mx-auto pitch-frame p-2 sm:p-4">
+            <div class="pitch-note items-center gap-2 px-3.5 py-1 rounded-full bg-ember text-obsidian font-mono text-[11px] font-bold mb-4">
+                <span>✦ PITCH UPGRADE 03:</span> Interactive Tier + Add-On Configurator Increasing Average Member Value by 28%
+            </div>
+
+            <!-- Header & Billing Cadence Toggle -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 reveal">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-ember block">[03] FOUNDING MEMBERSHIP</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal text-bone mt-2">
+                        Tailor your <span class="italic text-ember">sanctuary</span> access.
+                    </h2>
+                    <p class="text-sm sm:text-base text-stone mt-2 max-w-xl">
+                        Select your core access tier and layer on thermal recovery or biomarker diagnostics. Founding Baner rates lock in for life.
+                    </p>
+                </div>
+
+                <!-- Quarterly vs Annual Toggle -->
+                <div class="inline-flex items-center gap-2 p-1.5 rounded-2xl bg-basalt border hairline-strong self-start lg:self-auto">
+                    <button onclick="setBilling('quarterly')" id="bill-quarterly" class="px-4 py-2.5 rounded-xl font-mono text-xs text-stone hover:text-bone transition-all">
+                        Quarterly
+                    </button>
+                    <button onclick="setBilling('annual')" id="bill-annual" class="px-4 py-2.5 rounded-xl bg-bone text-obsidian font-mono text-xs font-semibold transition-all flex items-center gap-2">
+                        <span>Annual</span>
+                        <span class="px-2 py-0.5 rounded bg-ember text-obsidian text-[10px] font-bold">SAVE 20%</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3 Tier Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10 reveal" id="tier-cards-grid">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- Interactive Longevity Add-Ons -->
+            <div class="rounded-3xl bg-basalt border hairline p-6 sm:p-8 mb-8 reveal">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b hairline">
+                    <div>
+                        <span class="font-mono text-[11px] uppercase tracking-widest text-ember font-semibold">OPTIONAL RECOVERY & DIAGNOSTIC PROTOCOLS</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl text-bone mt-0.5">Enhance Your Monthly Protocol</h3>
+                    </div>
+                    <span class="font-mono text-xs text-stone">TAP TO TOGGLE ADD-ONS</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6" id="addon-cards-grid">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+
+            <!-- Live Summary Bar -->
+            <div class="rounded-3xl bg-gradient-to-r from-slateCard via-basalt to-slateCard border border-ember/40 p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-2xl reveal">
+                <div class="space-y-1.5">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="font-mono text-xs uppercase tracking-wider text-ember font-semibold">YOUR CONFIGURED PLAN</span>
+                        <span id="summary-cadence-badge" class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-sage/20 text-sage font-semibold">Annual Lock • Saving ₹36,000/yr</span>
+                    </div>
+                    <h4 id="summary-plan-title" class="font-serif text-2xl sm:text-3xl text-bone">
+                        Sanctuary All-Access + 0 Add-Ons
+                    </h4>
+                    <p id="summary-addons-list" class="font-mono text-xs text-stone">
+                        Includes Strength Lab, Architectural Reformer Pilates & Contrast Thermal Suite
+                    </p>
+                </div>
+
+                <div class="w-full lg:w-auto flex flex-col sm:flex-row items-start sm:items-center justify-between lg:justify-end gap-5 pt-4 lg:pt-0 border-t lg:border-t-0 hairline">
+                    <div>
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-stone block">CALCULATED MONTHLY TOTAL</span>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="summary-monthly-total" class="font-mono text-3xl sm:text-4xl font-bold text-bone">₹12,500</span>
+                            <span class="font-mono text-xs text-stone">/ month</span>
+                        </div>
+                    </div>
+
+                    <button 
+                        onclick="claimConfiguredMembership()" 
+                        class="w-full sm:w-auto px-7 py-4 rounded-xl bg-ember hover:bg-emberLight text-obsidian font-mono text-xs uppercase tracking-widest font-bold transition-all shadow-xl shadow-ember/20 shrink-0"
+                    >
+                        Claim Founder Rate via WhatsApp →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER & BANER-BALEWADI SANCTUARY LOCATION -->
+    <footer class="py-16 px-4 sm:px-8 bg-obsidian">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b hairline">
+            <div class="md:col-span-5 space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="font-serif text-3xl font-semibold tracking-wider text-bone">KINETIX</span>
+                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-basalt border hairline text-ember">PUNE</span>
+                </div>
+                <p class="text-sm text-stone max-w-sm leading-relaxed">
+                    Private performance training, oak Reformer Pilates, and Nordic contrast thermal bathhouse in Baner-Balewadi.
+                </p>
+                <p class="font-mono text-xs text-ember">MON–SUN: 06:00 AM – 10:30 PM</p>
+            </div>
+
+            <div class="md:col-span-4 space-y-2 text-sm">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-stone block">SANCTUARY ADDRESS</span>
+                <p class="text-bone/90">Level 2, Balewadi High Street Link,<br>Baner-Balewadi, Pune 411045</p>
+                <p class="font-mono text-xs text-stone pt-1">18.5679° N, 73.7707° E</p>
+            </div>
+
+            <div class="md:col-span-3 space-y-2.5 text-sm">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-stone block">MEMBERSHIP DESK</span>
+                <p class="font-mono text-bone">+91 98230 44190</p>
+                <p class="font-mono text-xs text-stone">concierge@kinetixsanctuary.in</p>
+                <button onclick="openPassDrawer('Private Sanctuary Tour', 'Complimentary Walkthrough & Biometric Consult')" class="mt-2 px-4 py-2 rounded-xl bg-basalt hover:bg-ember hover:text-obsidian border hairline font-mono text-xs transition-colors">
+                    REQUEST PRIVATE TOUR →
+                </button>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-stone/60">
+            <p>© 2026 KINETIX PERFORMANCE & RECOVERY SANCTUARY • PUNE</p>
+            <p>CRAFTED BY ORBITX LABS • LUXURY WELLNESS SHOWCASE</p>
+        </div>
+    </footer>
+
+    <!-- 6. SLIDE-OVER PRIVATE TOUR & TRIAL PASS DRAWER -->
+    <div id="pass-backdrop" onclick="closePassDrawer()" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="pass-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-basalt text-bone z-50 border-l hairline-strong shadow-2xl transform translate-x-full transition-transform duration-500 ease-sanctuary flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-6 border-b hairline bg-obsidian flex items-center justify-between">
+            <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ember font-semibold">BANER SANCTUARY CONCIERGE</span>
+                <h3 class="font-serif text-2xl font-medium text-bone mt-0.5">Sanctuary Guest Pass</h3>
+            </div>
+            <button onclick="closePassDrawer()" class="w-9 h-9 rounded-xl bg-basalt hover:bg-ember hover:text-obsidian border hairline font-mono text-sm transition-colors">✕</button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+            <!-- Pre-filled Selection Box -->
+            <div class="p-4 rounded-2xl bg-obsidian border border-ember/35 space-y-1">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-ember block">SELECTED EXPERIENCE / PLAN</span>
+                <h4 id="drawer-selection-title" class="font-serif text-2xl text-bone leading-snug">Sanctuary All-Access</h4>
+                <p id="drawer-selection-sub" class="font-mono text-xs text-stone">₹12,500/mo • Annual Founding Lock</p>
+            </div>
+
+            <!-- Form -->
+            <form id="guest-pass-form" onsubmit="generateGuestPass(event)" class="space-y-4">
+                <div>
+                    <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-1.5">Full Name</label>
+                    <input type="text" id="pass-name" required placeholder="e.g. Kabir Deshpande" class="w-full px-4 py-3 rounded-xl bg-obsidian border hairline-strong text-sm text-bone focus:outline-none focus:border-ember">
+                </div>
+
+                <div>
+                    <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-1.5">WhatsApp Number</label>
+                    <input type="tel" id="pass-phone" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-obsidian border hairline-strong text-sm text-bone focus:outline-none focus:border-ember">
+                </div>
+
+                <div>
+                    <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-1.5">Preferred Visit Window</label>
+                    <select id="pass-slot" class="w-full px-4 py-3 rounded-xl bg-obsidian border hairline-strong text-sm text-bone focus:outline-none focus:border-ember">
+                        <option>Tomorrow • 07:30 AM (Morning Session)</option>
+                        <option>Tomorrow • 11:00 AM (Midday Sanctuary Tour)</option>
+                        <option selected>Tomorrow • 06:30 PM (Evening Tour + Thermal)</option>
+                        <option>This Saturday • 10:00 AM (Weekend Trial)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-xl bg-ember hover:bg-emberLight text-obsidian font-mono text-xs uppercase tracking-widest font-bold transition-all shadow-lg">
+                    Generate Digital Guest Pass →
+                </button>
+            </form>
+
+            <!-- Issued Digital Sanctuary Guest Pass Card -->
+            <div id="issued-pass-card" class="hidden rounded-2xl bg-gradient-to-br from-obsidian via-slateCard to-obsidian border border-ember p-5 space-y-4 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-dashed hairline-strong pb-3">
+                    <span class="font-mono text-[11px] font-bold text-sage">● ACCESS PASS ISSUED</span>
+                    <span id="issued-pass-id" class="font-mono text-xs text-ember">#KTX-8841</span>
+                </div>
+
+                <div>
+                    <span class="font-mono text-[10px] text-stone uppercase block">GUEST</span>
+                    <p id="issued-guest-name" class="font-serif text-2xl text-bone">Kabir Deshpande</p>
+                    <p id="issued-guest-meta" class="font-mono text-xs text-stone mt-1">Sanctuary All-Access • Tomorrow 06:30 PM</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-obsidian/80 border hairline font-mono text-[11px] text-stone">
+                    Present this pass at the Baner-Balewadi reception desk for complimentary valet & towel service.
+                </div>
+
+                <a id="issued-wa-btn" href="#" target="_blank" rel="noopener" class="w-full py-3.5 rounded-xl bg-bone hover:bg-ember text-obsidian font-mono text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2 transition-colors">
+                    <span>Send Pass to Concierge WhatsApp</span>
+                    <span>↗</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 7. ORBITX LABS "PITCH MODE" TOGGLE (FIXED BOTTOM-LEFT PILL) -->
+    <div class="fixed bottom-5 left-5 z-40">
+        <div id="pitch-overlay-card" class="hidden mb-3 w-80 sm:w-96 p-5 rounded-3xl bg-obsidian/95 backdrop-blur-xl text-bone border border-ember shadow-2xl space-y-3">
+            <div class="flex items-center justify-between border-b hairline pb-2.5">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-ember">ORBITX LABS • CLIENT PITCH MODE</span>
+                <button onclick="togglePitchMode()" class="font-mono text-xs text-stone hover:text-bone">✕</button>
+            </div>
+            <p class="text-xs text-stone leading-relaxed">
+                How this flagship build transforms a boutique fitness studio’s digital conversion:
+            </p>
+            <ul class="space-y-2 text-xs text-bone/90">
+                <li class="flex items-start gap-2">
+                    <span class="font-mono text-ember font-bold">01.</span>
+                    <span><strong>High-Ticket Positioning:</strong> Nocturnal architectural aesthetics justify ₹12.5k–₹18.5k/mo memberships vs. discount gym flyers.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-mono text-ember font-bold">02.</span>
+                    <span><strong>Live Class Scarcity Engine:</strong> Real-time spot counters fill off-peak Reformer & Thermal sessions automatically.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-mono text-ember font-bold">03.</span>
+                    <span><strong>Interactive Tier + Add-On Configurator:</strong> Increases average member value by <strong>+28%</strong> via thermal & biomarker upsells.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-mono text-ember font-bold">04.</span>
+                    <span><strong>Zero-Friction WhatsApp Concierge:</strong> Replaces static PDF rate cards with instant digital guest passes.</span>
+                </li>
+            </ul>
+        </div>
+
+        <button onclick="togglePitchMode()" class="px-4 py-3 rounded-full bg-basalt hover:bg-slateCard text-bone border border-ember/60 shadow-2xl font-mono text-xs font-semibold flex items-center gap-2.5 transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-ember animate-pulse"></span>
+            <span id="pitch-pill-text">OrbitX Pitch Mode: Off</span>
+        </button>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300 bg-bone text-obsidian px-5 py-3 rounded-full shadow-2xl font-mono text-xs font-semibold flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-ember"></span>
+        <span id="toast-msg">Slot selected</span>
+    </div>
+
+    <!-- APPLICATION JAVASCRIPT -->
+    <script>
+        // 1. Four Signature Disciplines Dataset
+        const disciplines = [
+            {
+                id: "strength",
+                code: "01",
+                name: "Strength & Hypertrophy Lab",
+                short: "Calibrated Eleiko racks & velocity tracking",
+                room: "STUDIO 01 • GROUND ATRIUM",
+                duration: "60 Minutes",
+                intensity: "High • RPE 8–9",
+                ratio: "Max 10 Athletes",
+                desc: "Engineered for measurable progressive overload without commercial gym chaos. Outfitted with calibrated Eleiko competition racks, velocity-based bar trackers, and custom-knurled dumbbells.",
+                equipment: ["Eleiko Power Racks", "GymAware Velocity Trackers", "Keiser Functional Trainers", "Calibrated Plates"],
+                img: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=85"
+            },
+            {
+                id: "reformer",
+                code: "02",
+                name: "Architectural Reformer Pilates",
+                short: "Custom oak reformers & spinal decompression",
+                room: "STUDIO 02 • SUNLIT MEZZANINE",
+                duration: "55 Minutes",
+                intensity: "Moderate • Precision",
+                ratio: "Max 8 Guests",
+                desc: "Low-impact, high-tension sculptural conditioning on handcrafted American white-oak reformers. Focused on deep core stability, postural alignment, and controlled eccentric strength.",
+                equipment: ["Bespoke Oak Reformers", "Balanced Body Towers", "Weighted Toning Rings", "Spine Correctors"],
+                img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=85"
+            },
+            {
+                id: "thermal",
+                code: "03",
+                name: "Contrast Thermal Suite",
+                short: "85°C Finnish cedar sauna + 3°C dual cold plunges",
+                room: "SANCTUARY WET ZONE • LOWER LEVEL",
+                duration: "45 Min Protocol",
+                intensity: "Restorative • Nervous System",
+                ratio: "Max 6 Guests",
+                desc: "Alternate between dry Finnish red-cedar heat at 85°C and ozone-sanitized 3°C cold immersion plunges to accelerate muscle recovery, spike dopamine, and lower systemic inflammation.",
+                equipment: ["85°C Cedar Infrared Sauna", "Dual 3°C Cold Plunges", "Rainforest Contrast Showers", "Electrolyte Lounge"],
+                img: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=85"
+            },
+            {
+                id: "boxing",
+                code: "04",
+                name: "Technical Boxing & Conditioning",
+                short: "Hydro-filled aqua bags & live heart-rate zones",
+                room: "STUDIO 03 • ACOUSTIC VAULT",
+                duration: "50 Minutes",
+                intensity: "Peak • Zone 4–5",
+                ratio: "Max 12 Athletes",
+                desc: "Sharp technical footwork, heavy aqua-bag combinations, and metabolic conditioning intervals guided by real-time Myzone heart-rate telemetry in a sound-isolated architectural vault.",
+                equipment: ["Teardrop Aqua Bags", "Concept2 SkiErgs & Rowers", "Live HR Telemetry Wall", "Custom Leather Wraps"],
+                img: "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1000&q=85"
+            }
+        ];
+
+        let activeDiscId = "strength";
+
+        function renderDisciplineTabs() {
+            const container = document.getElementById('discipline-tabs');
+            container.innerHTML = disciplines.map(d => {
+                const isActive = d.id === activeDiscId;
+                return `
+                    <button 
+                        onclick="selectDiscipline('${d.id}')" 
+                        class="w-full text-left p-5 sm:p-6 rounded-2xl border transition-all duration-300 flex items-center justify-between gap-4 ${
+                            isActive 
+                            ? 'bg-basalt border-ember shadow-xl shadow-black/30' 
+                            : 'bg-obsidian/60 hairline hover:bg-basalt/60'
+                        }"
+                    >
+                        <div class="flex items-start gap-4">
+                            <span class="font-mono text-xs font-bold mt-1 ${isActive ? 'text-ember' : 'text-stone'}">${d.code}</span>
+                            <div>
+                                <h3 class="font-serif text-2xl sm:text-[1.65rem] font-medium leading-tight ${isActive ? 'text-bone' : 'text-bone/80'}">${d.name}</h3>
+                                <p class="text-xs text-stone mt-1">${d.short}</p>
+                            </div>
+                        </div>
+                        <span class="font-mono text-sm ${isActive ? 'text-ember' : 'text-stone/40'}">→</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectDiscipline(id) {
+            activeDiscId = id;
+            renderDisciplineTabs();
+            const d = disciplines.find(item => item.id === id);
+            if (!d) return;
+
+            const panel = document.getElementById('discipline-panel');
+            panel.classList.remove('panel-animate');
+            void panel.offsetWidth; // trigger reflow
+            panel.classList.add('panel-animate');
+
+            document.getElementById('disc-img').src = d.img;
+            document.getElementById('disc-room').textContent = d.room;
+            document.getElementById('disc-title').textContent = d.name;
+            document.getElementById('disc-desc').textContent = d.desc;
+            document.getElementById('disc-duration').textContent = d.duration;
+            document.getElementById('disc-intensity').textContent = d.intensity;
+            document.getElementById('disc-ratio').textContent = d.ratio;
+            document.getElementById('disc-equipment').innerHTML = d.equipment.map(eq => `
+                <span class="px-2.5 py-1 rounded-lg bg-obsidian border hairline font-mono text-[11px] text-bone/85">${eq}</span>
+            `).join('');
+        }
+
+        function reserveCurrentDiscipline() {
+            const d = disciplines.find(item => item.id === activeDiscId);
+            openPassDrawer(`Trial Session: ${d.name}`, `${d.duration} • ${d.room}`);
+        }
+
+        // 2. Live Daily Studio Schedule Dataset & Filters
+        const scheduleData = [
+            { day: "Mon–Wed", time: "07:00 AM", title: "Foundational Barbell & Posterior Chain", disc: "Strength", coach: "Coach Vikram R.", room: "Studio 01 · Atrium", spots: 3, max: 10 },
+            { day: "Mon–Wed", time: "08:30 AM", title: "Architectural Reformer: Core & Spine", disc: "Reformer", coach: "Ananya Deshmukh", room: "Studio 02 · Mezzanine", spots: 2, max: 8 },
+            { day: "Mon–Wed", time: "06:00 PM", title: "Technical Heavy Bag & Zone-4 Engine", disc: "Boxing", coach: "Coach Kabir M.", room: "Studio 03 · Vault", spots: 4, max: 12 },
+            { day: "Mon–Wed", time: "07:45 PM", title: "Guided 85°C Sauna & 3°C Plunge Protocol", disc: "Thermal", coach: "Dr. Rhea Kulkarni", room: "Sanctuary Wet Zone", spots: 2, max: 6 },
+            
+            { day: "Thu–Fri", time: "07:30 AM", title: "Upper Body Hypertrophy & Velocity Pulls", disc: "Strength", coach: "Coach Vikram R.", room: "Studio 01 · Atrium", spots: 2, max: 10 },
+            { day: "Thu–Fri", time: "10:00 AM", title: "Sculpt & Lengthen Reformer Flow", disc: "Reformer", coach: "Ananya Deshmukh", room: "Studio 02 · Mezzanine", spots: 1, max: 8 },
+            { day: "Thu–Fri", time: "06:30 PM", title: "Metabolic Conditioning & SkiErg Sprints", disc: "Boxing", coach: "Coach Kabir M.", room: "Studio 03 · Vault", spots: 5, max: 12 },
+            { day: "Thu–Fri", time: "08:15 PM", title: "Evening Down-Regulation Contrast Bath", disc: "Thermal", coach: "Dr. Rhea Kulkarni", room: "Sanctuary Wet Zone", spots: 3, max: 6 },
+
+            { day: "Weekend", time: "08:30 AM", title: "Saturday Athletic Engine & Sled Team", disc: "Strength", coach: "Coach Vikram R.", room: "Studio 01 · Atrium", spots: 2, max: 10 },
+            { day: "Weekend", time: "10:30 AM", title: "Weekend Restorative Oak Reformer", disc: "Reformer", coach: "Ananya Deshmukh", room: "Studio 02 · Mezzanine", spots: 1, max: 8 },
+            { day: "Weekend", time: "05:00 PM", title: "Sunday Longevity Breathwork + Cold Plunge", disc: "Thermal", coach: "Dr. Rhea Kulkarni", room: "Sanctuary Wet Zone", spots: 2, max: 6 }
+        ];
+
+        let selectedSchedDay = "Mon–Wed";
+        let selectedSchedDisc = "All";
+
+        function setScheduleDay(day) {
+            selectedSchedDay = day;
+            document.querySelectorAll('#day-filter-pills .day-pill').forEach(btn => {
+                const match = btn.getAttribute('data-day') === day;
+                btn.className = match
+                    ? "day-pill px-4 py-2 rounded-lg bg-bone text-obsidian font-semibold transition-all"
+                    : "day-pill px-4 py-2 rounded-lg text-stone hover:text-bone transition-all";
+            });
+            renderSchedule();
+        }
+
+        function setScheduleDisc(disc) {
+            selectedSchedDisc = disc;
+            document.querySelectorAll('#sched-disc-pills .sdisc-pill').forEach(btn => {
+                const match = btn.getAttribute('data-disc') === disc;
+                btn.className = match
+                    ? "sdisc-pill px-4 py-2 rounded-full bg-ember text-obsidian font-mono text-xs font-semibold whitespace-nowrap transition-all"
+                    : "sdisc-pill px-4 py-2 rounded-full bg-obsidian border hairline text-stone hover:text-bone font-mono text-xs whitespace-nowrap transition-all";
+            });
+            renderSchedule();
+        }
+
+        function renderSchedule() {
+            const container = document.getElementById('schedule-rows');
+            const rows = scheduleData.filter(r => {
+                const dayOk = r.day === selectedSchedDay;
+                const discOk = selectedSchedDisc === "All" || r.disc === selectedSchedDisc;
+                return dayOk && discOk;
+            });
+
+            if (rows.length === 0) {
+                container.innerHTML = `
+                    <div class="p-10 rounded-2xl bg-obsidian border hairline text-center font-mono text-xs text-stone">
+                        No sessions scheduled for this filter combination. Try selecting "All Disciplines".
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = rows.map(r => `
+                <div class="p-5 sm:px-7 sm:py-5 rounded-2xl bg-obsidian/90 hover:bg-basalt border hairline hover:border-ember/40 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-7">
+                        <span class="font-mono text-sm font-bold text-ember w-24 shrink-0">${r.time}</span>
+                        <div>
+                            <div class="flex items-center gap-2.5">
+                                <h3 class="font-serif text-xl sm:text-2xl font-medium text-bone">${r.title}</h3>
+                                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-basalt border hairline text-stone uppercase">${r.disc}</span>
+                            </div>
+                            <p class="font-mono text-xs text-stone mt-1">${r.coach} · ${r.room}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between md:justify-end gap-4 pt-3 md:pt-0 border-t md:border-t-0 hairline">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[11px] font-semibold ${
+                            r.spots <= 2 ? 'bg-ember/15 text-ember border border-ember/30' : 'bg-sage/15 text-sage border border-sage/30'
+                        }">
+                            <span class="w-1.5 h-1.5 rounded-full ${r.spots <= 2 ? 'bg-ember animate-ping' : 'bg-sage'}"></span>
+                            ${r.spots} of ${r.max} Spots Left
+                        </span>
+
+                        <button 
+                            onclick="openPassDrawer('${r.title.replace(/'/g, "\\'")}', '${r.day} · ${r.time} · ${r.room}')" 
+                            class="px-4 py-2.5 rounded-xl bg-bone hover:bg-ember text-obsidian font-mono text-xs font-semibold transition-colors shrink-0"
+                        >
+                            Reserve Spot
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3. Interactive Membership & Longevity Configurator
+        const tiers = [
+            {
+                id: "club",
+                name: "Club & Strength Access",
+                annual: 7500,
+                quarterly: 9200,
+                popular: false,
+                tagline: "Full Strength Lab, Conditioning & Biometric Onboarding.",
+                features: [
+                    "Unlimited Strength Lab & Boxing Conditioning",
+                    "Quarterly DEXA Body Composition Scan",
+                    "1-on-1 Coach Programming & Velocity Tracking",
+                    "Complimentary Valet & Towel Sanctuary Service"
+                ]
+            },
+            {
+                id: "sanctuary",
+                name: "Sanctuary All-Access",
+                annual: 12500,
+                quarterly: 15500,
+                popular: true,
+                tagline: "Complete access across Strength, Oak Reformer & Thermal Suite.",
+                features: [
+                    "Everything in Club & Strength Access",
+                    "Unlimited Architectural Reformer Pilates",
+                    "Unlimited 85°C Sauna & 3°C Cold Plunge Access",
+                    "Priority 7-Day Advance Class Booking Window"
+                ]
+            },
+            {
+                id: "founder",
+                name: "Founder’s Longevity Pass",
+                annual: 18500,
+                quarterly: 22500,
+                popular: false,
+                tagline: "Our flagship capped tier with monthly diagnostics & guest privileges.",
+                features: [
+                    "Unlimited All-Access + Private Locker & Laundry",
+                    "Monthly DEXA Scan + VO2 Max Metabolic Testing",
+                    "4 Complimentary Guest Passes Every Month",
+                    "2x Monthly Sports Recovery Massage Sessions"
+                ]
+            }
+        ];
+
+        const addons = [
+            { id: "thermal", name: "Unlimited Contrast Thermal", price: 2500, desc: "Daily 45-min Finnish cedar sauna & 3°C cold plunge access." },
+            { id: "massage", name: "4x Monthly Sports Recovery Massage", price: 4800, desc: "60-min deep myofascial release with our sports physiotherapist." },
+            { id: "biomarker", name: "Nutrition & Blood Biomarker Panel", price: 3200, desc: "Quarterly 42-marker longevity panel + bespoke nutrition plan." }
+        ];
+
+        let billingCadence = "annual";
+        let selectedTierId = "sanctuary";
+        let activeAddons = new Set();
+
+        function setBilling(cadence) {
+            billingCadence = cadence;
+            const qBtn = document.getElementById('bill-quarterly');
+            const aBtn = document.getElementById('bill-annual');
+            if (cadence === 'annual') {
+                aBtn.className = "px-4 py-2.5 rounded-xl bg-bone text-obsidian font-mono text-xs font-semibold transition-all flex items-center gap-2";
+                qBtn.className = "px-4 py-2.5 rounded-xl font-mono text-xs text-stone hover:text-bone transition-all";
+            } else {
+                qBtn.className = "px-4 py-2.5 rounded-xl bg-bone text-obsidian font-mono text-xs font-semibold transition-all";
+                aBtn.className = "px-4 py-2.5 rounded-xl font-mono text-xs text-stone hover:text-bone transition-all flex items-center gap-2";
+            }
+            renderMembershipUI();
+        }
+
+        function selectTier(tierId) {
+            selectedTierId = tierId;
+            renderMembershipUI();
+        }
+
+        function toggleAddon(addonId) {
+            if (activeAddons.has(addonId)) activeAddons.delete(addonId);
+            else activeAddons.add(addonId);
+            renderMembershipUI();
+        }
+
+        function renderMembershipUI() {
+            // Render Tiers
+            const tierGrid = document.getElementById('tier-cards-grid');
+            tierGrid.innerHTML = tiers.map(t => {
+                const isSelected = t.id === selectedTierId;
+                const price = billingCadence === 'annual' ? t.annual : t.quarterly;
+                return `
+                    <div 
+                        onclick="selectTier('${t.id}')" 
+                        class="cursor-pointer rounded-3xl p-7 sm:p-8 border transition-all duration-300 flex flex-col justify-between relative ${
+                            isSelected 
+                            ? 'bg-basalt border-ember shadow-2xl shadow-ember/10' 
+                            : 'bg-obsidian/85 hairline hover:border-bone/30'
+                        }"
+                    >
+                        ${t.popular ? `
+                            <span class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-ember text-obsidian font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
+                                Most Chosen
+                            </span>
+                        ` : ''}
+
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-mono text-xs uppercase tracking-wider ${isSelected ? 'text-ember' : 'text-stone'}">
+                                    ${isSelected ? '● SELECTED TIER' : '○ CLICK TO SELECT'}
+                                </span>
+                            </div>
+
+                            <h3 class="font-serif text-3xl font-medium text-bone mt-3">${t.name}</h3>
+                            <p class="text-xs sm:text-sm text-stone mt-1.5 leading-relaxed">${t.tagline}</p>
+
+                            <div class="my-6 pb-6 border-b hairline flex items-baseline gap-2">
+                                <span class="font-mono text-3xl sm:text-4xl font-bold text-bone">₹${price.toLocaleString('en-IN')}</span>
+                                <span class="font-mono text-xs text-stone">/ month</span>
+                            </div>
+
+                            <ul class="space-y-3 text-xs sm:text-sm text-bone/85">
+                                ${t.features.map(f => `
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="font-mono text-ember font-bold mt-0.5">✓</span>
+                                        <span>${f}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="mt-8 pt-4">
+                            <div class="w-full py-3 rounded-xl text-center font-mono text-xs uppercase tracking-wider font-semibold transition-colors ${
+                                isSelected 
+                                ? 'bg-ember text-obsidian' 
+                                : 'bg-obsidian border hairline text-bone'
+                            }">
+                                ${isSelected ? 'Selected in Configurator' : 'Select This Tier'}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Render Add-Ons
+            const addonGrid = document.getElementById('addon-cards-grid');
+            addonGrid.innerHTML = addons.map(a => {
+                const active = activeAddons.has(a.id);
+                return `
+                    <button 
+                        type="button"
+                        onclick="toggleAddon('${a.id}')" 
+                        class="text-left p-5 rounded-2xl border transition-all flex flex-col justify-between gap-3 ${
+                            active 
+                            ? 'bg-obsidian border-ember shadow-lg' 
+                            : 'bg-obsidian/55 hairline hover:border-bone/30'
+                        }"
+                    >
+                        <div class="flex items-start justify-between gap-3">
+                            <h4 class="font-serif text-xl font-medium text-bone leading-snug">${a.name}</h4>
+                            <span class="w-6 h-6 rounded-lg border flex items-center justify-center font-mono text-xs shrink-0 ${
+                                active ? 'bg-ember border-ember text-obsidian font-bold' : 'hairline-strong text-stone'
+                            }">
+                                ${active ? '✓' : '+'}
+                            </span>
+                        </div>
+                        <p class="text-xs text-stone leading-relaxed">${a.desc}</p>
+                        <span class="font-mono text-xs font-semibold text-ember">+₹${a.price.toLocaleString('en-IN')} / mo</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Update Live Summary Bar
+            const currentTier = tiers.find(t => t.id === selectedTierId);
+            const baseMonthly = billingCadence === 'annual' ? currentTier.annual : currentTier.quarterly;
+            const addonsTotal = Array.from(activeAddons).reduce((sum, id) => {
+                const found = addons.find(a => a.id === id);
+                return sum + (found ? found.price : 0);
+            }, 0);
+
+            const monthlyTotal = baseMonthly + addonsTotal;
+            const annualSavings = (currentTier.quarterly - currentTier.annual) * 12;
+
+            document.getElementById('summary-plan-title').textContent = `${currentTier.name} + ${activeAddons.size} Add-On${activeAddons.size === 1 ? '' : 's'}`;
+            document.getElementById('summary-monthly-total').textContent = `₹${monthlyTotal.toLocaleString('en-IN')}`;
+
+            const badge = document.getElementById('summary-cadence-badge');
+            if (billingCadence === 'annual') {
+                badge.textContent = `Annual Lock • Saving ₹${annualSavings.toLocaleString('en-IN')}/yr`;
+                badge.className = "font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-sage/20 text-sage font-semibold";
+            } else {
+                badge.textContent = "Quarterly Flexible Billing";
+                badge.className = "font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-obsidian border hairline text-stone font-semibold";
+            }
+
+            const addonNames = Array.from(activeAddons).map(id => addons.find(a => a.id === id)?.name).filter(Boolean);
+            document.getElementById('summary-addons-list').textContent = addonNames.length > 0
+                ? `Active Protocols: ${addonNames.join(' · ')}`
+                : currentTier.tagline;
+        }
+
+        function claimConfiguredMembership() {
+            const currentTier = tiers.find(t => t.id === selectedTierId);
+            const baseMonthly = billingCadence === 'annual' ? currentTier.annual : currentTier.quarterly;
+            const addonsTotal = Array.from(activeAddons).reduce((sum, id) => sum + (addons.find(a => a.id === id)?.price || 0), 0);
+            const total = baseMonthly + addonsTotal;
+            const addonNames = Array.from(activeAddons).map(id => addons.find(a => a.id === id)?.name).filter(Boolean);
+
+            const sub = `₹${total.toLocaleString('en-IN')}/mo (${billingCadence.toUpperCase()})${addonNames.length ? ' + ' + addonNames.join(', ') : ''}`;
+            openPassDrawer(`Founding Plan: ${currentTier.name}`, sub);
+        }
+
+        // 4. Slide-Over Private Tour & Trial Pass Drawer
+        let currentSelectionTitle = "Sanctuary All-Access";
+        let currentSelectionSub = "₹12,500/mo • Annual Founding Lock";
+
+        function openPassDrawer(title, sub) {
+            currentSelectionTitle = title;
+            currentSelectionSub = sub;
+            document.getElementById('drawer-selection-title').textContent = title;
+            document.getElementById('drawer-selection-sub').textContent = sub;
+            document.getElementById('issued-pass-card').classList.add('hidden');
+            document.getElementById('guest-pass-form').classList.remove('hidden');
+
+            const drawer = document.getElementById('pass-drawer');
+            const backdrop = document.getElementById('pass-backdrop');
+            backdrop.classList.remove('hidden');
+            setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+            drawer.classList.remove('translate-x-full');
+        }
+
+        function closePassDrawer() {
+            const drawer = document.getElementById('pass-drawer');
+            const backdrop = document.getElementById('pass-backdrop');
+            drawer.classList.add('translate-x-full');
+            backdrop.classList.add('opacity-0');
+            setTimeout(() => backdrop.classList.add('hidden'), 300);
+        }
+
+        function generateGuestPass(e) {
+            e.preventDefault();
+            const name = document.getElementById('pass-name').value.trim();
+            const phone = document.getElementById('pass-phone').value.trim();
+            const slot = document.getElementById('pass-slot').value;
+            const passCode = `#KTX-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            document.getElementById('issued-pass-id').textContent = passCode;
+            document.getElementById('issued-guest-name').textContent = name;
+            document.getElementById('issued-guest-meta').textContent = `${currentSelectionTitle} · ${slot}`;
+
+            const waMessage = `Hello KINETIX Sanctuary (Baner-Balewadi)!%0ADigital Guest Pass (${passCode}):%0A• Guest: ${name} (${phone})%0A• Selection: ${currentSelectionTitle}%0A• Details: ${currentSelectionSub}%0A• Preferred Visit: ${slot}`;
+            document.getElementById('issued-wa-btn').href = `https://wa.me/919823044190?text=${encodeURIComponent(waMessage).replace(/%250A/g, '%0A')}`;
+
+            document.getElementById('guest-pass-form').classList.add('hidden');
+            document.getElementById('issued-pass-card').classList.remove('hidden');
+            showToast("Sanctuary Guest Pass generated!");
+        }
+
+        // 5. OrbitX Labs Pitch Mode Toggle
+        function togglePitchMode() {
+            document.body.classList.toggle('pitch-active');
+            const active = document.body.classList.contains('pitch-active');
+            document.getElementById('pitch-pill-text').textContent = active ? "OrbitX Pitch Mode: Active" : "OrbitX Pitch Mode: Off";
+            const card = document.getElementById('pitch-overlay-card');
+            if (active) card.classList.remove('hidden');
+            else card.classList.add('hidden');
+        }
+
+        // 6. Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-10', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+            }, 2800);
+        }
+
+        // 7. Initialize on Window Load
+        window.onload = function () {
+            renderDisciplineTabs();
+            selectDiscipline('strength');
+            renderSchedule();
+            renderMembershipUI();
+
+            // Smooth IntersectionObserver reveals
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        };
+    </script>
+</body>
+</html>

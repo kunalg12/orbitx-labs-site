@@ -27,6 +27,15 @@ export const DESIGN_DEMOS: DesignDemo[] = [
     badge: "Concept Design",
     frameBackground: "#F6F3EE",
   },
+  {
+    slug: "kinetix-sanctuary",
+    title: "KINETIX Sanctuary",
+    subtitle: "Performance & Recovery Club · Baner-Balewadi, Pune",
+    htmlPath: "/designs/kinetix-sanctuary.html",
+    caseStudyPath: "/work/kinetix-sanctuary",
+    badge: "Concept Design",
+    frameBackground: "#0E0F10",
+  },
 ];
 
 export function getDesignDemo(slug: string): DesignDemo | null {

@@ -1,0 +1,25 @@
+{
+  "slug": "kinetix-sanctuary",
+  "title": "KINETIX Sanctuary",
+  "category": "Web Platform",
+  "year": 2026,
+  "client": "KINETIX · Baner-Balewadi, Pune",
+  "heroImage": "/previews/kinetix-sanctuary.png",
+  "thumbnailImage": "/previews/kinetix-sanctuary.png",
+  "emoji": "⚡",
+  "color": "#0E0F10",
+  "accentColor": "#C87A4B",
+  "tags": ["Nocturnal UI", "Schedule Explorer", "Membership Builder", "Concept"],
+  "badge": "Live Design",
+  "description": "A nocturnal architectural luxury web experience for KINETIX Performance & Recovery Sanctuary in Baner-Balewadi, Pune — featuring an interactive training disciplines explorer, live class schedule filters, dynamic membership & recovery add-on configurator, instant digital guest pass drawer, and OrbitX Pitch Mode.",
+  "challenge": "Private athletic clubs and recovery bathhouses often rely on clunky booking embeds or generic fitness templates that fail to convey architectural calm, capacity limits, and structured membership tiers.",
+  "solution": "Designed a dark obsidian-and-ember sanctuary interface pairing Cormorant Garamond, Plus Jakarta Sans, and JetBrains Mono with interactive discipline tabs, day/discipline schedule filtering, a quarterly-vs-annual membership builder, digital guest pass issuance with WhatsApp dispatch, and OrbitX Pitch Mode.",
+  "outcomes": [
+    { "metric": "220", "label": "Founding member cap showcase" },
+    { "metric": "Live", "label": "Membership & add-on builder" },
+    { "metric": "Instant", "label": "Digital guest pass & WhatsApp" }
+  ],
+  "tech": ["HTML5", "Tailwind CSS", "Cormorant Garamond", "JetBrains Mono", "Interactive JS"],
+  "demoUrl": "/demos/kinetix-sanctuary",
+  "featured": true
+}

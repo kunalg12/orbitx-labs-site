@@ -127,6 +127,17 @@ const conceptShowcases = [
     frameBg: "#F6F3EE",
     demoHref: "/demos/aaroha-atelier",
   },
+  {
+    slug: "kinetix-sanctuary",
+    subtitle: "KINETIX · Baner-Balewadi, Pune · 2026",
+    title: "Performance & Recovery Sanctuary",
+    description:
+      "Explore a nocturnal athletic club concept featuring interactive training discipline labs, live schedule filters, a dynamic membership configurator, digital guest pass, and Pitch Mode.",
+    tags: ["Nocturnal UI", "Membership Builder", "Live Schedule", "Pitch Mode"],
+    preview: "/previews/kinetix-sanctuary.png",
+    frameBg: "#0E0F10",
+    demoHref: "/demos/kinetix-sanctuary",
+  },
 ];
 
 function ProjectCard({ project, index }: { project: (typeof projects)[0]; index: number }) {
@@ -434,7 +445,7 @@ export function FeaturedWork() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(2, 1fr)",
+            gridTemplateColumns: "repeat(3, 1fr)",
             gap: "24px",
             marginTop: "24px",
           }}
@@ -609,10 +620,11 @@ export function FeaturedWork() {
         }
         @media (max-width: 900px) {
           .work-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 18px !important; }
-          .concept-grid { grid-template-columns: 1fr !important; }
+          .concept-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 18px !important; }
         }
         @media (max-width: 640px) {
           .work-grid { grid-template-columns: 1fr !important; }
+          .concept-grid { grid-template-columns: 1fr !important; }
           .work-header { grid-template-columns: 1fr !important; gap: 24px !important; }
         }
       `}</style>
