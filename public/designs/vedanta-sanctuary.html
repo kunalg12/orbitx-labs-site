@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEDANTA — Sahyadri Wellness & Heritage Sanctuary • Mulshi & Lonavala</title>
+
+    <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sandstone: '#F4EFE6',
+                        linen: '#FAF7F2',
+                        teak: '#1D1915',
+                        teakSoft: '#2B251F',
+                        moss: '#3A4D39',
+                        mossLight: '#4F664E',
+                        brass: '#B68346',
+                        brassLight: '#CFA065',
+                        clay: '#E7DFD2',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    transitionTimingFunction: {
+                        'sanctuary': 'cubic-bezier(0.16, 1, 0.3, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tactile Biophilic Earth & Monolith Luxury Surface */
+        body {
+            background-color: #F4EFE6;
+            color: #1D1915;
+            background-image: 
+                radial-gradient(circle at 86% 10%, rgba(182, 131, 70, 0.08), transparent 44%),
+                radial-gradient(circle at 10% 70%, rgba(58, 77, 57, 0.07), transparent 46%);
+        }
+
+        .linen-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .earth-border { border-color: rgba(29, 25, 21, 0.11); }
+        .earth-border-strong { border-color: rgba(29, 25, 21, 0.22); }
+
+        /* Smooth Scroll Reveals */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-1 { transition-delay: 100ms; }
+        .delay-2 { transition-delay: 200ms; }
+        .delay-3 { transition-delay: 300ms; }
+
+        /* Continuous Circular Brand Seal Rotation */
+        @keyframes sealSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-seal {
+            animation: sealSpin 32s linear infinite;
+        }
+
+        /* Subtle Ambient Float */
+        @keyframes mistFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-mist {
+            animation: mistFloat 6.5s ease-in-out infinite;
+        }
+
+        /* OrbitX Pitch Mode Overlay */
+        .pitch-tag { display: none; }
+        body.pitch-active .pitch-tag { display: inline-flex; }
+        body.pitch-active .pitch-outline {
+            outline: 1.5px dashed #B68346;
+            outline-offset: 8px;
+            border-radius: 1.75rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #F4EFE6; }
+        ::-webkit-scrollbar-thumb { background: #C7BEB0; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B68346; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-moss selection:text-linen overflow-x-hidden">
+
+    <div class="linen-grain" aria-hidden="true"></div>
+
+    <!-- FROSTED STICKY NAVIGATION -->
+    <header class="fixed top-0 inset-x-0 z-30 px-4 sm:px-8 pt-4 transition-all duration-500">
+        <nav class="max-w-7xl mx-auto rounded-2xl bg-linen/85 backdrop-blur-xl border earth-border px-4 sm:px-7 py-3 flex items-center justify-between gap-4 shadow-[0_12px_36px_rgba(29,25,21,0.06)]">
+            
+            <!-- VEDANTA Crest & Wordmark -->
+            <a href="#" class="flex items-center gap-3.5 group shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-teak text-linen flex items-center justify-center border border-brass/50 group-hover:bg-moss transition-colors duration-300">
+                    <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M6 8L14 22L22 8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M10 14C12 12.5 16 12.5 18 14" stroke="#B68346" stroke-linecap="round"/>
+                        <circle cx="14" cy="7" r="1.8" fill="#B68346" stroke="none"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wider text-teak block leading-none">VEDANTA</span>
+                    <span class="font-mono text-[9px] uppercase tracking-[0.22em] text-teak/60 block mt-1">Sahyadri Sanctuary</span>
+                </div>
+            </a>
+
+            <!-- Center Links -->
+            <div class="hidden lg:flex items-center gap-8 text-xs font-mono uppercase tracking-widest text-teak/75">
+                <a href="#villas" class="hover:text-moss transition-colors">Villas & Pavilions</a>
+                <a href="#itinerary" class="hover:text-moss transition-colors">Stay Builder</a>
+                <a href="#rituals" class="hover:text-moss transition-colors">Ayurveda & Forest</a>
+                <a href="#gallery" class="hover:text-moss transition-colors">Sanctuary Gallery</a>
+            </div>
+
+            <!-- Right Coordinates + Availability CTA -->
+            <div class="flex items-center gap-3">
+                <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-sandstone border earth-border font-mono text-[10px] text-teak/70">
+                    <span class="w-1.5 h-1.5 rounded-full bg-moss"></span>
+                    <span>18.5018° N, 73.5136° E · <strong class="text-teak">MULSHI VALLEY</strong></span>
+                </div>
+
+                <a 
+                    href="#itinerary" 
+                    class="px-4 sm:px-5 py-2.5 rounded-xl bg-teak hover:bg-moss text-linen font-mono text-xs uppercase tracking-wider font-semibold transition-all duration-300 shadow-md"
+                >
+                    Check Availability
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 1. HERO & BRAND PHILOSOPHY -->
+    <section class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 px-4 sm:px-8 border-b earth-border overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            
+            <!-- Left Editorial Statement (7 Cols) -->
+            <div class="lg:col-span-7 space-y-7 pitch-outline p-2">
+                <div class="pitch-tag items-center gap-2 px-3.5 py-1 rounded-full bg-brass text-linen font-mono text-[11px] font-semibold shadow">
+                    <span>✦ PITCH UPGRADE 01:</span> Direct Sanctuary Brand Storytelling Eliminating 18–22% OTA Commissions
+                </div>
+
+                <!-- Coordinates & Elevation Pill -->
+                <div class="reveal inline-flex flex-wrap items-center gap-3 px-4 py-1.5 rounded-full bg-linen border earth-border font-mono text-[11px] text-teak/75">
+                    <span class="text-moss font-semibold">18.5018° N, 73.5136° E</span>
+                    <span class="text-teak/25">·</span>
+                    <span>ELEVATION 2,480 FT • MULSHI — LONAVALA CREST</span>
+                </div>
+
+                <!-- Poetic Display Headline -->
+                <h1 class="reveal delay-1 font-serif text-5xl sm:text-6xl lg:text-[4.65rem] font-normal leading-[1.03] tracking-tight text-teak">
+                    Where Monsoon Mist<br>
+                    Meets <span class="italic font-normal text-moss">Ancient</span> Teak & Stillness.
+                </h1>
+
+                <!-- Philosophy Narrative -->
+                <p class="reveal delay-2 text-base sm:text-lg text-teak/75 max-w-xl leading-relaxed">
+                    Sixteen private stone-and-teak villas suspended above the Sahyadri cloud forest. Rooted in classical Kerala-Maharashtra Ayurveda, organic terrace farming, and unhurried mountain silence—just 90 minutes from Pune and 2.5 hours from Mumbai.
+                </p>
+
+                <!-- Dual CTAs -->
+                <div class="reveal delay-3 flex flex-wrap items-center gap-3.5 pt-1">
+                    <a href="#itinerary" class="px-7 py-4 rounded-xl bg-teak hover:bg-moss text-linen font-mono text-xs uppercase tracking-widest font-semibold transition-all duration-300 shadow-lg shadow-teak/15 inline-flex items-center gap-3 group">
+                        <span>Check Availability & Curate Stay</span>
+                        <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+                    </a>
+                    <a href="#villas" class="px-7 py-4 rounded-xl bg-linen hover:bg-clay text-teak border earth-border-strong font-mono text-xs uppercase tracking-widest font-semibold transition-all">
+                        Explore Private Villas
+                    </a>
+                </div>
+
+                <!-- Sanctuary Telemetry Strip -->
+                <div class="reveal delay-3 pt-6 border-t earth-border grid grid-cols-3 gap-4 font-mono">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider text-teak/55 block">PRIVATE VILLAS</span>
+                        <span class="text-base sm:text-lg font-bold text-teak mt-0.5 block">16 Suites Only</span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider text-teak/55 block">FOREST ESTATE</span>
+                        <span class="text-base sm:text-lg font-bold text-moss mt-0.5 block">42 Acres Rewilded</span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider text-teak/55 block">DIRECT BOOKING</span>
+                        <span class="text-base sm:text-lg font-bold text-brass mt-0.5 block">Complimentary Spa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Arched Hero Visual + Rotating Seal + Floating Monsoon & Mist Forecast Card (5 Cols) -->
+            <div class="lg:col-span-5 relative reveal delay-1">
+                <div class="relative mx-auto max-w-md lg:max-w-none pt-5">
+                    
+                    <!-- Slowly Rotating Circular SVG Seal -->
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-linen border earth-border-strong shadow-xl flex items-center justify-center absolute -top-2 -right-2 sm:-right-4 z-20 p-1.5">
+                        <svg class="w-full h-full animate-seal" viewBox="0 0 120 120">
+                            <defs>
+                                <path id="vedantaSealPath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+                            </defs>
+                            <text fill="#1D1915" font-size="8.4" font-weight="600" letter-spacing="2.3">
+                                <textPath href="#vedantaSealPath" startOffset="0%">
+                                    SAHYADRI SANCTUARY · EST. 2024 · MULSHI ·
+                                </textPath>
+                            </text>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <span class="font-serif italic text-xl font-semibold text-moss">V</span>
+                        </div>
+                    </div>
+
+                    <!-- Full-Bleed Arched Hero Frame -->
+                    <div class="rounded-t-[14rem] rounded-b-[2rem] overflow-hidden border-4 border-linen shadow-[0_24px_60px_rgba(29,25,21,0.14)] aspect-[4/5] relative group bg-gradient-to-b from-clay to-moss/30">
+                        <img 
+                            src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=85" 
+                            onerror="this.src='https://placehold.co/900x1125/3A4D39/FAF7F2?text=VEDANTA+Sahyadri+Infinity+Pool'"
+                            alt="Luxury infinity pool overlooking misty green Sahyadri mountain hills" 
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000 ease-sanctuary"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-teak/80 via-teak/15 to-transparent"></div>
+                        <div class="absolute bottom-7 left-7 right-7 text-linen">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-linen/75 block mb-1">2,480 FT ABOVE MULSHI LAKE</span>
+                            <p class="font-serif text-2xl italic leading-snug">“A quiet dialogue between basalt stone, rain, and cedar.”</p>
+                        </div>
+                    </div>
+
+                    <!-- Floating Glass 'Monsoon & Mist Forecast' Card -->
+                    <div class="rounded-2xl bg-linen/90 backdrop-blur-xl border earth-border-strong p-4 sm:p-5 shadow-2xl max-w-[295px] relative sm:absolute -mt-8 sm:mt-0 mx-auto sm:mx-0 sm:-left-8 sm:bottom-6 z-20 animate-mist">
+                        <div class="flex items-center justify-between border-b earth-border pb-2 mb-2.5 font-mono text-[10px]">
+                            <span class="text-moss font-bold uppercase tracking-wider flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-moss animate-pulse"></span>
+                                MONSOON & MIST FORECAST
+                            </span>
+                            <span class="text-teak/60">LIVE RIDGE</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <p class="font-serif text-2xl font-semibold text-teak leading-none">19°C · Valley Mist</p>
+                                <p class="font-mono text-[11px] text-teak/70 mt-1">Humidity 84% · Waterfall Flow: Peak</p>
+                            </div>
+                            <span class="text-2xl">🌿</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. INTERACTIVE VILLA & PAVILION EXPLORER (WITH LIVE NIGHTLY TARIFF & SEASONAL MOOD SWITCHER) -->
+    <section id="villas" class="py-24 sm:py-32 px-4 sm:px-8 border-b earth-border bg-linen/60 relative">
+        <div class="max-w-7xl mx-auto pitch-outline p-2 sm:p-4">
+            <div class="pitch-tag items-center gap-2 px-3.5 py-1 rounded-full bg-brass text-linen font-mono text-[11px] font-semibold shadow mb-4">
+                <span>✦ PITCH UPGRADE 02:</span> Dynamic Seasonal Mood & Direct Tariff Engine Replaces Static OTA Listings
+            </div>
+
+            <!-- Section Header + Season & Rate Switcher -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-brass block">[01] PRIVATE VILLAS & PAVILIONS</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal text-teak mt-2">
+                        Sanctuaries built from <span class="italic text-moss">reclaimed</span> teak & basalt.
+                    </h2>
+                </div>
+
+                <!-- Interactive Season & Rate Switcher -->
+                <div class="space-y-1.5 self-start lg:self-auto">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-teak/60 block lg:text-right">SEASON & LIVE TARIFF MOOD:</span>
+                    <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-sandstone border earth-border-strong gap-1" id="season-pills">
+                        <button onclick="setSeason('monsoon')" data-season="monsoon" class="season-btn px-3.5 py-2 rounded-xl bg-moss text-linen font-mono text-xs font-semibold transition-all">
+                            🌧 Emerald Monsoon
+                        </button>
+                        <button onclick="setSeason('winter')" data-season="winter" class="season-btn px-3.5 py-2 rounded-xl text-teak/75 hover:text-teak font-mono text-xs font-semibold transition-all">
+                            ❄ Crisp Winter Mist
+                        </button>
+                        <button onclick="setSeason('summer')" data-season="summer" class="season-btn px-3.5 py-2 rounded-xl text-teak/75 hover:text-teak font-mono text-xs font-semibold transition-all">
+                            ☀ Golden Summer
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Villa Category Tabs -->
+            <div class="flex flex-wrap gap-2.5 mb-8 reveal" id="villa-tabs">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- Villa Showcase Split Container -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+                
+                <!-- Left High-Res Villa Photography + Seasonal Mood Banner (7 Cols) -->
+                <div class="lg:col-span-7 rounded-3xl bg-linen border earth-border-strong p-4 sm:p-6 flex flex-col justify-between shadow-sm">
+                    <div class="rounded-2xl overflow-hidden aspect-[16/10] relative bg-clay group">
+                        <img 
+                            id="villa-img"
+                            src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1400&q=85" 
+                            onerror="this.src='https://placehold.co/1200x750/3A4D39/FAF7F2?text=VEDANTA+Private+Villa'"
+                            alt="Luxury Sahyadri Eco-Resort Villa" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-sanctuary"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-teak/80 via-transparent to-transparent"></div>
+                        
+                        <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                            <span id="villa-area-badge" class="px-3.5 py-1 rounded-full bg-teak/85 backdrop-blur-md text-linen font-mono text-[11px] font-semibold">
+                                1,450 SQ.FT. • PRIVATE PLUNGE POOL
+                            </span>
+                        </div>
+
+                        <div class="absolute bottom-4 left-5 right-5 flex flex-wrap items-end justify-between gap-3 text-linen">
+                            <div>
+                                <span id="villa-season-mood-tag" class="font-mono text-[10px] uppercase tracking-widest text-brassLight block">EMERALD MONSOON EDITION</span>
+                                <p id="villa-season-note" class="font-serif text-xl italic">Mist rolling across your heated infinity plunge & private rain deck.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Seasonal Inclusions Strip -->
+                    <div class="mt-5 p-4 rounded-2xl bg-sandstone border earth-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="font-mono text-[10px] uppercase tracking-wider text-moss font-bold block">DIRECT BOOKING SEASONAL PRIVILEGE</span>
+                            <p id="villa-seasonal-perk" class="text-xs sm:text-sm text-teak/85 mt-0.5">
+                                Includes complimentary 60-min Warm Sesame Abhyanga Ritual & Waterfall Guided Walk for 2.
+                            </p>
+                        </div>
+                        <span id="villa-availability-pill" class="font-mono text-[11px] px-3 py-1 rounded-full bg-moss/15 text-moss font-semibold shrink-0 self-start sm:self-center">
+                            3 Villas Open
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right Villa Specifications & Live Nightly Tariff Card (5 Cols) -->
+                <div class="lg:col-span-5 rounded-3xl bg-linen border earth-border-strong p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-sm">
+                    <div class="space-y-5">
+                        <div>
+                            <span id="villa-sub-label" class="font-mono text-xs uppercase tracking-widest text-brass font-semibold">FOREST CANOPY COLLECTION</span>
+                            <h3 id="villa-title" class="font-serif text-3xl sm:text-4xl font-medium text-teak mt-1">Canopy Teak Pool Villa</h3>
+                            <p id="villa-desc" class="text-sm text-teak/75 mt-2 leading-relaxed">
+                                Elevated amidst centuries-old jamun and mango trees, featuring a temperature-controlled basalt plunge pool, outdoor rain shower, and hand-carved Burma teak interiors.
+                            </p>
+                        </div>
+
+                        <!-- Architectural Villa Specs -->
+                        <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+                            <div class="p-3.5 rounded-2xl bg-sandstone border earth-border">
+                                <span class="text-[10px] text-teak/55 uppercase block">FOOTPRINT</span>
+                                <span id="villa-sqft" class="text-sm font-bold text-teak mt-0.5 block">1,450 sq.ft.</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-sandstone border earth-border">
+                                <span class="text-[10px] text-teak/55 uppercase block">OCCUPANCY</span>
+                                <span id="villa-occupancy" class="text-sm font-bold text-teak mt-0.5 block">Up to 3 Guests</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-sandstone border earth-border">
+                                <span class="text-[10px] text-teak/55 uppercase block">ORIENTATION</span>
+                                <span id="villa-view" class="text-sm font-bold text-moss mt-0.5 block">West Valley Sunset</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-sandstone border earth-border">
+                                <span class="text-[10px] text-teak/55 uppercase block">WATER FEATURE</span>
+                                <span id="villa-water" class="text-sm font-bold text-teak mt-0.5 block">Heated Plunge Pool</span>
+                            </div>
+                        </div>
+
+                        <!-- Live Nightly Tariff Readout -->
+                        <div class="p-5 rounded-2xl bg-teak text-linen border border-brass/40 flex items-center justify-between gap-4">
+                            <div>
+                                <span class="font-mono text-[10px] uppercase tracking-wider text-brassLight block">DIRECT NIGHTLY TARIFF</span>
+                                <div class="flex items-baseline gap-2 mt-0.5">
+                                    <span id="villa-nightly-rate" class="font-serif text-3xl sm:text-4xl font-semibold text-linen">₹28,500</span>
+                                    <span class="font-mono text-xs text-linen/65">/ night</span>
+                                </div>
+                            </div>
+                            <div class="text-right font-mono text-[11px]">
+                                <span class="text-linen/55 line-through block" id="villa-ota-rate">₹34,800 OTA</span>
+                                <span class="text-brassLight font-semibold">Save 18% Direct</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a 
+                        href="#itinerary" 
+                        onclick="syncItineraryWithVilla()" 
+                        class="w-full py-4 rounded-xl bg-moss hover:bg-mossLight text-linen font-mono text-xs uppercase tracking-widest font-semibold transition-all shadow-lg flex items-center justify-center gap-2"
+                    >
+                        <span>Customize Stay in Itinerary Builder</span>
+                        <span>↓</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. BESPOKE STAY & WELLNESS ITINERARY BUILDER -->
+    <section id="itinerary" class="py-24 sm:py-32 px-4 sm:px-8 border-b earth-border relative">
+        <div class="max-w-7xl mx-auto pitch-outline p-2 sm:p-4">
+            <div class="pitch-badge items-center gap-2 px-3.5 py-1 rounded-full bg-brass text-linen font-mono text-[11px] font-semibold shadow mb-4">
+                <span>✦ PITCH UPGRADE 03:</span> Interactive Stay + Spa Ritual Configurator Boosts Ancillary Revenue by +32%
+            </div>
+
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="font-mono text-xs uppercase tracking-[0.24em] text-brass block">[02] BESPOKE STAY & WELLNESS CONFIGURATOR</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-normal text-teak mt-2">
+                    Compose your <span class="italic text-moss">Sahyadri</span> retreat.
+                </h2>
+                <p class="text-sm sm:text-base text-teak/75 mt-2.5">
+                    Tailor your villa selection, length of stay, organic farm-to-table dining plan, and private Ayurvedic rituals—with instant GST calculation.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+                
+                <!-- Left 4-Step Stay Configurator (7 Cols) -->
+                <div class="lg:col-span-7 rounded-3xl bg-linen border earth-border-strong p-6 sm:p-9 space-y-7 shadow-sm">
+                    
+                    <!-- Step 1: Villa & Season Summary Selector -->
+                    <div>
+                        <label class="block font-mono text-xs uppercase tracking-wider text-teak/65 mb-2.5">01. SELECT VILLA SANCTUARY</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="itin-villa-btns">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Duration & Guest Count -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block font-mono text-xs uppercase tracking-wider text-teak/65 mb-2.5">02. STAY DURATION</label>
+                            <div class="grid grid-cols-3 gap-2" id="itin-nights-btns">
+                                <button type="button" onclick="setItinOption('nights', 2)" data-nights="2" class="nights-btn py-3 rounded-xl bg-teak text-linen font-mono text-xs font-bold transition-all">2 Nights</button>
+                                <button type="button" onclick="setItinOption('nights', 3)" data-nights="3" class="nights-btn py-3 rounded-xl bg-sandstone border earth-border text-teak font-mono text-xs font-semibold hover:border-moss transition-all">3 Nights</button>
+                                <button type="button" onclick="setItinOption('nights', 5)" data-nights="5" class="nights-btn py-3 rounded-xl bg-sandstone border earth-border text-teak font-mono text-xs font-semibold hover:border-moss transition-all">5 Nights</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-mono text-xs uppercase tracking-wider text-teak/65 mb-2.5">03. GUESTS</label>
+                            <div class="grid grid-cols-3 gap-2" id="itin-guests-btns">
+                                <button type="button" onclick="setItinOption('guests', '2 Adults')" data-guests="2 Adults" class="guests-btn py-3 rounded-xl bg-teak text-linen font-mono text-xs font-bold transition-all">2 Adults</button>
+                                <button type="button" onclick="setItinOption('guests', '2 Adults + 1 Child')" data-guests="2 Adults + 1 Child" class="guests-btn py-3 rounded-xl bg-sandstone border earth-border text-teak font-mono text-[11px] font-semibold hover:border-moss transition-all">2 + 1 Child</button>
+                                <button type="button" onclick="setItinOption('guests', '4 Adults')" data-guests="4 Adults" class="guests-btn py-3 rounded-xl bg-sandstone border earth-border text-teak font-mono text-xs font-semibold hover:border-moss transition-all">4 Adults</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Dining Plan -->
+                    <div>
+                        <label class="block font-mono text-xs uppercase tracking-wider text-teak/65 mb-2.5">04. ORGANIC CULINARY PLAN</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="itin-dining-btns">
+                            <button type="button" onclick="setItinOption('dining', 'breakfast')" data-dining="breakfast" class="dining-btn p-4 rounded-2xl bg-teak text-linen text-left border border-teak transition-all">
+                                <div class="flex justify-between font-mono text-xs">
+                                    <span class="font-bold">Artisanal Valley Breakfast</span>
+                                    <span class="text-brassLight">Included</span>
+                                </div>
+                                <p class="text-xs text-linen/75 mt-1">Daily estate-grown coffee, cold-pressed juices & à la carte Sahyadri breakfast.</p>
+                            </button>
+
+                            <button type="button" onclick="setItinOption('dining', 'all_inclusive')" data-dining="all_inclusive" class="dining-btn p-4 rounded-2xl bg-sandstone text-teak text-left border earth-border hover:border-moss transition-all">
+                                <div class="flex justify-between font-mono text-xs">
+                                    <span class="font-bold">All-Inclusive Farm-to-Table</span>
+                                    <span class="text-moss font-semibold">+₹4,500 / night</span>
+                                </div>
+                                <p class="text-xs text-teak/70 mt-1">Breakfast, three-course harvest lunch, high-tea & candlelit tasting dinner.</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Curated Wellness Rituals (Multi-Select) -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                            <label class="block font-mono text-xs uppercase tracking-wider text-teak/65">05. CURATED WELLNESS & FOREST RITUALS</label>
+                            <span class="font-mono text-[10px] text-moss font-semibold">SELECT ONE OR MORE</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="itin-rituals-grid">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Live Stay Investment & GST Summary Card (5 Cols) -->
+                <div class="lg:col-span-5 rounded-3xl bg-teak text-linen p-7 sm:p-9 border border-brass/45 shadow-2xl space-y-6 lg:sticky lg:top-28">
+                    <div class="flex items-center justify-between border-b border-linen/15 pb-3.5">
+                        <span class="font-mono text-[11px] uppercase tracking-widest text-brassLight font-bold">CURATED RETREAT DOSSIER</span>
+                        <span id="itin-season-pill" class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-moss text-linen font-semibold">Emerald Monsoon</span>
+                    </div>
+
+                    <div>
+                        <h3 id="itin-summary-villa" class="font-serif text-3xl font-medium text-linen">Canopy Teak Pool Villa</h3>
+                        <p id="itin-summary-meta" class="font-mono text-xs text-linen/70 mt-1">
+                            2 Nights • 2 Adults • Artisanal Valley Breakfast
+                        </p>
+                    </div>
+
+                    <!-- Itemized INR & GST Breakdown -->
+                    <div class="rounded-2xl bg-teakSoft border border-linen/10 divide-y divide-linen/10 font-mono text-xs">
+                        <div class="p-3.5 flex justify-between">
+                            <span class="text-linen/70" id="itin-room-label">VILLA TARIFF (2 NIGHTS)</span>
+                            <span id="itin-room-cost" class="font-semibold text-linen">₹57,000</span>
+                        </div>
+                        <div class="p-3.5 flex justify-between">
+                            <span class="text-linen/70">ORGANIC DINING UPGRADE</span>
+                            <span id="itin-dining-cost" class="font-semibold text-linen">₹0</span>
+                        </div>
+                        <div class="p-3.5 flex justify-between">
+                            <span class="text-linen/70" id="itin-rituals-label">CURATED RITUALS (1 SELECTED)</span>
+                            <span id="itin-rituals-cost" class="font-semibold text-brassLight">₹5,500</span>
+                        </div>
+                        <div class="p-3.5 flex justify-between">
+                            <span class="text-linen/70">LUXURY HOSPITALITY GST (18%)</span>
+                            <span id="itin-gst-cost" class="font-semibold text-linen">₹11,250</span>
+                        </div>
+                    </div>
+
+                    <!-- Final Total Readout -->
+                    <div class="p-5 rounded-2xl bg-linen/5 border border-brass/35 flex items-center justify-between gap-4">
+                        <div>
+                            <span class="font-mono text-[10px] uppercase tracking-wider text-linen/60 block">TOTAL STAY INVESTMENT (INCL. GST)</span>
+                            <span id="itin-grand-total" class="font-serif text-3xl sm:text-4xl font-semibold text-linen">₹73,750</span>
+                        </div>
+                        <span class="font-mono text-[11px] text-brassLight text-right">Zero OTA<br>Booking Fees</span>
+                    </div>
+
+                    <button 
+                        onclick="openReservationDrawer()" 
+                        class="w-full py-4 rounded-xl bg-brass hover:bg-brassLight text-linen font-mono text-xs uppercase tracking-widest font-bold transition-all shadow-xl"
+                    >
+                        Proceed to Private Concierge Booking →
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. AYURVEDIC & FOREST RITUALS SHOWCASE -->
+    <section id="rituals" class="py-24 sm:py-32 px-4 sm:px-8 border-b earth-border bg-linen/65 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-brass block">[03] AYURVEDA, HYDROTHERAPY & FOREST</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal text-teak mt-2">
+                        Healing rooted in <span class="italic text-moss">living</span> botanicals.
+                    </h2>
+                </div>
+
+                <!-- 3 Interactive Wellness Pillar Tabs -->
+                <div class="flex flex-wrap gap-2" id="ritual-pillar-tabs">
+                    <button onclick="selectRitualPillar('ayurveda')" data-pillar="ayurveda" class="pillar-btn px-4 py-2.5 rounded-xl bg-teak text-linen font-mono text-xs font-semibold transition-all">
+                        Ayurveda & Marma
+                    </button>
+                    <button onclick="selectRitualPillar('hydro')" data-pillar="hydro" class="pillar-btn px-4 py-2.5 rounded-xl bg-sandstone border earth-border text-teak font-mono text-xs font-semibold hover:border-moss transition-all">
+                        Hydrotherapy & Steam
+                    </button>
+                    <button onclick="selectRitualPillar('forest')" data-pillar="forest" class="pillar-btn px-4 py-2.5 rounded-xl bg-sandstone border earth-border text-teak font-mono text-xs font-semibold hover:border-moss transition-all">
+                        Forest Bathing
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Pillar Display Card -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl bg-linen border earth-border-strong p-6 sm:p-10 shadow-sm reveal">
+                <div class="lg:col-span-5 rounded-2xl overflow-hidden aspect-[4/3] bg-clay relative">
+                    <img 
+                        id="pillar-img"
+                        src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=85" 
+                        onerror="this.src='https://placehold.co/800x600/3A4D39/FAF7F2?text=VEDANTA+Ayurvedic+Spa'"
+                        alt="Ayurvedic warm oil spa sanctuary" 
+                        class="w-full h-full object-cover transition-all duration-700"
+                    >
+                    <span id="pillar-badge" class="absolute top-4 left-4 px-3 py-1 rounded-full bg-teak/85 backdrop-blur-md text-linen font-mono text-[11px] font-semibold">
+                        90 MINS • RESIDENT VAIDYA CONSULT
+                    </span>
+                </div>
+
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span id="pillar-tag" class="font-mono text-xs uppercase tracking-widest text-moss font-bold">CLASSICAL DOSHA BALANCING</span>
+                        <h3 id="pillar-title" class="font-serif text-3xl sm:text-4xl font-medium text-teak mt-1">
+                            Abhyanga Warm Herbal Oil & Shirodhara Ritual
+                        </h3>
+                        <p id="pillar-desc" class="text-sm sm:text-base text-teak/75 mt-2.5 leading-relaxed">
+                            Performed in our open-air basalt treatment pavilions using slow-simmered Sahyadri vetiver, brahmi, and sesame oils tailored to your Prakriti constitution—calming nervous exhaustion and restoring deep sleep.
+                        </p>
+                    </div>
+
+                    <!-- Benefits Pills -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs" id="pillar-benefits">
+                        <!-- Injected via JS -->
+                    </div>
+
+                    <div class="pt-4 border-t earth-border flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <span class="font-mono text-[10px] uppercase tracking-wider text-teak/55 block">SANCTUARY TARIFF</span>
+                            <span id="pillar-price" class="font-serif text-2xl sm:text-3xl font-semibold text-teak">₹5,500 <span class="font-mono text-xs font-normal text-teak/60">/ guest</span></span>
+                        </div>
+
+                        <button 
+                            onclick="addCurrentPillarToStay()" 
+                            class="px-6 py-3.5 rounded-xl bg-moss hover:bg-mossLight text-linen font-mono text-xs uppercase tracking-wider font-semibold transition-all shadow-md"
+                        >
+                            + Add Ritual to My Stay
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. EDITORIAL 4-FRAME SANCTUARY GALLERY & LOCATION FOOTER -->
+    <section id="gallery" class="py-24 sm:py-32 px-4 sm:px-8 border-b earth-border">
+        <div class="max-w-7xl mx-auto space-y-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-brass block">[04] LIFE AT VEDANTA</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal text-teak mt-2">
+                        Moments in the <span class="italic text-moss">cloud</span> forest.
+                    </h2>
+                </div>
+                <p class="font-mono text-xs text-teak/65">MULSHI VALLEY • 90 MIN FROM PUNE • 2.5 HRS FROM MUMBAI</p>
+            </div>
+
+            <!-- 4-Frame Editorial Gallery -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+                <figure class="rounded-3xl bg-linen border earth-border p-3 pb-5 shadow-xs group">
+                    <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-clay">
+                        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/500x625/3A4D39/FAF7F2?text=Cliffside+Pool'" alt="Cliffside infinity pool at dawn" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <figcaption class="font-serif italic text-base text-teak/80 mt-3 px-1">01. Dawn Over Mulshi Backwaters</figcaption>
+                </figure>
+
+                <figure class="rounded-3xl bg-linen border earth-border p-3 pb-5 shadow-xs group">
+                    <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-clay">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/500x625/B68346/FAF7F2?text=Farm+to+Table'" alt="Organic farm-to-table tasting course" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <figcaption class="font-serif italic text-base text-teak/80 mt-3 px-1">02. Zero-Mile Harvest Tasting Table</figcaption>
+                </figure>
+
+                <figure class="rounded-3xl bg-linen border earth-border p-3 pb-5 shadow-xs group">
+                    <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-clay">
+                        <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/500x625/3A4D39/FAF7F2?text=Forest+Yoga'" alt="Morning yoga and breathwork pavilion" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <figcaption class="font-serif italic text-base text-teak/80 mt-3 px-1">03. Bamboo Shala Pranayama</figcaption>
+                </figure>
+
+                <figure class="rounded-3xl bg-linen border earth-border p-3 pb-5 shadow-xs group">
+                    <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-clay">
+                        <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/500x625/1D1915/FAF7F2?text=Teak+Lanterns'" alt="Lantern-lit timber sanctuary at dusk" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <figcaption class="font-serif italic text-base text-teak/80 mt-3 px-1">04. Lantern-Lit Evening Courtyards</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-teak text-linen/80 py-16 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-linen/15">
+            <div class="md:col-span-5 space-y-3">
+                <span class="font-serif text-3xl font-semibold tracking-wider text-linen block">VEDANTA</span>
+                <p class="text-sm text-linen/70 max-w-sm leading-relaxed">
+                    Sahyadri Wellness & Heritage Sanctuary. Sixteen private eco-luxury villas, classical Ayurveda, and organic terrace dining above Mulshi Lake.
+                </p>
+                <p class="font-mono text-xs text-brassLight">18.5018° N, 73.5136° E • ELEVATION 2,480 FT</p>
+            </div>
+
+            <div class="md:col-span-4 space-y-2 text-sm">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-linen/50 block">SANCTUARY LOCATION</span>
+                <p class="text-linen/90">Tamhini Ghat Crest Road, Village Jamgaon,<br>Mulshi – Lonavala Corridor, Maharashtra 412108</p>
+                <p class="font-mono text-xs text-brassLight pt-1">Helipad & Chauffeur Transfers Available</p>
+            </div>
+
+            <div class="md:col-span-3 space-y-2.5 text-sm">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-linen/50 block">RESERVATIONS DESK</span>
+                <p class="font-mono text-linen">+91 98220 44190</p>
+                <p class="font-mono text-xs text-linen/70">stay@vedantasanctuary.in</p>
+                <button onclick="openReservationDrawer()" class="mt-2 px-4 py-2 rounded-xl bg-moss hover:bg-mossLight text-linen font-mono text-xs transition-colors">
+                    OPEN BOOKING CONCIERGE →
+                </button>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-linen/55">
+            <p>© 2026 VEDANTA SAHYADRI SANCTUARY • MAHARASHTRA</p>
+            <p class="text-brassLight">CRAFTED BY ORBITX LABS • LUXURY HOSPITALITY SHOWCASE</p>
+        </div>
+    </footer>
+
+    <!-- SLIDE-OVER PRIVATE CONCIERGE & WHATSAPP RESERVATION DRAWER -->
+    <div id="res-backdrop" onclick="closeReservationDrawer()" class="fixed inset-0 bg-teak/65 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="res-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-linen text-teak z-50 border-l earth-border-strong shadow-2xl transform translate-x-full transition-transform duration-500 ease-sanctuary flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-6 border-b earth-border bg-sandstone flex items-center justify-between">
+            <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-brass font-bold">DIRECT RESERVATION CONCIERGE</span>
+                <h3 class="font-serif text-2xl font-semibold text-teak mt-0.5">Your Curated Sanctuary Stay</h3>
+            </div>
+            <button onclick="closeReservationDrawer()" class="w-9 h-9 rounded-xl bg-linen hover:bg-teak hover:text-linen border earth-border font-mono text-sm transition-colors">✕</button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-5">
+            <!-- Pre-Filled Stay Summary Box -->
+            <div class="p-4 rounded-2xl bg-sandstone border border-brass/40 space-y-2">
+                <div class="flex items-center justify-between font-mono text-[10px]">
+                    <span class="text-moss font-bold uppercase" id="drawer-season-tag">EMERALD MONSOON</span>
+                    <span class="text-teak/65" id="drawer-nights-guests">2 Nights • 2 Adults</span>
+                </div>
+                <h4 id="drawer-villa-name" class="font-serif text-2xl font-semibold text-teak leading-snug">Canopy Teak Pool Villa</h4>
+                <p id="drawer-rituals-text" class="text-xs text-teak/75 leading-relaxed">
+                    Dining: Artisanal Valley Breakfast • Rituals: Abhyanga Warm Oil Ritual
+                </p>
+                <div class="pt-2 border-t earth-border flex items-baseline justify-between font-mono">
+                    <span class="text-[11px] text-teak/65">ESTIMATED TOTAL (INCL. GST)</span>
+                    <span id="drawer-total-price" class="text-lg font-bold text-teak">₹73,750</span>
+                </div>
+            </div>
+
+            <!-- Guest Form -->
+            <form id="concierge-booking-form" onsubmit="submitConciergeBooking(event)" class="space-y-4">
+                <div>
+                    <label class="block font-mono text-[11px] uppercase tracking-wider text-teak/65 mb-1.5">Primary Guest Name</label>
+                    <input type="text" id="guest-name" required placeholder="e.g. Meera & Devendra Gokhale" class="w-full px-4 py-3 rounded-xl bg-sandstone border earth-border text-sm focus:outline-none focus:border-moss">
+                </div>
+
+                <div>
+                    <label class="block font-mono text-[11px] uppercase tracking-wider text-teak/65 mb-1.5">WhatsApp Number</label>
+                    <input type="tel" id="guest-phone" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-sandstone border earth-border text-sm focus:outline-none focus:border-moss">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-mono text-[11px] uppercase tracking-wider text-teak/65 mb-1.5">Check-In Date</label>
+                        <input type="date" id="guest-checkin" required class="w-full px-3.5 py-3 rounded-xl bg-sandstone border earth-border text-sm focus:outline-none focus:border-moss">
+                    </div>
+                    <div>
+                        <label class="block font-mono text-[11px] uppercase tracking-wider text-teak/65 mb-1.5">Arrival Transfer</label>
+                        <select id="guest-transfer" class="w-full px-3.5 py-3 rounded-xl bg-sandstone border earth-border text-sm focus:outline-none focus:border-moss">
+                            <option value="Self-Drive (EV Charger Reserved)">Self-Drive + EV Bay</option>
+                            <option value="Chauffeur Pickup from Pune">Pune Chauffeur</option>
+                            <option value="Chauffeur Pickup from Mumbai">Mumbai Chauffeur</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-mono text-[11px] uppercase tracking-wider text-teak/65 mb-1.5">Dietary or Celebration Notes (Optional)</label>
+                    <input type="text" id="guest-notes" placeholder="Anniversary setup, Jain/Vegan preferences..." class="w-full px-4 py-3 rounded-xl bg-sandstone border earth-border text-sm focus:outline-none focus:border-moss">
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-xl bg-moss hover:bg-mossLight text-linen font-mono text-xs uppercase tracking-widest font-bold transition-all shadow-lg mt-2">
+                    Send Curated Stay to WhatsApp (+91 98220 44190) →
+                </button>
+            </form>
+
+            <!-- Confirmation Pass Card -->
+            <div id="booking-confirmed-card" class="hidden rounded-2xl bg-teak text-linen p-5 space-y-3.5 border border-brass shadow-xl">
+                <div class="flex items-center justify-between border-b border-dashed border-linen/20 pb-2.5 font-mono text-xs">
+                    <span class="text-brassLight font-bold">● SANCTUARY HOLD ISSUED</span>
+                    <span id="confirm-ref-code" class="text-linen/75">#VED-2480</span>
+                </div>
+                <p id="confirm-summary-text" class="font-serif text-xl text-linen leading-snug"></p>
+                <a id="confirm-wa-btn" href="#" target="_blank" rel="noopener" class="w-full py-3.5 rounded-xl bg-brass hover:bg-brassLight text-linen font-mono text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2 transition-colors">
+                    <span>Open WhatsApp Concierge Chat</span>
+                    <span>↗</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ORBITX LABS 'PITCH MODE' TOGGLE PILL (BOTTOM-LEFT) -->
+    <div class="fixed bottom-5 left-5 z-40">
+        <div id="vedanta-pitch-panel" class="hidden mb-3 w-80 sm:w-96 p-5 rounded-3xl bg-teak text-linen border border-brass shadow-2xl space-y-3">
+            <div class="flex items-center justify-between border-b border-linen/15 pb-2.5">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-brassLight">ORBITX LABS • HOSPITALITY & RESORT PITCH</span>
+                <button onclick="toggleVedantaPitch()" class="font-mono text-xs text-linen/60 hover:text-linen">✕</button>
+            </div>
+            <p class="text-xs text-linen/85 leading-relaxed">
+                How a bespoke direct-booking sanctuary website transforms boutique resort profitability:
+            </p>
+            <ul class="space-y-2 text-xs text-linen/90">
+                <li class="flex items-start gap-2">
+                    <span class="font-mono text-brassLight font-bold">01.</span>
+                    <span><strong>Eliminates 18–22% OTA Commissions:</strong> Captures direct bookings that would otherwise go to MakeMyTrip or Booking.com—saving ₹5,000+ per room night.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-mono text-brassLight font-bold">02.</span>
+                    <span><strong>Dynamic Seasonal Mood & Tariff Engine:</strong> Sells the magic of <em>Emerald Monsoon</em> and <em>Crisp Winter Mist</em> with tailored seasonal inclusions.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-mono text-brassLight font-bold">03.</span>
+                    <span><strong>Pre-Arrival Spa & Dining Upsells:</strong> Guests bundle Ayurvedic rituals and all-inclusive dining before arrival—boosting ancillary revenue by <strong>+32%</strong>.</span>
+                </li>
+            </ul>
+        </div>
+
+        <button onclick="toggleVedantaPitch()" class="px-4 py-3 rounded-full bg-teak hover:bg-teakSoft text-linen border border-brass/60 shadow-2xl font-mono text-xs font-semibold flex items-center gap-2.5 transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-brass animate-pulse"></span>
+            <span id="vedanta-pitch-label">OrbitX Pitch Mode: Off</span>
+        </button>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-pill" class="fixed bottom-5 right-5 z-50 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300 bg-teak text-linen px-5 py-3 rounded-full shadow-2xl font-mono text-xs font-semibold flex items-center gap-2.5 border border-brass/40">
+        <span class="w-2 h-2 rounded-full bg-brass"></span>
+        <span id="toast-msg">Updated</span>
+    </div>
+
+    <!-- INTERACTIVE APPLICATION SCRIPT -->
+    <script>
+        // 1. Villas & Seasonal Moods Dataset
+        const villas = [
+            {
+                id: "canopy",
+                tabLabel: "Canopy Teak Pool Villa (1,450 sq.ft.)",
+                title: "Canopy Teak Pool Villa",
+                subLabel: "FOREST CANOPY COLLECTION",
+                sqft: "1,450 sq.ft.",
+                areaBadge: "1,450 SQ.FT. • PRIVATE PLUNGE POOL",
+                occupancy: "Up to 3 Guests",
+                view: "West Valley Sunset",
+                water: "Heated Plunge Pool",
+                desc: "Elevated amidst centuries-old jamun and mango trees, featuring a temperature-controlled basalt plunge pool, outdoor rain shower, and hand-carved Burma teak interiors.",
+                rates: { monsoon: 28500, winter: 32000, summer: 24500 },
+                otaRates: { monsoon: 34800, winter: 39000, summer: 29900 },
+                openCount: "3 Villas Open",
+                imgs: {
+                    monsoon: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1400&q=85",
+                    winter: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85",
+                    summer: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1400&q=85"
+                }
+            },
+            {
+                id: "cliff",
+                tabLabel: "Valley Cliff Glass Pavilion (1,850 sq.ft.)",
+                title: "Valley Cliff Glass Pavilion",
+                subLabel: "CANTILEVERED RIDGE SANCTUARY",
+                sqft: "1,850 sq.ft.",
+                areaBadge: "1,850 SQ.FT. • 270° CLOUD-FOREST GLASS",
+                occupancy: "Up to 3 Guests",
+                view: "Mulshi Lake Panorama",
+                water: "Cantilevered Infinity Edge",
+                desc: "Perched directly over the Sahyadri escarpment with floor-to-ceiling acoustic glazing, a sunken cedar meditation deck, and an infinity pool blending into the valley clouds.",
+                rates: { monsoon: 36500, winter: 41000, summer: 31500 },
+                otaRates: { monsoon: 44500, winter: 50000, summer: 38400 },
+                openCount: "2 Pavilions Open",
+                imgs: {
+                    monsoon: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1400&q=85",
+                    winter: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1400&q=85",
+                    summer: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1400&q=85"
+                }
+            },
+            {
+                id: "estate",
+                tabLabel: "Heritage Courtyard Estate (2,600 sq.ft.)",
+                title: "Heritage Courtyard Estate",
+                subLabel: "TWO-BEDROOM SOVEREIGN RESIDENCE",
+                sqft: "2,600 sq.ft.",
+                areaBadge: "2,600 SQ.FT. • PRIVATE SPA & COURTYARD",
+                occupancy: "Up to 5 Guests",
+                view: "Private Lotus Courtyard & Hills",
+                water: "12m Heated Lap Pool + Jacuzzi",
+                desc: "Our flagship two-bedroom stone-and-timber estate built around a private open-to-sky lotus courtyard, dedicated in-villa Ayurvedic therapy room, and personal butler pantry.",
+                rates: { monsoon: 52000, winter: 58500, summer: 45000 },
+                otaRates: { monsoon: 63400, winter: 71300, summer: 54900 },
+                openCount: "1 Estate Available",
+                imgs: {
+                    monsoon: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85",
+                    winter: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1400&q=85",
+                    summer: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85"
+                }
+            }
+        ];
+
+        const seasonMeta = {
+            monsoon: {
+                label: "Emerald Monsoon",
+                tag: "EMERALD MONSOON EDITION (JUN – SEP)",
+                note: "Mist rolling across your heated infinity plunge & private rain deck.",
+                perk: "Includes complimentary 60-min Warm Sesame Abhyanga Ritual & Waterfall Guided Walk for 2."
+            },
+            winter: {
+                label: "Crisp Winter Mist",
+                tag: "CRISP WINTER MIST EDITION (OCT – FEB)",
+                note: "Starlit bonfire evenings, crisp 14°C mountain air & morning valley fog.",
+                perk: "Includes private stargazing bonfire dinner setup & morning bamboo shala pranayama."
+            },
+            summer: {
+                label: "Golden Summer",
+                tag: "GOLDEN SUMMER ESCAPE (MAR – MAY)",
+                note: "Cool shaded forest canopy at 2,480 ft elevation with sunset lake breezes.",
+                perk: "Includes sunset yacht cruise on Mulshi Lake & cooling sandalwood-vetiver spa ritual."
+            }
+        };
+
+        let activeVillaId = "canopy";
+        let activeSeason = "monsoon";
+
+        function setSeason(seasonKey) {
+            activeSeason = seasonKey;
+            document.querySelectorAll('#season-pills .season-btn').forEach(btn => {
+                const match = btn.getAttribute('data-season') === seasonKey;
+                btn.className = match
+                    ? "season-btn px-3.5 py-2 rounded-xl bg-moss text-linen font-mono text-xs font-semibold transition-all shadow-xs"
+                    : "season-btn px-3.5 py-2 rounded-xl text-teak/75 hover:text-teak font-mono text-xs font-semibold transition-all";
+            });
+            renderVillaExplorer();
+            renderItinerarySummary();
+        }
+
+        function selectVilla(villaId) {
+            activeVillaId = villaId;
+            renderVillaTabs();
+            renderVillaExplorer();
+        }
+
+        function renderVillaTabs() {
+            const container = document.getElementById('villa-tabs');
+            container.innerHTML = villas.map(v => {
+                const active = v.id === activeVillaId;
+                return `
+                    <button 
+                        onclick="selectVilla('${v.id}')" 
+                        class="px-4 py-2.5 rounded-xl font-mono text-xs font-semibold transition-all ${
+                            active 
+                            ? 'bg-teak text-linen shadow-md' 
+                            : 'bg-linen hover:bg-clay text-teak border earth-border'
+                        }"
+                    >
+                        ${v.tabLabel}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderVillaExplorer() {
+            const v = villas.find(item => item.id === activeVillaId);
+            const s = seasonMeta[activeSeason];
+            const rate = v.rates[activeSeason];
+            const ota = v.otaRates[activeSeason];
+
+            document.getElementById('villa-img').src = v.imgs[activeSeason];
+            document.getElementById('villa-area-badge').textContent = v.areaBadge;
+            document.getElementById('villa-season-mood-tag').textContent = s.tag;
+            document.getElementById('villa-season-note').textContent = s.note;
+            document.getElementById('villa-seasonal-perk').textContent = s.perk;
+            document.getElementById('villa-availability-pill').textContent = v.openCount;
+
+            document.getElementById('villa-sub-label').textContent = v.subLabel;
+            document.getElementById('villa-title').textContent = v.title;
+            document.getElementById('villa-desc').textContent = v.desc;
+            document.getElementById('villa-sqft').textContent = v.sqft;
+            document.getElementById('villa-occupancy').textContent = v.occupancy;
+            document.getElementById('villa-view').textContent = v.view;
+            document.getElementById('villa-water').textContent = v.water;
+
+            document.getElementById('villa-nightly-rate').textContent = `₹${rate.toLocaleString('en-IN')}`;
+            document.getElementById('villa-ota-rate').textContent = `₹${ota.toLocaleString('en-IN')} OTA`;
+        }
+
+        function syncItineraryWithVilla() {
+            itinState.villaId = activeVillaId;
+            renderItineraryBuilder();
+            showToast(`Loaded ${villas.find(v => v.id === activeVillaId).title} into Stay Builder`);
+        }
+
+        // 2. Bespoke Stay & Wellness Itinerary Builder
+        const ritualsList = [
+            { id: "abhyanga", name: "Abhyanga Warm Oil Ritual", price: 5500, duration: "90 Mins • Vaidya Guided" },
+            { id: "soundbath", name: "Himalayan Sound Bath Meditation", price: 3200, duration: "60 Mins • Sunset Shala" },
+            { id: "waterfall", name: "Private Waterfall & Forest Trek", price: 2800, duration: "2.5 Hrs • Naturalist Guide" },
+            { id: "tasting", name: "Chef’s 7-Course Harvest Table", price: 4800, duration: "Evening • Lantern Courtyard" }
+        ];
+
+        const itinState = {
+            villaId: "canopy",
+            nights: 2,
+            guests: "2 Adults",
+            dining: "breakfast",
+            selectedRituals: new Set(["abhyanga"])
+        };
+
+        function setItinOption(key, val) {
+            itinState[key] = val;
+            renderItineraryBuilder();
+        }
+
+        function toggleItinRitual(ritualId) {
+            if (itinState.selectedRituals.has(ritualId)) {
+                itinState.selectedRituals.delete(ritualId);
+            } else {
+                itinState.selectedRituals.add(ritualId);
+            }
+            renderItineraryBuilder();
+        }
+
+        function renderItineraryBuilder() {
+            // 1. Villa Selector Buttons
+            document.getElementById('itin-villa-btns').innerHTML = villas.map(v => {
+                const active = v.id === itinState.villaId;
+                const rate = v.rates[activeSeason];
+                return `
+                    <button type="button" onclick="setItinOption('villaId', '${v.id}')" class="p-3.5 rounded-xl border font-mono text-xs text-left transition-all ${
+                        active ? 'bg-teak text-linen border-teak font-bold shadow-md' : 'bg-sandstone earth-border text-teak hover:border-moss'
+                    }">
+                        <span class="block leading-tight">${v.title.replace(' Pool Villa', '').replace(' Glass Pavilion', '').replace(' Courtyard Estate', '')}</span>
+                        <span class="text-[11px] ${active ? 'text-brassLight' : 'text-moss'}">₹${rate.toLocaleString('en-IN')}/nt</span>
+                    </button>
+                `;
+            }).join('');
+
+            // 2. Nights Buttons
+            document.querySelectorAll('#itin-nights-btns .nights-btn').forEach(btn => {
+                const match = parseInt(btn.getAttribute('data-nights'), 10) === itinState.nights;
+                btn.className = match
+                    ? "nights-btn py-3 rounded-xl bg-teak text-linen font-mono text-xs font-bold transition-all"
+                    : "nights-btn py-3 rounded-xl bg-sandstone border earth-border text-teak font-mono text-xs font-semibold hover:border-moss transition-all";
+            });
+
+            // 3. Guests Buttons
+            document.querySelectorAll('#itin-guests-btns .guests-btn').forEach(btn => {
+                const match = btn.getAttribute('data-guests') === itinState.guests;
+                btn.className = match
+                    ? "guests-btn py-3 rounded-xl bg-teak text-linen font-mono text-xs font-bold transition-all"
+                    : "guests-btn py-3 rounded-xl bg-sandstone border earth-border text-teak font-mono text-xs font-semibold hover:border-moss transition-all";
+            });
+
+            // 4. Dining Buttons
+            document.querySelectorAll('#itin-dining-btns .dining-btn').forEach(btn => {
+                const match = btn.getAttribute('data-dining') === itinState.dining;
+                if (match) {
+                    btn.className = "dining-btn p-4 rounded-2xl bg-teak text-linen text-left border border-teak transition-all shadow-md";
+                    btn.querySelector('p').className = "text-xs text-linen/75 mt-1";
+                } else {
+                    btn.className = "dining-btn p-4 rounded-2xl bg-sandstone text-teak text-left border earth-border hover:border-moss transition-all";
+                    btn.querySelector('p').className = "text-xs text-teak/70 mt-1";
+                }
+            });
+
+            // 5. Rituals Multi-Select Grid
+            document.getElementById('itin-rituals-grid').innerHTML = ritualsList.map(r => {
+                const checked = itinState.selectedRituals.has(r.id);
+                return `
+                    <button 
+                        type="button"
+                        onclick="toggleItinRitual('${r.id}')"
+                        class="p-4 rounded-2xl border text-left transition-all flex items-start justify-between gap-3 ${
+                            checked ? 'bg-moss text-linen border-moss shadow-md' : 'bg-sandstone earth-border text-teak hover:border-moss'
+                        }"
+                    >
+                        <div>
+                            <span class="font-serif text-lg font-semibold block leading-snug">${r.name}</span>
+                            <span class="font-mono text-[10px] ${checked ? 'text-linen/75' : 'text-teak/60'} block mt-0.5">${r.duration}</span>
+                            <span class="font-mono text-xs font-bold ${checked ? 'text-brassLight' : 'text-moss'} block mt-1.5">+₹${r.price.toLocaleString('en-IN')}</span>
+                        </div>
+                        <span class="w-6 h-6 rounded-lg border flex items-center justify-center font-mono text-xs shrink-0 ${
+                            checked ? 'bg-linen text-moss border-linen font-bold' : 'earth-border-strong text-teak/50'
+                        }">
+                            ${checked ? '✓' : '+'}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+
+            renderItinerarySummary();
+        }
+
+        function renderItinerarySummary() {
+            const v = villas.find(item => item.id === itinState.villaId);
+            const nightly = v.rates[activeSeason];
+            const roomSubtotal = nightly * itinState.nights;
+            const diningSubtotal = itinState.dining === 'all_inclusive' ? (4500 * itinState.nights) : 0;
+
+            let ritualsSubtotal = 0;
+            const chosenRitualNames = [];
+            itinState.selectedRituals.forEach(rId => {
+                const found = ritualsList.find(r => r.id === rId);
+                if (found) {
+                    ritualsSubtotal += found.price;
+                    chosenRitualNames.push(found.name);
+                }
+            });
+
+            const preTaxTotal = roomSubtotal + diningSubtotal + ritualsSubtotal;
+            const gstAmount = Math.round(preTaxTotal * 0.18);
+            const grandTotal = preTaxTotal + gstAmount;
+
+            const diningLabel = itinState.dining === 'all_inclusive' ? 'All-Inclusive Farm-to-Table' : 'Artisanal Valley Breakfast';
+
+            document.getElementById('itin-season-pill').textContent = seasonMeta[activeSeason].label;
+            document.getElementById('itin-summary-villa').textContent = v.title;
+            document.getElementById('itin-summary-meta').textContent = `${itinState.nights} Nights • ${itinState.guests} • ${diningLabel}`;
+
+            document.getElementById('itin-room-label').textContent = `VILLA TARIFF (${itinState.nights} NIGHTS)`;
+            document.getElementById('itin-room-cost').textContent = `₹${roomSubtotal.toLocaleString('en-IN')}`;
+            document.getElementById('itin-dining-cost').textContent = diningSubtotal === 0 ? '₹0 (Included)' : `₹${diningSubtotal.toLocaleString('en-IN')}`;
+            document.getElementById('itin-rituals-label').textContent = `CURATED RITUALS (${itinState.selectedRituals.size} SELECTED)`;
+            document.getElementById('itin-rituals-cost').textContent = `₹${ritualsSubtotal.toLocaleString('en-IN')}`;
+            document.getElementById('itin-gst-cost').textContent = `₹${gstAmount.toLocaleString('en-IN')}`;
+            document.getElementById('itin-grand-total').textContent = `₹${grandTotal.toLocaleString('en-IN')}`;
+
+            // Also keep drawer summary synced
+            document.getElementById('drawer-season-tag').textContent = seasonMeta[activeSeason].label.toUpperCase();
+            document.getElementById('drawer-nights-guests').textContent = `${itinState.nights} Nights • ${itinState.guests}`;
+            document.getElementById('drawer-villa-name').textContent = v.title;
+            document.getElementById('drawer-rituals-text').textContent = `Dining: ${diningLabel} • Rituals: ${chosenRitualNames.length ? chosenRitualNames.join(', ') : 'None added'}`;
+            document.getElementById('drawer-total-price').textContent = `₹${grandTotal.toLocaleString('en-IN')}`;
+        }
+
+        // 3. Ayurvedic & Forest Rituals Showcase Tabs
+        const ritualPillars = {
+            ayurveda: {
+                id: "abhyanga",
+                badge: "90 MINS • RESIDENT VAIDYA CONSULT",
+                tag: "CLASSICAL DOSHA BALANCING",
+                title: "Abhyanga Warm Herbal Oil & Shirodhara Ritual",
+                desc: "Performed in our open-air basalt treatment pavilions using slow-simmered Sahyadri vetiver, brahmi, and sesame oils tailored to your Prakriti constitution—calming nervous exhaustion and restoring deep sleep.",
+                price: "₹5,500",
+                img: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=85",
+                benefits: [
+                    { label: "FOCUS", val: "Deep Nervous Reset" },
+                    { label: "BOTANICALS", val: "Wild Vetiver & Brahmi" },
+                    { label: "INCLUSION", val: "1-on-1 Vaidya Pulse Check" }
+                ]
+            },
+            hydro: {
+                id: "soundbath",
+                badge: "75 MINS • SPRING-FED MINERAL BATHS",
+                tag: "THERMAL CONTRAST & SOUND",
+                title: "Eucalyptus Forest Steam & Spring-Water Immersion",
+                desc: "Alternate between crushed Sahyadri eucalyptus herbal steam chambers, warm mineral basalt pools, and a guided Tibetan singing-bowl sound bath overlooking the misty valley.",
+                price: "₹3,200",
+                img: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=85",
+                benefits: [
+                    { label: "WATER SOURCE", val: "Natural Mountain Spring" },
+                    { label: "ACOUSTICS", val: "Live Resonance Bowls" },
+                    { label: "EFFECT", val: "Lymphatic & Joint Relief" }
+                ]
+            },
+            forest: {
+                id: "waterfall",
+                badge: "2.5 HRS • DAWN GUIDED EXPEDITION",
+                tag: "SHINRIN-YOKU & BOTANY",
+                title: "Private Waterfall & Sacred Grove Forest Bathing",
+                desc: "Walk barefoot along moss-draped basalt trails with our resident naturalist to a secluded seasonal cascade, concluding with wild tulsi-ginger infusions served beside the falls.",
+                price: "₹2,800",
+                img: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=85",
+                benefits: [
+                    { label: "TRAIL", val: "Private 42-Acre Reserve" },
+                    { label: "DIFFICULTY", val: "Gentle • All Ages" },
+                    { label: "REFRESHMENT", val: "Wild Tulsi & Honey Brew" }
+                ]
+            }
+        };
+
+        let activePillarKey = "ayurveda";
+
+        function selectRitualPillar(key) {
+            activePillarKey = key;
+            const p = ritualPillars[key];
+            document.getElementById('pillar-img').src = p.img;
+            document.getElementById('pillar-badge').textContent = p.badge;
+            document.getElementById('pillar-tag').textContent = p.tag;
+            document.getElementById('pillar-title').textContent = p.title;
+            document.getElementById('pillar-desc').textContent = p.desc;
+            document.getElementById('pillar-price').innerHTML = `${p.price} <span class="font-mono text-xs font-normal text-teak/60">/ guest</span>`;
+            document.getElementById('pillar-benefits').innerHTML = p.benefits.map(b => `
+                <div class="p-3.5 rounded-2xl bg-sandstone border earth-border">
+                    <span class="text-[10px] text-teak/55 uppercase block">${b.label}</span>
+                    <span class="font-semibold text-teak mt-0.5 block">${b.val}</span>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('#ritual-pillar-tabs .pillar-btn').forEach(btn => {
+                const match = btn.getAttribute('data-pillar') === key;
+                btn.className = match
+                    ? "pillar-btn px-4 py-2.5 rounded-xl bg-teak text-linen font-mono text-xs font-semibold transition-all shadow-xs"
+                    : "pillar-btn px-4 py-2.5 rounded-xl bg-sandstone border earth-border text-teak font-mono text-xs font-semibold hover:border-moss transition-all";
+            });
+        }
+
+        function addCurrentPillarToStay() {
+            const p = ritualPillars[activePillarKey];
+            itinState.selectedRituals.add(p.id);
+            renderItineraryBuilder();
+            showToast(`Added "${p.title}" to your stay itinerary`);
+        }
+
+        // 4. Slide-Over Private Concierge & WhatsApp Reservation Drawer
+        function openReservationDrawer() {
+            renderItinerarySummary();
+            document.getElementById('booking-confirmed-card').classList.add('hidden');
+            document.getElementById('concierge-booking-form').classList.remove('hidden');
+
+            const drawer = document.getElementById('res-drawer');
+            const backdrop = document.getElementById('res-backdrop');
+            backdrop.classList.remove('hidden');
+            setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+            drawer.classList.remove('translate-x-full');
+        }
+
+        function closeReservationDrawer() {
+            const drawer = document.getElementById('res-drawer');
+            const backdrop = document.getElementById('res-backdrop');
+            drawer.classList.add('translate-x-full');
+            backdrop.classList.add('opacity-0');
+            setTimeout(() => backdrop.classList.add('hidden'), 300);
+        }
+
+        function submitConciergeBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('guest-name').value.trim();
+            const phone = document.getElementById('guest-phone').value.trim();
+            const checkin = document.getElementById('guest-checkin').value;
+            const transfer = document.getElementById('guest-transfer').value;
+            const notes = document.getElementById('guest-notes').value.trim();
+
+            const villaName = document.getElementById('drawer-villa-name').textContent;
+            const totalEst = document.getElementById('drawer-total-price').textContent;
+            const ritualsSummary = document.getElementById('drawer-rituals-text').textContent;
+            const refCode = `#VED-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            document.getElementById('confirm-ref-code').textContent = refCode;
+            document.getElementById('confirm-summary-text').textContent = `${name} • ${villaName} (${itinState.nights} Nights from ${checkin})`;
+
+            const waMsg = `Hello VEDANTA Sahyadri Sanctuary!%0ADirect Stay Reservation Request (${refCode}):%0A• Guest: ${name} (${phone})%0A• Villa: ${villaName}%0A• Season & Stay: ${seasonMeta[activeSeason].label} • ${itinState.nights} Nights (${itinState.guests})%0A• Check-In: ${checkin}%0A• ${ritualsSummary}%0A• Transfer: ${transfer}%0A• Estimated Total (incl. GST): ${totalEst}${notes ? `%0A• Notes: ${notes}` : ''}`;
+            document.getElementById('confirm-wa-btn').href = `https://wa.me/919822044190?text=${encodeURIComponent(waMsg).replace(/%250A/g, '%0A')}`;
+
+            document.getElementById('concierge-booking-form').classList.add('hidden');
+            document.getElementById('booking-confirmed-card').classList.remove('hidden');
+            showToast("Sanctuary Hold Pass Generated!");
+        }
+
+        // 5. OrbitX Pitch Mode Toggle
+        function toggleVedantaPitch() {
+            document.body.classList.toggle('pitch-active');
+            const active = document.body.classList.contains('pitch-active');
+            document.getElementById('vedanta-pitch-label').textContent = active ? "OrbitX Pitch Mode: Active" : "OrbitX Pitch Mode: Off";
+            const panel = document.getElementById('vedanta-pitch-panel');
+            if (active) panel.classList.remove('hidden');
+            else panel.classList.add('hidden');
+        }
+
+        // 6. Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            const pill = document.getElementById('toast-pill');
+            document.getElementById('toast-msg').textContent = msg;
+            pill.classList.remove('translate-y-10', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                pill.classList.add('translate-y-10', 'opacity-0');
+            }, 2800);
+        }
+
+        // 7. Initialize Everything on Window Load
+        window.onload = function () {
+            const checkinInput = document.getElementById('guest-checkin');
+            if (checkinInput) checkinInput.valueAsDate = new Date();
+
+            renderVillaTabs();
+            renderVillaExplorer();
+            renderItineraryBuilder();
+            selectRitualPillar('ayurveda');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        };
+    </script>
+</body>
+</html>

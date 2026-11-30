@@ -1,0 +1,25 @@
+{
+  "slug": "vedanta-sanctuary",
+  "title": "VEDANTA Sanctuary",
+  "category": "Web Platform",
+  "year": 2026,
+  "client": "VEDANTA · Mulshi & Lonavala, Maharashtra",
+  "heroImage": "/previews/vedanta-sanctuary.png",
+  "thumbnailImage": "/previews/vedanta-sanctuary.png",
+  "emoji": "🌿",
+  "color": "#F4EFE6",
+  "accentColor": "#3A4D39",
+  "tags": ["Wellness Resort", "Itinerary Builder", "Direct Booking", "Concept"],
+  "badge": "Live Design",
+  "description": "A biophilic sandstone-and-teak wellness sanctuary experience for VEDANTA in Mulshi & Lonavala — featuring a seasonal villa explorer with direct-vs-OTA tariff savings, a live stay & Ayurvedic ritual itinerary builder, pillar tabs, and OrbitX Pitch Mode.",
+  "challenge": "Boutique heritage retreats often surrender 18–25% of booking margin to OTAs because their own sites lack interactive villa comparisons, seasonal previews, and transparent stay-and-wellness pricing.",
+  "solution": "Designed a warm sandstone-and-moss hospitality flagship pairing Cormorant Garamond, Plus Jakarta Sans, and JetBrains Mono with seasonal villa tabs, direct tariff comparison, a live nights/dining/ritual itinerary cost calculator, Ayurvedic pillar cards, and OrbitX Pitch Mode.",
+  "outcomes": [
+    { "metric": "0%", "label": "OTA commission direct stays" },
+    { "metric": "Live", "label": "Stay & ritual itinerary math" },
+    { "metric": "16", "label": "Private valley villas showcase" }
+  ],
+  "tech": ["HTML5", "Tailwind CSS", "Cormorant Garamond", "JetBrains Mono", "Interactive JS"],
+  "demoUrl": "/demos/vedanta-sanctuary",
+  "featured": true
+}

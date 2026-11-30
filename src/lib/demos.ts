@@ -54,6 +54,15 @@ export const DESIGN_DEMOS: DesignDemo[] = [
     badge: "Concept Design",
     frameBackground: "#0B0D0F",
   },
+  {
+    slug: "vedanta-sanctuary",
+    title: "VEDANTA Sanctuary",
+    subtitle: "Sahyadri Wellness & Heritage Sanctuary · Mulshi & Lonavala",
+    htmlPath: "/designs/vedanta-sanctuary.html",
+    caseStudyPath: "/work/vedanta-sanctuary",
+    badge: "Concept Design",
+    frameBackground: "#F4EFE6",
+  },
 ];
 
 export function getDesignDemo(slug: string): DesignDemo | null {

@@ -160,6 +160,17 @@ const conceptShowcases = [
     frameBg: "#0B0D0F",
     demoHref: "/demos/solis-mobility",
   },
+  {
+    slug: "vedanta-sanctuary",
+    subtitle: "VEDANTA Sanctuary · Mulshi & Lonavala · 2026",
+    title: "Sahyadri Wellness & Heritage Sanctuary",
+    description:
+      "Explore a biophilic wellness resort concept featuring seasonal villa editions, direct vs. OTA tariff comparison, a live stay & Ayurvedic ritual builder, and Pitch Mode.",
+    tags: ["Wellness UI", "Itinerary Builder", "Direct Booking", "Pitch Mode"],
+    preview: "/previews/vedanta-sanctuary.png",
+    frameBg: "#F4EFE6",
+    demoHref: "/demos/vedanta-sanctuary",
+  },
 ];
 
 function ProjectCard({ project, index }: { project: (typeof projects)[0]; index: number }) {
