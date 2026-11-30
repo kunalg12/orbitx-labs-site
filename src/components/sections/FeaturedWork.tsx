@@ -171,6 +171,17 @@ const conceptShowcases = [
     frameBg: "#F4EFE6",
     demoHref: "/demos/vedanta-sanctuary",
   },
+  {
+    slug: "lumina-botanicals",
+    subtitle: "LÚMINA Botanicals · Mumbai & Pune · 2026",
+    title: "Ayurvedic & Clinical Skincare Atelier",
+    description:
+      "Explore a sun-drenched apothecary flagship featuring active formulation spotlights, clinical dossier modals, a 3-step ritual bundle builder, apothecary bag drawer, and Pitch Mode.",
+    tags: ["D2C Apothecary", "Ritual Builder", "Clinical Dossier", "Pitch Mode"],
+    preview: "/previews/lumina-botanicals.png",
+    frameBg: "#FAF6F0",
+    demoHref: "/demos/lumina-botanicals",
+  },
 ];
 
 function ProjectCard({ project, index }: { project: (typeof projects)[0]; index: number }) {

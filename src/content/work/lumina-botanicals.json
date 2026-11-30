@@ -1,0 +1,25 @@
+{
+  "slug": "lumina-botanicals",
+  "title": "LÚMINA Botanicals",
+  "category": "Web Platform",
+  "year": 2026,
+  "client": "LÚMINA Botanicals · Mumbai & Pune",
+  "heroImage": "/previews/lumina-botanicals.png",
+  "thumbnailImage": "/previews/lumina-botanicals.png",
+  "emoji": "🧴",
+  "color": "#FAF6F0",
+  "accentColor": "#C86D3B",
+  "tags": ["D2C Apothecary", "Ritual Builder", "Product Dossier", "Concept"],
+  "badge": "Live Design",
+  "description": "A sun-drenched Ayurvedic and clinical skincare atelier concept for LÚMINA Botanicals in Mumbai & Pune — featuring an active formulation hero switcher, 8-product filterable catalog with clinical dossier modals, a 3-step concern-based ritual builder, an apothecary bag drawer with free-shipping tracker, and OrbitX Pitch Mode.",
+  "challenge": "Luxury botanical D2C brands often lose clinical credibility and bundle conversion when shoppers have to browse flat product grids without guided skin-concern prescriptions or formulation transparency.",
+  "solution": "Designed a warm alabaster-and-forest apothecary storefront pairing Fraunces, Plus Jakarta Sans, and JetBrains Mono with interactive active spotlights, clinical pH & potency dossiers, a 3-step ritual bundle builder with instant savings, a slide-out apothecary bag drawer, and OrbitX Pitch Mode.",
+  "outcomes": [
+    { "metric": "8", "label": "Clinical botanical formulations" },
+    { "metric": "3-Step", "label": "Guided skin ritual builder" },
+    { "metric": "Live", "label": "Apothecary bag & Pitch Mode" }
+  ],
+  "tech": ["HTML5", "Tailwind CSS", "Fraunces", "JetBrains Mono", "Interactive JS"],
+  "demoUrl": "/demos/lumina-botanicals",
+  "featured": true
+}

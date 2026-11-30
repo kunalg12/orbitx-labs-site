@@ -63,6 +63,15 @@ export const DESIGN_DEMOS: DesignDemo[] = [
     badge: "Concept Design",
     frameBackground: "#F4EFE6",
   },
+  {
+    slug: "lumina-botanicals",
+    title: "LÚMINA Botanicals",
+    subtitle: "Cold-Pressed Ayurvedic & Clinical Skincare · Mumbai & Pune",
+    htmlPath: "/designs/lumina-botanicals.html",
+    caseStudyPath: "/work/lumina-botanicals",
+    badge: "Concept Design",
+    frameBackground: "#FAF6F0",
+  },
 ];
 
 export function getDesignDemo(slug: string): DesignDemo | null {

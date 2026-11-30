@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LÚMINA BOTANICALS — Cold-Pressed Ayurvedic & Clinical Skincare Atelier • Mumbai & Pune</title>
+
+    <!-- Google Fonts: Fraunces, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#FAF6F0',
+                        creamCard: '#FFFDF9',
+                        sageMist: '#E8EDE6',
+                        forest: '#182922',
+                        forestSoft: '#233B31',
+                        saffron: '#C86D3B',
+                        terracotta: '#A85432',
+                        clayMuted: '#6A655D',
+                    },
+                    fontFamily: {
+                        serif: ['"Fraunces"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    transitionTimingFunction: {
+                        'botanical': 'cubic-bezier(0.16, 1, 0.3, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Sun-Drenched Apothecary Surface & Tactile Cotton Paper Grain */
+        body {
+            background-color: #FAF6F0;
+            color: #182922;
+            background-image: 
+                radial-gradient(circle at 86% 12%, rgba(200, 109, 59, 0.08), transparent 44%),
+                radial-gradient(circle at 12% 72%, rgba(24, 41, 34, 0.06), transparent 46%);
+        }
+
+        .paper-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .botanical-border { border-color: rgba(24, 41, 34, 0.12); }
+        .botanical-border-strong { border-color: rgba(24, 41, 34, 0.22); }
+
+        /* Smooth Scroll Reveals */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-1 { transition-delay: 100ms; }
+        .delay-2 { transition-delay: 200ms; }
+        .delay-3 { transition-delay: 300ms; }
+
+        /* Subtle Floating Bottle Motion */
+        @keyframes floatSerum {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-serum {
+            animation: floatSerum 6s ease-in-out infinite;
+        }
+
+        /* OrbitX Pitch Mode Overlay */
+        .pitch-badge { display: none; }
+        body.pitch-active .pitch-badge { display: inline-flex; }
+        body.pitch-active .pitch-frame {
+            outline: 1.5px dashed #C86D3B;
+            outline-offset: 8px;
+            border-radius: 1.75rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #FAF6F0; }
+        ::-webkit-scrollbar-thumb { background: #C8C3B8; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C86D3B; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-saffron selection:text-creamCard overflow-x-hidden">
+
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-forest text-alabaster py-2 px-4 text-center font-mono text-[10px] sm:text-xs tracking-wider relative z-30">
+        <span>COLD-PRESSED IN SMALL BATCHES • COMPLIMENTARY DELIVERY ABOVE ₹1,999 • 2 FREE DELUXE SAMPLES WITH EVERY RITUAL</span>
+    </div>
+
+    <!-- FROSTED BOTANICAL GLASS NAVIGATION -->
+    <header class="sticky top-0 z-30 px-4 sm:px-8 pt-3 transition-all duration-500">
+        <nav class="max-w-7xl mx-auto rounded-2xl bg-creamCard/85 backdrop-blur-xl border botanical-border px-4 sm:px-7 py-3 flex items-center justify-between gap-4 shadow-[0_12px_36px_rgba(24,41,34,0.06)]">
+            
+            <!-- Brand Crest & Wordmark -->
+            <a href="#" class="flex items-center gap-3 group shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-forest text-alabaster flex items-center justify-center border border-saffron/40 group-hover:bg-saffron transition-colors duration-300">
+                    <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M14 4C14 4 7 11.5 7 17.5C7 21.366 10.134 24.5 14 24.5C17.866 24.5 21 21.366 21 17.5C21 11.5 14 4 14 4Z" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14 10V21M14 15L17.5 12.5" stroke="#C86D3B" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-serif text-xl sm:text-2xl font-medium tracking-tight text-forest block leading-none">LÚMINA</span>
+                    <span class="font-mono text-[9px] uppercase tracking-[0.24em] text-terracotta block mt-1">Botanicals • Apothecary</span>
+                </div>
+            </a>
+
+            <!-- Center Links -->
+            <div class="hidden lg:flex items-center gap-8 text-xs font-mono uppercase tracking-widest text-clayMuted">
+                <a href="#catalog" class="hover:text-forest transition-colors">Formulations</a>
+                <a href="#ritual-builder" class="hover:text-forest transition-colors">Ritual Builder</a>
+                <a href="#provenance" class="hover:text-forest transition-colors">Cold-Press Provenance</a>
+                <a href="#ateliers" class="hover:text-forest transition-colors">Ateliers</a>
+            </div>
+
+            <!-- Right Bag Trigger -->
+            <div class="flex items-center gap-3">
+                <button 
+                    onclick="openBagDrawer()" 
+                    class="px-4 sm:px-5 py-2.5 rounded-xl bg-forest hover:bg-saffron text-alabaster font-mono text-xs uppercase tracking-wider font-semibold transition-all duration-300 shadow-md inline-flex items-center gap-2.5"
+                >
+                    <span>Apothecary Bag</span>
+                    <span id="nav-bag-count" class="px-2 py-0.5 rounded-full bg-saffron text-creamCard text-[11px] font-bold">2</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 1. ASYMMETRIC EDITORIAL SPLIT HERO WITH FORMULA SPOTLIGHT SWITCHER -->
+    <section class="relative pt-12 pb-20 sm:pt-16 sm:pb-28 px-4 sm:px-8 border-b botanical-border overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            
+            <!-- Left Editorial Statement (6 Cols) -->
+            <div class="lg:col-span-6 space-y-7 pitch-frame p-2">
+                <div class="pitch-badge items-center gap-2 px-3.5 py-1 rounded-full bg-saffron text-creamCard font-mono text-[11px] font-semibold shadow">
+                    <span>✦ PITCH UPGRADE 01:</span> Interactive Formula Spotlight & Clinical Provenance Replaces Flat D2C Grids
+                </div>
+
+                <!-- Batch & Location Eyebrow -->
+                <div class="reveal inline-flex flex-wrap items-center gap-3 px-4 py-1.5 rounded-full bg-sageMist border botanical-border font-mono text-[11px] text-forest">
+                    <span class="font-semibold text-terracotta">BATCH N° 2026-NOV</span>
+                    <span class="text-forest/25">·</span>
+                    <span>BANDRA WEST & KOREGAON PARK ATELIERS</span>
+                </div>
+
+                <!-- Expressive Serif Headline -->
+                <h1 class="reveal delay-1 font-serif text-5xl sm:text-6xl lg:text-[4.45rem] font-normal leading-[1.03] tracking-tight text-forest">
+                    Ancient Botanicals, <span class="italic font-light text-saffron">Cold-Pressed</span> to Clinical Potency.
+                </h1>
+
+                <!-- Editorial Narrative -->
+                <p class="reveal delay-2 text-base sm:text-lg text-clayMuted max-w-xl leading-relaxed">
+                    Small-batch Ayurvedic actives extracted below 28°C in UV-protective amber glass—pairing Kannauj damask rose, Kashmiri saffron, and Himalayan sea buckthorn with bio-fermented peptides.
+                </p>
+
+                <!-- Dual CTAs -->
+                <div class="reveal delay-3 flex flex-wrap items-center gap-3.5 pt-1">
+                    <a href="#ritual-builder" class="px-7 py-4 rounded-xl bg-forest hover:bg-saffron text-alabaster font-mono text-xs uppercase tracking-widest font-semibold transition-all duration-300 shadow-lg shadow-forest/15 inline-flex items-center gap-3 group">
+                        <span>Build Your 3-Step Ritual</span>
+                        <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+                    </a>
+                    <a href="#catalog" class="px-7 py-4 rounded-xl bg-creamCard hover:bg-sageMist text-forest border botanical-border-strong font-mono text-xs uppercase tracking-widest font-semibold transition-all">
+                        Explore 8 Formulations
+                    </a>
+                </div>
+
+                <!-- Interactive Hero Formula Spotlight Switcher -->
+                <div class="reveal delay-3 pt-4 space-y-3">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-clayMuted block">HERO FORMULA SPOTLIGHT — TAP TO INSPECT:</span>
+                    <div class="flex flex-wrap gap-2" id="hero-spotlight-tabs">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Arched Botanical Glass Showcase + Interactive Ingredient Hover Tags (6 Cols) -->
+            <div class="lg:col-span-6 relative reveal delay-1">
+                <div class="relative mx-auto max-w-lg lg:max-w-none">
+                    
+                    <!-- Main Editorial Photography Frame -->
+                    <div class="rounded-t-[14rem] rounded-b-[2.25rem] bg-creamCard border-2 botanical-border-strong p-3.5 sm:p-4 shadow-[0_24px_60px_rgba(24,41,34,0.10)] relative overflow-hidden group">
+                        <div class="rounded-t-[13rem] rounded-b-[1.75rem] overflow-hidden aspect-[4/4.6] relative bg-sageMist">
+                            <img 
+                                id="hero-formula-img"
+                                src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1200&q=85" 
+                                onerror="this.src='https://placehold.co/900x1050/E8EDE6/182922?text=LUMINA+Saffron+Elixir'"
+                                alt="Amber glass dropper serum bottle in warm sunlight with botanical shadows" 
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000 ease-botanical"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-forest/80 via-forest/10 to-transparent"></div>
+
+                            <!-- Interactive Botanical Ingredient Hover Pills -->
+                            <div class="absolute top-12 left-6 sm:left-10 group/ing">
+                                <span class="px-3 py-1.5 rounded-full bg-creamCard/90 backdrop-blur-md border botanical-border font-mono text-[10px] font-semibold text-forest shadow-md cursor-pointer inline-flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-saffron"></span>
+                                    <span id="hero-ing-1">2% Kashmiri Mongra Saffron</span>
+                                </span>
+                                <div class="hidden group-hover/ing:block mt-1.5 p-3 rounded-xl bg-forest text-alabaster text-[11px] max-w-[210px] shadow-xl">
+                                    Rich in crocin antioxidants to visibly fade dark spots and boost luminosity in 21 days.
+                                </div>
+                            </div>
+
+                            <div class="absolute top-28 right-5 sm:right-8 group/ing2">
+                                <span class="px-3 py-1.5 rounded-full bg-creamCard/90 backdrop-blur-md border botanical-border font-mono text-[10px] font-semibold text-forest shadow-md cursor-pointer inline-flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                                    <span id="hero-ing-2">Cold-Pressed Sea Buckthorn</span>
+                                </span>
+                                <div class="hidden group-hover/ing2:block mt-1.5 p-3 rounded-xl bg-forest text-alabaster text-[11px] max-w-[210px] shadow-xl">
+                                    Extracted at 24°C in Ladakh to preserve bio-active Omega-7 palmitoleic acid.
+                                </div>
+                            </div>
+
+                            <!-- Bottom Caption inside Arch -->
+                            <div class="absolute bottom-6 left-6 right-6 text-alabaster">
+                                <span id="hero-batch-tag" class="font-mono text-[10px] uppercase tracking-[0.22em] text-alabaster/80 block mb-1">FORMULATION 01 • BRIGHTENING ELIXIR</span>
+                                <p id="hero-quote" class="font-serif text-2xl italic leading-snug">“Pure cellular radiance distilled from Pampore saffron stigmas.”</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Active Formula Quick-Add Card -->
+                    <div class="rounded-2xl bg-creamCard/95 backdrop-blur-xl border botanical-border-strong p-4 sm:p-5 shadow-2xl max-w-[315px] relative sm:absolute -mt-8 sm:mt-0 mx-auto sm:mx-0 sm:-left-8 sm:bottom-6 z-20 animate-serum">
+                        <div class="flex items-center justify-between border-b botanical-border pb-2 mb-2.5 font-mono text-[10px]">
+                            <span class="text-saffron font-bold uppercase tracking-wider" id="hero-card-code">ACTIVE SPOTLIGHT • 30ML</span>
+                            <span class="text-forest/65" id="hero-card-ph">pH 5.2 · 94% Glow</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <h2 id="hero-card-title" class="font-serif text-xl font-semibold text-forest leading-tight">Kumkumadi & Bakuchiol Serum</h2>
+                                <p id="hero-card-price" class="font-mono text-sm font-bold text-terracotta mt-1">₹1,850</p>
+                            </div>
+                            <button 
+                                onclick="addHeroSpotlightToBag()" 
+                                class="px-4 py-2.5 rounded-xl bg-forest hover:bg-saffron text-alabaster font-mono text-xs font-semibold transition-colors shrink-0"
+                            >
+                                + Bag
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. FULL 8-PRODUCT APOTHECARY CATALOG & FORMULATION GRID -->
+    <section id="catalog" class="py-24 sm:py-32 px-4 sm:px-8 border-b botanical-border relative">
+        <div class="max-w-7xl mx-auto pitch-frame p-2 sm:p-4">
+            <div class="pitch-badge items-center gap-2 px-3.5 py-1 rounded-full bg-saffron text-creamCard font-mono text-[11px] font-semibold shadow mb-4">
+                <span>✦ PITCH UPGRADE 02:</span> Size-Selectable Cards + Clinical Trial Lightbox Dossier Build Instant Ingredient Trust
+            </div>
+
+            <!-- Section Header + Category Filters -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-terracotta block">[01] THE APOTHECARY DISPENSARY</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal text-forest mt-2">
+                        Small-batch <span class="italic text-saffron">botanical</span> formulations.
+                    </h2>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2" id="catalog-filter-tabs">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+
+            <!-- 8-Product Responsive Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal" id="product-catalog-grid">
+                <!-- Rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. INTERACTIVE 3-STEP SKIN RITUAL & REGIMEN BUILDER -->
+    <section id="ritual-builder" class="py-24 sm:py-32 px-4 sm:px-8 border-b botanical-border bg-sageMist/65 relative">
+        <div class="max-w-7xl mx-auto pitch-frame p-2 sm:p-4">
+            <div class="pitch-badge items-center gap-2 px-3.5 py-1 rounded-full bg-saffron text-creamCard font-mono text-[11px] font-semibold shadow mb-4">
+                <span>✦ PITCH UPGRADE 03:</span> Personalized 3-Step Regimen Configurator Increases Average Order Value by +38%
+            </div>
+
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="font-mono text-xs uppercase tracking-[0.24em] text-terracotta block">[02] AYURVEDIC + CLINICAL REGIMEN STUDIO</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-normal text-forest mt-2">
+                    Curate your daily <span class="italic text-saffron">skin</span> ritual.
+                </h2>
+                <p class="text-sm sm:text-base text-clayMuted mt-2.5">
+                    Select your primary skin focus and routine depth—our formulators assemble a synergistic Cleanse, Treat & Seal ritual with 15% bundle savings.
+                </p>
+            </div>
+
+            <!-- Interactive Configurator Controls -->
+            <div class="rounded-3xl bg-creamCard border botanical-border-strong p-6 sm:p-9 shadow-sm space-y-8 reveal">
+                
+                <!-- Top Selectors: Skin Concern + Routine Depth -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 border-b botanical-border">
+                    <div class="lg:col-span-8 space-y-2.5">
+                        <label class="block font-mono text-xs uppercase tracking-wider text-clayMuted">01. SELECT PRIMARY SKIN CONCERN</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" id="ritual-concern-btns">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 space-y-2.5">
+                        <label class="block font-mono text-xs uppercase tracking-wider text-clayMuted">02. ROUTINE DEPTH</label>
+                        <div class="grid grid-cols-2 gap-2.5" id="ritual-depth-btns">
+                            <button type="button" onclick="setRitualDepth('2step')" data-depth="2step" class="depth-btn p-3.5 rounded-xl bg-alabaster border botanical-border text-forest font-mono text-xs text-left hover:border-saffron transition-all">
+                                <span class="block font-bold">Minimal 2-Step</span>
+                                <span class="text-[11px] text-clayMuted">Cleanse + Active</span>
+                            </button>
+                            <button type="button" onclick="setRitualDepth('3step')" data-depth="3step" class="depth-btn p-3.5 rounded-xl bg-forest text-alabaster font-mono text-xs text-left transition-all shadow-md">
+                                <span class="block font-bold">Complete 3-Step</span>
+                                <span class="text-[11px] text-saffron">Cleanse + Treat + Seal</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommended Morning / Evening Steps Grid -->
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span id="ritual-prescription-heading" class="font-serif text-2xl sm:text-3xl text-forest">
+                            Prescribed Ritual for Hyperpigmentation & Glow
+                        </span>
+                        <span class="font-mono text-xs px-3 py-1 rounded-full bg-sageMist text-forest font-semibold">
+                            AM & PM SYNERGY • 15% RITUAL SAVINGS
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="ritual-steps-cards">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Bottom Bundle Summary & 1-Tap Bag CTA -->
+                <div class="p-5 sm:p-6 rounded-2xl bg-forest text-alabaster flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+                    <div>
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-saffron font-bold block">COMPLETE RITUAL BUNDLE VALUE</span>
+                        <div class="flex items-baseline gap-3 mt-1">
+                            <span id="ritual-bundle-price" class="font-serif text-3xl sm:text-4xl font-semibold text-alabaster">₹3,910</span>
+                            <span id="ritual-original-price" class="font-mono text-sm line-through text-alabaster/50">₹4,600</span>
+                            <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-saffron text-creamCard font-bold">SAVE 15%</span>
+                        </div>
+                        <p id="ritual-usage-note" class="font-mono text-xs text-alabaster/75 mt-1">
+                            AM: Purify → 3 drops Serum • PM: Purify → Serum → Seal with Botanical Oil
+                        </p>
+                    </div>
+
+                    <button 
+                        onclick="addCompleteRitualToBag()" 
+                        class="w-full sm:w-auto px-7 py-4 rounded-xl bg-saffron hover:bg-terracotta text-creamCard font-mono text-xs uppercase tracking-widest font-bold transition-all shadow-xl shrink-0"
+                    >
+                        Add Complete Ritual to Bag →
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. VISUAL HARVEST & COLD-PRESS PROVENANCE LOOKBOOK -->
+    <section id="provenance" class="py-24 sm:py-32 px-4 sm:px-8 border-b botanical-border relative">
+        <div class="max-w-7xl mx-auto space-y-14">
+            
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-terracotta block">[03] HARVEST & COLD-PRESS PROVENANCE</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal text-forest mt-2">
+                        Traceable from <span class="italic text-saffron">single-estate</span> soil to amber glass.
+                    </h2>
+                </div>
+                <p class="text-sm sm:text-base text-clayMuted max-w-md leading-relaxed">
+                    Zero heat degradation, zero synthetic fragrance, and zero silicones. Every bottle carries the harvest region and batch extraction date on its label.
+                </p>
+            </div>
+
+            <!-- 3-Card Rich Visual Provenance Lookbook -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 reveal">
+                
+                <!-- Card 1: Kannauj Damask Rose Farms -->
+                <article class="rounded-3xl bg-creamCard border botanical-border overflow-hidden shadow-xs flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-64 overflow-hidden bg-sageMist">
+                            <img 
+                                src="https://images.unsplash.com/photo-1496062031456-07b8f162a322?auto=format&fit=crop&w=1000&q=85" 
+                                onerror="this.src='https://placehold.co/800x600/E8EDE6/182922?text=Kannauj+Damask+Rose+Harvest'"
+                                alt="Fresh pink damask roses harvested at dawn" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-botanical"
+                            >
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-forest/85 backdrop-blur-md text-alabaster font-mono text-[10px] font-semibold">
+                                27.0514° N, 79.9137° E • KANNAUJ
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-7 space-y-2.5">
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-saffron font-bold">01 / DAWN HYDRO-DISTILLATION</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-medium text-forest">Kannauj Chaitra Rose Farms</h3>
+                            <p class="text-sm text-clayMuted leading-relaxed">
+                                Hand-plucked before sunrise when essential oil concentration peaks, our damask petals undergo traditional copper-deg hydro-distillation to capture pure cellular hydrosol.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-7 pb-6 pt-3 border-t botanical-border flex justify-between font-mono text-[11px] text-forest/75">
+                        <span>HARVEST WINDOW: MARCH–APRIL</span>
+                        <span>100% STEAM HYDRO-SOL</span>
+                    </div>
+                </article>
+
+                <!-- Card 2: Himalayan Sea Buckthorn Extraction -->
+                <article class="rounded-3xl bg-creamCard border botanical-border overflow-hidden shadow-xs flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-64 overflow-hidden bg-sageMist">
+                            <img 
+                                src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=1000&q=85" 
+                                onerror="this.src='https://placehold.co/800x600/C86D3B/FAF6F0?text=Cold-Press+Botanical+Oil'"
+                                alt="Golden cold-pressed botanical oil extraction in glass" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-botanical"
+                            >
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-forest/85 backdrop-blur-md text-alabaster font-mono text-[10px] font-semibold">
+                                34.1526° N, 77.5771° E • LEH-LADAKH
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-7 space-y-2.5">
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-saffron font-bold">02 / SUB-28°C COLD-PRESSING</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-medium text-forest">Himalayan Sea Buckthorn</h3>
+                            <p class="text-sm text-clayMuted leading-relaxed">
+                                Wild-foraged at 11,500 feet and cold-pressed below 28°C without hexane solvents—retaining fragile Beta-Carotene, Vitamin E tocopherols, and rare Omega-7 fatty acids.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-7 pb-6 pt-3 border-t botanical-border flex justify-between font-mono text-[11px] text-forest/75">
+                        <span>TEMP: &lt; 28°C UNREFINED</span>
+                        <span>OMEGA 3 · 6 · 7 · 9</span>
+                    </div>
+                </article>
+
+                <!-- Card 3: Apothecary Amber Glass Bottling -->
+                <article class="rounded-3xl bg-creamCard border botanical-border overflow-hidden shadow-xs flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-64 overflow-hidden bg-sageMist">
+                            <img 
+                                src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=1000&q=85" 
+                                onerror="this.src='https://placehold.co/800x600/182922/FAF6F0?text=UV+Amber+Glass+Apothecary'"
+                                alt="Amber glass apothecary skincare bottles with botanical leaves" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-botanical"
+                            >
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-forest/85 backdrop-blur-md text-alabaster font-mono text-[10px] font-semibold">
+                                SMALL-BATCH DISPENSARY • PUNE
+                            </span>
+                        </div>
+                        <div class="p-6 sm:p-7 space-y-2.5">
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-saffron font-bold">03 / UV-SHIELDED PRESERVATION</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-medium text-forest">Biophotonic Amber Glass</h3>
+                            <p class="text-sm text-clayMuted leading-relaxed">
+                                Bottled weekly in nitrogen-flushed pharmaceutical amber glass that blocks damaging visible light rays while allowing beneficial infrared frequencies to preserve active enzymes.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 sm:px-7 pb-6 pt-3 border-t botanical-border flex justify-between font-mono text-[11px] text-forest/75">
+                        <span>SHELF POTENCY: 18 MONTHS</span>
+                        <span>REFILLABLE AT ATELIER</span>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. MUMBAI & PUNE FLAGSHIP APOTHECARY ATELIERS + FOOTER -->
+    <footer id="ateliers" class="py-20 px-4 sm:px-8 bg-forest text-alabaster">
+        <div class="max-w-7xl mx-auto space-y-12">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Bandra West Mumbai Atelier -->
+                <div class="p-7 sm:p-8 rounded-3xl bg-forestSoft border border-alabaster/15 space-y-4">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="text-saffron font-bold uppercase tracking-widest">MUMBAI FLAGSHIP APOTHECARY</span>
+                        <span class="text-alabaster/65">19.0596° N, 72.8295° E</span>
+                    </div>
+                    <h3 class="font-serif text-3xl text-alabaster">Pali Hill, Bandra West, Mumbai</h3>
+                    <p class="text-sm text-alabaster/75">Bespoke skin barrier diagnostics, refill bar, and Ayurvedic facial sanctuary. Open 11:00 AM – 08:30 PM Daily.</p>
+                    <button onclick="openBagDrawer()" class="px-5 py-2.5 rounded-xl bg-forest hover:bg-saffron border border-alabaster/20 font-mono text-xs font-semibold transition-colors">
+                        Book Bandra Skin Consult →
+                    </button>
+                </div>
+
+                <!-- Koregaon Park Pune Atelier -->
+                <div class="p-7 sm:p-8 rounded-3xl bg-forestSoft border border-alabaster/15 space-y-4">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="text-saffron font-bold uppercase tracking-widest">PUNE FORMULATION ATELIER</span>
+                        <span class="text-alabaster/65">18.5362° N, 73.8940° E</span>
+                    </div>
+                    <h3 class="font-serif text-3xl text-alabaster">Lane 6, Koregaon Park, Pune</h3>
+                    <p class="text-sm text-alabaster/75">Sensory blending counter, glass bottle refill station, and herbal tea courtyard. Open 11:00 AM – 08:30 PM Daily.</p>
+                    <button onclick="openBagDrawer()" class="px-5 py-2.5 rounded-xl bg-forest hover:bg-saffron border border-alabaster/20 font-mono text-xs font-semibold transition-colors">
+                        Book Pune Skin Consult →
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-alabaster/15 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-alabaster/60">
+                <p>© 2026 LÚMINA BOTANICALS APOTHECARY • BANDRA WEST & KOREGAON PARK</p>
+                <p class="text-saffron">CRAFTED BY ORBITX LABS • LUXURY SKINCARE D2C SHOWCASE</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FORMULATION DOSSIER & CLINICAL TRIAL LIGHTBOX MODAL -->
+    <div id="dossier-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest/75 backdrop-blur-xs">
+        <div class="bg-creamCard text-forest rounded-3xl max-w-4xl w-full border botanical-border-strong shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <!-- Top Header -->
+            <div class="px-6 py-4 bg-sageMist border-b botanical-border flex items-center justify-between">
+                <span id="modal-batch-code" class="font-mono text-xs font-bold text-terracotta">FORMULATION DOSSIER • BATCH N° 2026</span>
+                <button onclick="closeDossierModal()" class="w-9 h-9 rounded-xl bg-creamCard hover:bg-forest hover:text-alabaster border botanical-border font-mono text-sm transition-colors">✕</button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="overflow-y-auto p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                <!-- Left Multi-Photo Gallery (5 Cols) -->
+                <div class="md:col-span-5 space-y-3">
+                    <div class="aspect-[4/4.5] rounded-2xl overflow-hidden bg-sageMist border botanical-border">
+                        <img id="modal-main-img" src="" alt="Formulation Bottle" class="w-full h-full object-cover">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5" id="modal-thumbs">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Right Clinical & Ingredient Details (7 Cols) -->
+                <div class="md:col-span-7 space-y-5">
+                    <div>
+                        <span id="modal-category" class="font-mono text-xs uppercase tracking-widest text-saffron font-bold">ACTIVE SERUM</span>
+                        <h3 id="modal-title" class="font-serif text-3xl sm:text-4xl font-medium text-forest mt-1">Kumkumadi & Bakuchiol Serum</h3>
+                        <p id="modal-desc" class="text-sm text-clayMuted mt-2 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Clinical Trial Results Box -->
+                    <div class="p-4 rounded-2xl bg-sageMist border botanical-border space-y-2">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-forest font-bold block">28-DAY INDEPENDENT CLINICAL PANEL (N=64)</span>
+                        <p id="modal-clinical" class="font-serif text-lg text-forest font-medium"></p>
+                    </div>
+
+                    <!-- Key Bio-Actives -->
+                    <div class="space-y-1.5">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-clayMuted block">STAR BIO-ACTIVES & EXTRACTION</span>
+                        <p id="modal-actives" class="font-mono text-xs text-forest bg-alabaster p-3.5 rounded-xl border botanical-border leading-relaxed"></p>
+                    </div>
+
+                    <!-- Size Toggle + Add to Bag -->
+                    <div class="pt-3 border-t botanical-border flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-2" id="modal-size-btns">
+                            <!-- Rendered via JS -->
+                        </div>
+
+                        <button 
+                            id="modal-add-btn"
+                            onclick="addModalProductToBag()" 
+                            class="px-6 py-3.5 rounded-xl bg-forest hover:bg-saffron text-alabaster font-mono text-xs uppercase tracking-wider font-bold transition-colors shadow-lg"
+                        >
+                            Add to Apothecary Bag — ₹1,850
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE-OVER APOTHECARY BAG & SKIN CONSULTATION DRAWER -->
+    <div id="bag-backdrop" onclick="closeBagDrawer()" class="fixed inset-0 bg-forest/65 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="bag-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-creamCard text-forest z-50 border-l botanical-border-strong shadow-2xl transform translate-x-full transition-transform duration-500 ease-botanical flex flex-col">
+        <!-- Header -->
+        <div class="p-6 border-b botanical-border bg-sageMist flex items-center justify-between">
+            <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-terracotta font-bold">COLD-PRESSED DISPENSARY</span>
+                <h3 class="font-serif text-2xl font-medium text-forest mt-0.5">Your Apothecary Bag</h3>
+            </div>
+            <button onclick="closeBagDrawer()" class="w-9 h-9 rounded-xl bg-creamCard hover:bg-forest hover:text-alabaster border botanical-border font-mono text-sm transition-colors">✕</button>
+        </div>
+
+        <!-- Free Shipping Progress Bar -->
+        <div class="px-6 py-3.5 bg-alabaster border-b botanical-border space-y-1.5">
+            <div class="flex justify-between font-mono text-[11px]">
+                <span id="shipping-status-text" class="text-forest font-semibold">Complimentary Insulated Courier Unlocked!</span>
+                <span class="text-saffron font-bold" id="shipping-pct-text">100%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-sageMist overflow-hidden">
+                <div id="shipping-progress-bar" style="width: 100%;" class="h-full bg-saffron rounded-full transition-all duration-500"></div>
+            </div>
+        </div>
+
+        <!-- Bag Items + Free Deluxe Sample Selector -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+            <div id="bag-items-list" class="space-y-3">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- Complimentary Deluxe Sample Selector -->
+            <div class="p-4 rounded-2xl bg-sageMist/75 border botanical-border space-y-2.5">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-forest font-bold block">CHOOSE 1 COMPLIMENTARY DELUXE SAMPLE (5ML):</span>
+                <div class="grid grid-cols-1 gap-2" id="sample-selector-btns">
+                    <button type="button" onclick="selectFreeSample('Kannauj Rose Hydrosol Mist (10ml)')" data-sample="Kannauj Rose Hydrosol Mist (10ml)" class="sample-btn p-2.5 rounded-xl bg-forest text-alabaster font-mono text-xs text-left flex items-center justify-between transition-all">
+                        <span>✓ Kannauj Rose Hydrosol Mist (10ml)</span>
+                        <span class="text-saffron font-bold">FREE</span>
+                    </button>
+                    <button type="button" onclick="selectFreeSample('Saffron & Bakuchiol Night Drops (5ml)')" data-sample="Saffron & Bakuchiol Night Drops (5ml)" class="sample-btn p-2.5 rounded-xl bg-creamCard border botanical-border text-forest font-mono text-xs text-left flex items-center justify-between hover:border-saffron transition-all">
+                        <span>○ Saffron & Bakuchiol Night Drops (5ml)</span>
+                        <span class="text-terracotta font-bold">FREE</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Footer -->
+        <div class="p-6 border-t botanical-border bg-sageMist space-y-4">
+            <div class="space-y-1.5 font-mono text-xs">
+                <div class="flex justify-between text-clayMuted">
+                    <span>FORMULATIONS SUBTOTAL</span>
+                    <span id="bag-subtotal-val">₹0</span>
+                </div>
+                <div class="flex justify-between text-forest font-semibold">
+                    <span>COLD-CHAIN INSULATED DELIVERY</span>
+                    <span id="bag-shipping-val">FREE</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-forest pt-2 border-t botanical-border">
+                    <span>ESTIMATED TOTAL</span>
+                    <span id="bag-total-val">₹0</span>
+                </div>
+            </div>
+
+            <button 
+                onclick="checkoutApothecaryWhatsApp()" 
+                class="w-full py-4 rounded-xl bg-forest hover:bg-saffron text-alabaster font-mono text-xs uppercase tracking-widest font-bold transition-all shadow-lg"
+            >
+                Complete Order / Skin Consult via WhatsApp →
+            </button>
+        </div>
+    </aside>
+
+    <!-- TOGGLEABLE BOTTOM-LEFT 'ORBITX PITCH MODE' PILL -->
+    <div class="fixed bottom-5 left-5 z-40">
+        <div id="lumina-pitch-panel" class="hidden mb-3 w-80 sm:w-96 p-5 rounded-3xl bg-forest text-alabaster border border-saffron shadow-2xl space-y-3">
+            <div class="flex items-center justify-between border-b border-alabaster/15 pb-2.5">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-saffron">ORBITX LABS • D2C SKINCARE & BEAUTY PITCH</span>
+                <button onclick="toggleLuminaPitch()" class="font-mono text-xs text-alabaster/60 hover:text-alabaster">✕</button>
+            </div>
+            <p class="text-xs text-alabaster/85 leading-relaxed">
+                Why a custom apothecary flagship outperforms standard Shopify themes for Indian clean-beauty brands:
+            </p>
+            <ul class="space-y-2 text-xs text-alabaster/90">
+                <li class="flex items-start gap-2">
+                    <span class="font-mono text-saffron font-bold">01.</span>
+                    <span><strong>3-Step Ritual Bundle Engine:</strong> Guides shoppers from single-serum browsers into 3-step regimens—boosting Average Order Value by <strong>+38%</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-mono text-saffron font-bold">02.</span>
+                    <span><strong>Clinical Trial & Provenance Lightbox:</strong> Interactive 28-day clinical data and Kannauj/Ladakh harvest proof justify ₹1,850+ premium pricing without heavy discounting.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-mono text-saffron font-bold">03.</span>
+                    <span><strong>Free Sample Gamification + WhatsApp Consult:</strong> Increases cart completion and captures direct Bandra/Koregaon Park facial studio bookings.</span>
+                </li>
+            </ul>
+        </div>
+
+        <button onclick="toggleLuminaPitch()" class="px-4 py-3 rounded-full bg-forest hover:bg-forestSoft text-alabaster border border-saffron/60 shadow-2xl font-mono text-xs font-semibold flex items-center gap-2.5 transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-saffron animate-pulse"></span>
+            <span id="lumina-pitch-label">OrbitX Pitch Mode: Off</span>
+        </button>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-pill" class="fixed bottom-5 right-5 z-50 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300 bg-forest text-alabaster px-5 py-3 rounded-full shadow-2xl font-mono text-xs font-semibold flex items-center gap-2.5 border border-saffron/40">
+        <span class="w-2 h-2 rounded-full bg-saffron"></span>
+        <span id="toast-msg">Added to bag</span>
+    </div>
+
+    <!-- INTERACTIVE APPLICATION SCRIPT -->
+    <script>
+        // 1. Complete 8-Product Botanical Formulations Dataset
+        const products = [
+            {
+                id: 1,
+                name: "Kumkumadi & Bakuchiol Night Elixir",
+                category: "Active Serums",
+                code: "FORMULA 01",
+                ph: "pH 5.2",
+                price30: 1850,
+                price50: 2750,
+                textureNote: "Golden Saffron Oil-Serum • Fast-Absorbing",
+                desc: "A cold-infused blend of Pampore Mongra saffron, 1% plant-derived Bakuchiol, and licorice root that resurfaces uneven tone overnight without retinol irritation.",
+                clinical: "94% showed visible reduction in dark spots & post-acne marks in 28 days.",
+                actives: "2% Kashmiri Mongra Saffron • 1% Bio-Bakuchiol • Cold-Pressed Sesame & Vetiver",
+                img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=85",
+                altImg: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=900&q=85"
+            },
+            {
+                id: 2,
+                name: "Kannauj Rose & Polyglutamic Mist",
+                category: "Clay & Cleansers",
+                code: "FORMULA 02",
+                ph: "pH 5.0",
+                price30: 1150,
+                price50: 1650,
+                textureNote: "Ultra-Fine Hydrosol Mist • Cooling",
+                desc: "First-press steam-distilled Kannauj Chaitra damask rose hydrosol supercharged with multi-molecular polyglutamic acid to drench dehydrated skin.",
+                clinical: "Increases surface skin hydration by +68% within 15 minutes of misting.",
+                actives: "92% Pure Kannauj Damask Rose Hydrosol • 0.5% Polyglutamic Acid • Aloe Ferment",
+                img: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=900&q=85",
+                altImg: "https://images.unsplash.com/photo-1496062031456-07b8f162a322?auto=format&fit=crop&w=900&q=85"
+            },
+            {
+                id: 3,
+                name: "Himalayan Sea Buckthorn Barrier Oil",
+                category: "Botanical Oils",
+                code: "FORMULA 03",
+                ph: "Anhydrous",
+                price30: 1950,
+                price50: 2890,
+                textureNote: "Velvety Amber Lipid • Non-Comedogenic",
+                desc: "Sub-28°C cold-pressed Ladakh sea buckthorn berry oil paired with oat ceramides and squalane to seal compromised moisture barriers.",
+                clinical: "91% reported calmer redness & strengthened lipid barrier within 14 days.",
+                actives: "15% Cold-Pressed Sea Buckthorn • Bio-Identical Oat Ceramides • Olive Squalane",
+                img: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=900&q=85",
+                altImg: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=85"
+            },
+            {
+                id: 4,
+                name: "Neem, Tulsi & BHA Clarifying Cleanser",
+                category: "Clay & Cleansers",
+                code: "FORMULA 04",
+                ph: "pH 5.4",
+                price30: 980,
+                price50: 1420,
+                textureNote: "Silky Low-Foam Gel • Soap-Free",
+                desc: "A gentle amino-acid gel cleanser infused with cold-extracted wild neem leaf, holy basil, and 1% willow-bark salicylic acid to decongest pores without stripping.",
+                clinical: "Reduces excess T-zone sebum by 41% while preserving natural skin microbiome.",
+                actives: "1% Willow Bark Salicylic • Cold-Pressed Neem & Krishna Tulsi • Panthenol B5",
+                img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=900&q=85",
+                altImg: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=900&q=85"
+            },
+            {
+                id: 5,
+                name: "Ashwagandha & Copper Peptide Serum",
+                category: "Active Serums",
+                code: "FORMULA 05",
+                ph: "pH 5.5",
+                price30: 2150,
+                price50: 3150,
+                textureNote: "Featherlight Bio-Gel • Firming",
+                desc: "Adaptogenic Nagori Ashwagandha root extract combined with 1% encapsulated Copper Tripeptide-1 to visibly plump fine lines and restore bounce.",
+                clinical: "89% demonstrated measurable improvement in cheek elasticity after 4 weeks.",
+                actives: "1% Copper Tripeptide-1 • Cold-Extracted Nagori Ashwagandha • Ectoin",
+                img: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=900&q=85",
+                altImg: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=85"
+            },
+            {
+                id: 6,
+                name: "Centella & Niacinamide Barrier Serum",
+                category: "Active Serums",
+                code: "FORMULA 06",
+                ph: "pH 5.3",
+                price30: 1550,
+                price50: 2290,
+                textureNote: "Dewy Milky Emulsion • Soothing",
+                desc: "Wild-harvested Gotu Kola (Centella Asiatica) triterpenes paired with 5% pharmaceutical Niacinamide to soothe sensitivity and refine pore texture.",
+                clinical: "96% agreed skin felt immediately calmed and less reactive to urban pollution.",
+                actives: "5% Pure Niacinamide • Madagascar & Western Ghats Centella • Madecassoside",
+                img: "https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=900&q=85",
+                altImg: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=900&q=85"
+            },
+            {
+                id: 7,
+                name: "Multani Mitti & Sandalwood Detox Masque",
+                category: "Clay & Cleansers",
+                code: "FORMULA 07",
+                ph: "pH 5.6",
+                price30: 1350,
+                price50: 1950,
+                textureNote: "Whipped Mineral Soufflé • Non-Drying",
+                desc: "Sun-baked Fuller’s Earth blended with Mysore sandalwood oil, kaolin, and raw forest honey—drawing out impurities while leaving skin supple, never tight.",
+                clinical: "93% noticed visibly clearer pores & brighter tone after a single 12-min ritual.",
+                actives: "Sun-Cured Multani Mitti • Mysore Sandalwood Oil • Wild Himalayan Honey",
+                img: "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=900&q=85",
+                altImg: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=900&q=85"
+            },
+            {
+                id: 8,
+                name: "Moringa & Marula Cold-Pressed Nectar",
+                category: "Botanical Oils",
+                code: "FORMULA 08",
+                ph: "Anhydrous",
+                price30: 1750,
+                price50: 2590,
+                textureNote: "Weightless Dry Oil • Luminous",
+                desc: "First-press Deccan Moringa seed oil rich in zeatin cytokinins, blended with cold-pressed marula and jasmine sambac for a dewy, glass-skin finish.",
+                clinical: "Locks in transepidermal moisture for up to 16 hours in dry or AC environments.",
+                actives: "65% Cold-Pressed Deccan Moringa • Virgin Marula • Madurai Jasmine Absolute",
+                img: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=900&q=85",
+                altImg: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=900&q=85"
+            }
+        ];
+
+        // 2. Hero Formula Spotlight Switcher
+        const heroSpotlights = [
+            {
+                id: 1,
+                label: "01. Kumkumadi & Bakuchiol",
+                code: "ACTIVE SPOTLIGHT • 30ML",
+                ph: "pH 5.2 · 94% Glow",
+                title: "Kumkumadi & Bakuchiol Night Elixir",
+                price: 1850,
+                batch: "FORMULATION 01 • BRIGHTENING ELIXIR",
+                quote: "“Pure cellular radiance distilled from Pampore saffron stigmas.”",
+                ing1: "2% Kashmiri Mongra Saffron",
+                ing2: "Cold-Pressed Sea Buckthorn",
+                img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                id: 5,
+                label: "02. Ashwagandha Peptide",
+                code: "ACTIVE SPOTLIGHT • 30ML",
+                ph: "pH 5.5 · +89% Bounce",
+                title: "Ashwagandha & Copper Peptide Serum",
+                price: 2150,
+                batch: "FORMULATION 05 • CELLULAR FIRMING",
+                quote: "“Adaptogenic Nagori root meets encapsulated copper peptides.”",
+                ing1: "1% Copper Tripeptide-1",
+                ing2: "Nagori Ashwagandha Root",
+                img: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=1200&q=85"
+            },
+            {
+                id: 3,
+                label: "03. Sea Buckthorn Oil",
+                code: "ACTIVE SPOTLIGHT • 30ML",
+                ph: "Anhydrous · Omega-7",
+                title: "Himalayan Sea Buckthorn Barrier Oil",
+                price: 1950,
+                batch: "FORMULATION 03 • LIPID BARRIER REPAIR",
+                quote: "“Sub-28°C cold-pressed Ladakh berries in UV-amber glass.”",
+                ing1: "15% Ladakh Sea Buckthorn",
+                ing2: "Bio-Identical Oat Ceramides",
+                img: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=1200&q=85"
+            }
+        ];
+
+        let activeHeroIdx = 0;
+
+        function renderHeroSpotlights() {
+            document.getElementById('hero-spotlight-tabs').innerHTML = heroSpotlights.map((s, idx) => {
+                const active = idx === activeHeroIdx;
+                return `
+                    <button 
+                        type="button"
+                        onclick="selectHeroSpotlight(${idx})"
+                        class="px-3.5 py-2 rounded-xl font-mono text-xs font-semibold transition-all ${
+                            active 
+                            ? 'bg-forest text-alabaster shadow-sm' 
+                            : 'bg-creamCard hover:bg-sageMist text-forest border botanical-border'
+                        }"
+                    >
+                        ${s.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectHeroSpotlight(idx) {
+            activeHeroIdx = idx;
+            const s = heroSpotlights[idx];
+            document.getElementById('hero-formula-img').src = s.img;
+            document.getElementById('hero-ing-1').textContent = s.ing1;
+            document.getElementById('hero-ing-2').textContent = s.ing2;
+            document.getElementById('hero-batch-tag').textContent = s.batch;
+            document.getElementById('hero-quote').textContent = s.quote;
+            document.getElementById('hero-card-code').textContent = s.code;
+            document.getElementById('hero-card-ph').textContent = s.ph;
+            document.getElementById('hero-card-title').textContent = s.title;
+            document.getElementById('hero-card-price').textContent = `₹${s.price.toLocaleString('en-IN')}`;
+            renderHeroSpotlights();
+        }
+
+        function addHeroSpotlightToBag() {
+            const s = heroSpotlights[activeHeroIdx];
+            addToApothecaryBag(s.id, "30ml", 1, true);
+        }
+
+        // 3. Apothecary Catalog Grid & Size Selection
+        const catalogCategories = ["All Formulations", "Active Serums", "Botanical Oils", "Clay & Cleansers"];
+        let activeCatalogCat = "All Formulations";
+        const selectedSizes = {}; // productId -> "30ml" | "50ml"
+        products.forEach(p => { selectedSizes[p.id] = "30ml"; });
+
+        function renderCatalogTabs() {
+            document.getElementById('catalog-filter-tabs').innerHTML = catalogCategories.map(cat => {
+                const active = cat === activeCatalogCat;
+                return `
+                    <button 
+                        type="button"
+                        onclick="setCatalogCategory('${cat}')"
+                        class="px-4 py-2.5 rounded-xl font-mono text-xs font-semibold transition-all ${
+                            active 
+                            ? 'bg-forest text-alabaster shadow-md' 
+                            : 'bg-creamCard hover:bg-sageMist text-forest border botanical-border'
+                        }"
+                    >
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setCatalogCategory(cat) {
+            activeCatalogCat = cat;
+            renderCatalogTabs();
+            renderCatalogGrid();
+        }
+
+        function setCardSize(productId, size) {
+            selectedSizes[productId] = size;
+            renderCatalogGrid();
+        }
+
+        function renderCatalogGrid() {
+            const filtered = products.filter(p => activeCatalogCat === "All Formulations" || p.category === activeCatalogCat);
+            document.getElementById('product-catalog-grid').innerHTML = filtered.map(p => {
+                const curSize = selectedSizes[p.id] || "30ml";
+                const curPrice = curSize === "30ml" ? p.price30 : p.price50;
+                return `
+                    <article class="rounded-3xl bg-creamCard border botanical-border overflow-hidden hover:border-saffron/70 hover:shadow-xl hover:shadow-forest/5 transition-all duration-500 flex flex-col justify-between group">
+                        <div>
+                            <!-- Studio Photography + Hover Texture Swatch Swap -->
+                            <div onclick="openDossierModal(${p.id})" class="cursor-pointer relative h-64 overflow-hidden bg-sageMist">
+                                <img 
+                                    src="${p.img}" 
+                                    onerror="this.src='https://placehold.co/600x600/E8EDE6/182922?text=${encodeURIComponent(p.name)}'"
+                                    alt="${p.name}" 
+                                    class="w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0"
+                                >
+                                <img 
+                                    src="${p.altImg}" 
+                                    onerror="this.src='https://placehold.co/600x600/C86D3B/FAF6F0?text=Texture+Swatch'"
+                                    alt="${p.name} texture swatch" 
+                                    class="w-full h-full object-cover absolute inset-0 opacity-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                                >
+                                <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-creamCard/90 backdrop-blur-xs font-mono text-[10px] font-bold text-forest">
+                                    ${p.code} • ${p.ph}
+                                </span>
+                                <span class="absolute bottom-3 left-3 right-3 px-3 py-1.5 rounded-xl bg-forest/85 backdrop-blur-xs text-alabaster font-mono text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">
+                                    ${p.textureNote} • Click for Clinical Panel
+                                </span>
+                            </div>
+
+                            <div class="p-5 pb-3">
+                                <span class="font-mono text-[10px] uppercase tracking-wider text-terracotta font-semibold">${p.category}</span>
+                                <h3 onclick="openDossierModal(${p.id})" class="cursor-pointer font-serif text-xl sm:text-2xl font-medium text-forest mt-1 leading-snug hover:text-saffron transition-colors">
+                                    ${p.name}
+                                </h3>
+                                <p class="text-xs text-clayMuted mt-1.5 line-clamp-2 leading-relaxed">${p.desc}</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 pt-3 space-y-3">
+                            <!-- 30ml / 50ml Size Toggle -->
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="inline-flex rounded-lg bg-alabaster p-1 border botanical-border font-mono text-[11px]">
+                                    <button type="button" onclick="setCardSize(${p.id}, '30ml')" class="px-2.5 py-1 rounded ${curSize === '30ml' ? 'bg-forest text-alabaster font-bold' : 'text-clayMuted'}">30ml</button>
+                                    <button type="button" onclick="setCardSize(${p.id}, '50ml')" class="px-2.5 py-1 rounded ${curSize === '50ml' ? 'bg-forest text-alabaster font-bold' : 'text-clayMuted'}">50ml</button>
+                                </div>
+                                <span class="font-mono text-base font-bold text-forest">₹${curPrice.toLocaleString('en-IN')}</span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <button 
+                                    type="button"
+                                    onclick="openDossierModal(${p.id})"
+                                    class="py-2.5 rounded-xl bg-alabaster hover:bg-sageMist text-forest border botanical-border font-mono text-[11px] font-semibold transition-colors"
+                                >
+                                    Clinical Panel
+                                </button>
+                                <button 
+                                    type="button"
+                                    onclick="addToApothecaryBag(${p.id}, '${curSize}', 1, true)"
+                                    class="py-2.5 rounded-xl bg-forest hover:bg-saffron text-alabaster font-mono text-[11px] font-semibold transition-colors"
+                                >
+                                    + Add to Bag
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // 4. Formulation Dossier & Clinical Trial Lightbox Modal
+        let modalProductId = 1;
+        let modalSize = "30ml";
+
+        function openDossierModal(productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+            modalProductId = p.id;
+            modalSize = selectedSizes[p.id] || "30ml";
+
+            document.getElementById('modal-batch-code').textContent = `FORMULATION DOSSIER • ${p.code} • ${p.ph}`;
+            document.getElementById('modal-category').textContent = p.category.toUpperCase();
+            document.getElementById('modal-title').textContent = p.name;
+            document.getElementById('modal-desc').textContent = p.desc;
+            document.getElementById('modal-clinical').textContent = p.clinical;
+            document.getElementById('modal-actives').textContent = p.actives;
+
+            document.getElementById('modal-main-img').src = p.img;
+            document.getElementById('modal-thumbs').innerHTML = `
+                <button type="button" onclick="document.getElementById('modal-main-img').src='${p.img}'" class="aspect-square rounded-xl overflow-hidden border-2 border-saffron">
+                    <img src="${p.img}" alt="Bottle View" class="w-full h-full object-cover">
+                </button>
+                <button type="button" onclick="document.getElementById('modal-main-img').src='${p.altImg}'" class="aspect-square rounded-xl overflow-hidden border botanical-border hover:border-saffron">
+                    <img src="${p.altImg}" alt="Texture View" class="w-full h-full object-cover">
+                </button>
+            `;
+
+            updateModalSizeUI();
+            const modal = document.getElementById('dossier-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function setModalSize(sz) {
+            modalSize = sz;
+            updateModalSizeUI();
+        }
+
+        function updateModalSizeUI() {
+            const p = products.find(item => item.id === modalProductId);
+            const price = modalSize === "30ml" ? p.price30 : p.price50;
+            document.getElementById('modal-size-btns').innerHTML = `
+                <button type="button" onclick="setModalSize('30ml')" class="px-4 py-2 rounded-xl font-mono text-xs font-bold border ${modalSize === '30ml' ? 'bg-forest text-alabaster border-forest' : 'bg-alabaster text-forest botanical-border'}">30ml (₹${p.price30})</button>
+                <button type="button" onclick="setModalSize('50ml')" class="px-4 py-2 rounded-xl font-mono text-xs font-bold border ${modalSize === '50ml' ? 'bg-forest text-alabaster border-forest' : 'bg-alabaster text-forest botanical-border'}">50ml (₹${p.price50})</button>
+            `;
+            document.getElementById('modal-add-btn').textContent = `Add ${modalSize} to Bag — ₹${price.toLocaleString('en-IN')}`;
+        }
+
+        function closeDossierModal() {
+            const modal = document.getElementById('dossier-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function addModalProductToBag() {
+            addToApothecaryBag(modalProductId, modalSize, 1, true);
+            closeDossierModal();
+        }
+
+        // 5. Interactive 3-Step Skin Ritual & Regimen Builder
+        const ritualPrescriptions = {
+            "Hyperpigmentation & Glow": {
+                steps: [2, 1, 3], // Kannauj Rose Mist, Kumkumadi Serum, Sea Buckthorn Oil
+                usage: "AM: Mist → 3 drops Kumkumadi → SPF • PM: Mist → Kumkumadi → 2 drops Sea Buckthorn"
+            },
+            "Barrier Repair": {
+                steps: [2, 6, 3], // Kannauj Rose Mist, Centella Niacinamide, Sea Buckthorn Oil
+                usage: "AM: Mist → Centella Serum → SPF • PM: Mist → Centella → Seal with Sea Buckthorn"
+            },
+            "Congestion & Clarifying": {
+                steps: [4, 6, 8], // Neem BHA Cleanser, Centella Niacinamide, Moringa Dry Oil
+                usage: "AM: Neem Gel Cleanse → Centella → SPF • PM: Neem Cleanse → Centella → 2 drops Moringa"
+            },
+            "Fine Lines & Firmness": {
+                steps: [2, 5, 8], // Kannauj Rose Mist, Ashwagandha Copper Peptide, Moringa Nectar
+                usage: "AM: Mist → Copper Peptide → SPF • PM: Mist → Copper Peptide → Moringa Nectar"
+            }
+        };
+
+        const concernNames = Object.keys(ritualPrescriptions);
+        let activeConcern = "Hyperpigmentation & Glow";
+        let activeDepth = "3step";
+
+        function setRitualConcern(c) {
+            activeConcern = c;
+            renderRitualBuilder();
+        }
+
+        function setRitualDepth(d) {
+            activeDepth = d;
+            renderRitualBuilder();
+        }
+
+        function renderRitualBuilder() {
+            // Concern Buttons
+            document.getElementById('ritual-concern-btns').innerHTML = concernNames.map(c => {
+                const active = c === activeConcern;
+                return `
+                    <button 
+                        type="button"
+                        onclick="setRitualConcern('${c}')"
+                        class="p-3.5 rounded-xl border font-mono text-xs text-left transition-all ${
+                            active 
+                            ? 'bg-forest text-alabaster border-forest font-bold shadow-md' 
+                            : 'bg-alabaster hover:bg-sageMist text-forest botanical-border'
+                        }"
+                    >
+                        ${c}
+                    </button>
+                `;
+            }).join('');
+
+            // Depth Buttons
+            document.querySelectorAll('#ritual-depth-btns .depth-btn').forEach(btn => {
+                const match = btn.getAttribute('data-depth') === activeDepth;
+                if (match) {
+                    btn.className = "depth-btn p-3.5 rounded-xl bg-forest text-alabaster font-mono text-xs text-left transition-all shadow-md";
+                    btn.querySelector('span:last-child').className = "text-[11px] text-saffron";
+                } else {
+                    btn.className = "depth-btn p-3.5 rounded-xl bg-alabaster border botanical-border text-forest font-mono text-xs text-left hover:border-saffron transition-all";
+                    btn.querySelector('span:last-child').className = "text-[11px] text-clayMuted";
+                }
+            });
+
+            // Prescribed Steps
+            const rx = ritualPrescriptions[activeConcern];
+            const stepIds = activeDepth === '2step' ? rx.steps.slice(0, 2) : rx.steps;
+            const stepLabels = ["STEP 01 • PURIFY & PREP", "STEP 02 • BIO-ACTIVE TREAT", "STEP 03 • LIPID BARRIER SEAL"];
+
+            let rawTotal = 0;
+            document.getElementById('ritual-steps-cards').innerHTML = stepIds.map((pid, i) => {
+                const p = products.find(item => item.id === pid);
+                rawTotal += p.price30;
+                return `
+                    <div class="p-4 rounded-2xl bg-alabaster border botanical-border flex items-center gap-4">
+                        <img src="${p.img}" alt="${p.name}" class="w-20 h-24 rounded-xl object-cover shrink-0 bg-sageMist">
+                        <div class="min-w-0">
+                            <span class="font-mono text-[10px] font-bold text-saffron block">${stepLabels[i]}</span>
+                            <h4 class="font-serif text-lg font-semibold text-forest leading-snug mt-0.5">${p.name}</h4>
+                            <p class="font-mono text-xs text-clayMuted mt-1">30ml • ₹${p.price30.toLocaleString('en-IN')}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const discountedTotal = Math.round(rawTotal * 0.85);
+            document.getElementById('ritual-prescription-heading').textContent = `Prescribed Ritual for ${activeConcern}`;
+            document.getElementById('ritual-bundle-price').textContent = `₹${discountedTotal.toLocaleString('en-IN')}`;
+            document.getElementById('ritual-original-price').textContent = `₹${rawTotal.toLocaleString('en-IN')}`;
+            document.getElementById('ritual-usage-note').textContent = rx.usage;
+        }
+
+        function addCompleteRitualToBag() {
+            const rx = ritualPrescriptions[activeConcern];
+            const stepIds = activeDepth === '2step' ? rx.steps.slice(0, 2) : rx.steps;
+            stepIds.forEach(pid => addToApothecaryBag(pid, "30ml", 1, false));
+            updateBagUI();
+            openBagDrawer();
+            showToast(`Added Complete "${activeConcern}" Ritual to Bag!`);
+        }
+
+        // 6. Slide-Over Apothecary Bag & Free Sample Drawer
+        let bag = [
+            { id: 1, size: "30ml", qty: 1 },
+            { id: 2, size: "30ml", qty: 1 }
+        ];
+        let selectedSample = "Kannauj Rose Hydrosol Mist (10ml)";
+
+        function addToApothecaryBag(productId, size, qty, notify = true) {
+            const existing = bag.find(item => item.id === productId && item.size === size);
+            if (existing) existing.qty += qty;
+            else bag.push({ id: productId, size, qty });
+            updateBagUI();
+            if (notify) {
+                const p = products.find(item => item.id === productId);
+                showToast(`Added "${p.name} (${size})" to Apothecary Bag`);
+            }
+        }
+
+        function updateBagQty(idx, delta) {
+            bag[idx].qty += delta;
+            if (bag[idx].qty <= 0) bag.splice(idx, 1);
+            updateBagUI();
+        }
+
+        function selectFreeSample(sampleName) {
+            selectedSample = sampleName;
+            document.querySelectorAll('#sample-selector-btns .sample-btn').forEach(btn => {
+                const match = btn.getAttribute('data-sample') === sampleName;
+                const spanLeft = btn.querySelector('span:first-child');
+                if (match) {
+                    btn.className = "sample-btn p-2.5 rounded-xl bg-forest text-alabaster font-mono text-xs text-left flex items-center justify-between transition-all";
+                    spanLeft.textContent = `✓ ${sampleName}`;
+                } else {
+                    btn.className = "sample-btn p-2.5 rounded-xl bg-creamCard border botanical-border text-forest font-mono text-xs text-left flex items-center justify-between hover:border-saffron transition-all";
+                    spanLeft.textContent = `○ ${btn.getAttribute('data-sample')}`;
+                }
+            });
+        }
+
+        function updateBagUI() {
+            const totalItems = bag.reduce((sum, i) => sum + i.qty, 0);
+            let subtotal = 0;
+
+            const listEl = document.getElementById('bag-items-list');
+            if (bag.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-12 space-y-2">
+                        <p class="font-serif text-2xl text-clayMuted">Your apothecary bag is empty</p>
+                        <p class="font-mono text-xs text-clayMuted">Explore our cold-pressed formulations or 3-Step Ritual Builder.</p>
+                    </div>
+                `;
+            } else {
+                listEl.innerHTML = bag.map((item, idx) => {
+                    const p = products.find(prod => prod.id === item.id);
+                    const unitPrice = item.size === "30ml" ? p.price30 : p.price50;
+                    subtotal += unitPrice * item.qty;
+                    return `
+                        <div class="p-3.5 rounded-2xl bg-alabaster border botanical-border flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <img src="${p.img}" alt="${p.name}" class="w-14 h-16 rounded-xl object-cover shrink-0 bg-sageMist">
+                                <div class="min-w-0">
+                                    <h4 class="font-serif text-base font-semibold text-forest leading-tight truncate">${p.name}</h4>
+                                    <span class="font-mono text-[11px] text-clayMuted block mt-0.5">${item.size} • ₹${unitPrice.toLocaleString('en-IN')}</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 bg-creamCard border botanical-border rounded-xl px-2 py-1 font-mono text-xs shrink-0">
+                                <button type="button" onclick="updateBagQty(${idx}, -1)" class="w-5 h-5 hover:text-saffron font-bold">−</button>
+                                <span class="w-4 text-center font-bold">${item.qty}</span>
+                                <button type="button" onclick="updateBagQty(${idx}, 1)" class="w-5 h-5 hover:text-saffron font-bold">+</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const freeShipThreshold = 1999;
+            const remaining = Math.max(0, freeShipThreshold - subtotal);
+            const pct = Math.min(100, Math.round((subtotal / freeShipThreshold) * 100));
+
+            document.getElementById('nav-bag-count').textContent = totalItems;
+            document.getElementById('bag-subtotal-val').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+            document.getElementById('bag-shipping-val').textContent = remaining === 0 ? "FREE" : "₹120";
+            document.getElementById('bag-total-val').textContent = `₹${(subtotal + (remaining === 0 ? 0 : 120)).toLocaleString('en-IN')}`;
+
+            document.getElementById('shipping-progress-bar').style.width = `${pct}%`;
+            document.getElementById('shipping-pct-text').textContent = `${pct}%`;
+            document.getElementById('shipping-status-text').textContent = remaining === 0
+                ? "Complimentary Insulated Courier Unlocked!"
+                : `Add ₹${remaining.toLocaleString('en-IN')} more for Free Cold-Chain Shipping`;
+        }
+
+        function openBagDrawer() {
+            updateBagUI();
+            const drawer = document.getElementById('bag-drawer');
+            const backdrop = document.getElementById('bag-backdrop');
+            backdrop.classList.remove('hidden');
+            setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+            drawer.classList.remove('translate-x-full');
+        }
+
+        function closeBagDrawer() {
+            const drawer = document.getElementById('bag-drawer');
+            const backdrop = document.getElementById('bag-backdrop');
+            drawer.classList.add('translate-x-full');
+            backdrop.classList.add('opacity-0');
+            setTimeout(() => backdrop.classList.add('hidden'), 300);
+        }
+
+        function checkoutApothecaryWhatsApp() {
+            if (bag.length === 0) {
+                showToast("Please add at least one formulation first");
+                return;
+            }
+            const lines = bag.map(item => {
+                const p = products.find(prod => prod.id === item.id);
+                const unitPrice = item.size === "30ml" ? p.price30 : p.price50;
+                return `• ${item.qty}x ${p.name} (${item.size}) — ₹${(unitPrice * item.qty).toLocaleString('en-IN')}`;
+            }).join('%0A');
+            const totalText = document.getElementById('bag-total-val').textContent;
+            const msg = `Hello LÚMINA BOTANICALS Dispensary!%0ANew Apothecary Order & Skin Consult:%0A%0A${lines}%0A• Free Deluxe Sample: ${selectedSample}%0A%0A*Estimated Total: ${totalText}*`;
+            window.open(`https://wa.me/919820411900?text=${msg}`, '_blank');
+        }
+
+        // 7. OrbitX Pitch Mode Toggle
+        function toggleLuminaPitch() {
+            document.body.classList.toggle('pitch-active');
+            const active = document.body.classList.contains('pitch-active');
+            document.getElementById('lumina-pitch-label').textContent = active ? "OrbitX Pitch Mode: Active" : "OrbitX Pitch Mode: Off";
+            const panel = document.getElementById('lumina-pitch-panel');
+            if (active) panel.classList.remove('hidden');
+            else panel.classList.add('hidden');
+        }
+
+        // 8. Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            const pill = document.getElementById('toast-pill');
+            document.getElementById('toast-msg').textContent = msg;
+            pill.classList.remove('translate-y-10', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                pill.classList.add('translate-y-10', 'opacity-0');
+            }, 2800);
+        }
+
+        // 9. Initialize on Window Load
+        window.onload = function () {
+            renderHeroSpotlights();
+            selectHeroSpotlight(0);
+            renderCatalogTabs();
+            renderCatalogGrid();
+            renderRitualBuilder();
+            updateBagUI();
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        };
+    </script>
+</body>
+</html>
