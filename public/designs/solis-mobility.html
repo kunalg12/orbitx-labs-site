@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLIS — Bespoke EV & Urban Mobility Sanctuary • Pune & Mumbai</title>
+
+    <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0D0F',
+                        titanium: '#14171A',
+                        graphite: '#1C2025',
+                        pearl: '#F4F1EA',
+                        mist: '#9499A1',
+                        copper: '#C97A40',
+                        copperLight: '#E09760',
+                        emeraldEv: '#4E8A70',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    transitionTimingFunction: {
+                        'atelier': 'cubic-bezier(0.16, 1, 0.3, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0D0F;
+            color: #F4F1EA;
+            background-image: 
+                radial-gradient(circle at 85% 12%, rgba(201, 122, 64, 0.09), transparent 45%),
+                radial-gradient(circle at 12% 72%, rgba(78, 138, 112, 0.06), transparent 45%);
+        }
+
+        .carbon-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .hairline { border-color: rgba(244, 241, 234, 0.1); }
+        .hairline-strong { border-color: rgba(244, 241, 234, 0.2); }
+
+        /* Editorial Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-1 { transition-delay: 100ms; }
+        .delay-2 { transition-delay: 200ms; }
+        .delay-3 { transition-delay: 300ms; }
+
+        /* Smooth Telemetry Pulse */
+        @keyframes telemetryPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.25); }
+        }
+        .pulse-dot {
+            animation: telemetryPulse 2.2s infinite ease-in-out;
+        }
+
+        /* OrbitX Labs Pitch Mode Overlay */
+        .pitch-badge { display: none; }
+        body.pitch-active .pitch-badge { display: inline-flex; }
+        body.pitch-active .pitch-outline {
+            outline: 1.5px dashed #C97A40;
+            outline-offset: 8px;
+            border-radius: 1.75rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #0B0D0F; }
+        ::-webkit-scrollbar-thumb { background: #262B31; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C97A40; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-copper selection:text-obsidian overflow-x-hidden">
+
+    <div class="carbon-grain" aria-hidden="true"></div>
+
+    <!-- FROSTED ARCHITECTURAL HEADER -->
+    <header class="fixed top-0 inset-x-0 z-30 px-4 sm:px-8 pt-4 transition-all duration-500">
+        <nav class="max-w-7xl mx-auto rounded-2xl bg-obsidian/80 backdrop-blur-xl border hairline px-4 sm:px-7 py-3 flex items-center justify-between gap-4 shadow-[0_16px_40px_rgba(0,0,0,0.5)]">
+            
+            <!-- SOLIS Brand Emblem -->
+            <a href="#" class="flex items-center gap-3.5 group shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-titanium border hairline-strong flex items-center justify-center group-hover:border-copper transition-colors">
+                    <svg class="w-5 h-5 text-copper" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="14" cy="14" r="9" stroke-opacity="0.45"/>
+                        <path d="M9 17.5C11 19 17 19 18.5 16.5C20 14 8 14 9.5 11.5C11 9 17 9 19 10.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wider text-pearl block leading-none">SOLIS</span>
+                    <span class="font-mono text-[9px] uppercase tracking-[0.24em] text-mist block mt-1">Bespoke EV Sanctuary</span>
+                </div>
+            </a>
+
+            <!-- Center Navigation -->
+            <div class="hidden lg:flex items-center gap-8 text-xs font-mono uppercase tracking-widest text-mist">
+                <a href="#fleet" class="hover:text-pearl transition-colors">Fleet Gallery</a>
+                <a href="#configurator" class="hover:text-pearl transition-colors">Bespoke Build</a>
+                <a href="#sanctuary" class="hover:text-pearl transition-colors">Charging Lounges</a>
+                <a href="#concierge" class="hover:text-pearl transition-colors">Showrooms</a>
+            </div>
+
+            <!-- Right Telemetry + Private Test Drive CTA -->
+            <div class="flex items-center gap-3">
+                <div class="hidden xl:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-titanium border hairline font-mono text-[10px] text-mist">
+                    <span class="w-2 h-2 rounded-full bg-emeraldEv pulse-dot"></span>
+                    <span>PUNE & MUMBAI • <strong class="text-pearl">800V ARCHITECTURE</strong></span>
+                </div>
+
+                <button 
+                    onclick="openDriveDrawer('Solis GT-01 Grand Tourer', '₹68.50 Lakh • Chauffeur-Delivered Test Drive')" 
+                    class="px-4 sm:px-5 py-2.5 rounded-xl bg-copper hover:bg-copperLight text-obsidian font-mono text-xs uppercase tracking-wider font-semibold transition-all duration-300 shadow-lg shadow-copper/20"
+                >
+                    Book Private Drive
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 1. FULL-BLEED SPLIT HERO WITH EDITORIAL PHOTOGRAPHY & TELEMETRY HUD -->
+    <section class="relative min-h-screen pt-32 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-8 border-b hairline flex items-center overflow-hidden">
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+            
+            <!-- Left Editorial Copy (6 Cols) -->
+            <div class="lg:col-span-6 space-y-7 pitch-outline p-2">
+                <div class="pitch-badge items-center gap-2 px-3.5 py-1 rounded-full bg-copper text-obsidian font-mono text-[11px] font-bold">
+                    <span>✦ PITCH UPGRADE 01:</span> Atelier Luxury Positioning vs. Cluttered Dealership Portals
+                </div>
+
+                <!-- Eyebrow -->
+                <div class="reveal inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-titanium border hairline font-mono text-[11px] text-copper">
+                    <span>SOLIS AUTOMOTIVE ATELIER</span>
+                    <span class="text-mist/40">·</span>
+                    <span class="text-pearl/85">KOREGAON PARK & WORLI</span>
+                </div>
+
+                <!-- Display Headline -->
+                <h1 class="reveal delay-1 font-serif text-5xl sm:text-6xl lg:text-[4.65rem] font-normal leading-[1.01] tracking-tight text-pearl">
+                    Silent Velocity,<br>
+                    Crafted in <span class="italic font-light text-copper">Anodized</span> Copper.
+                </h1>
+
+                <!-- Narrative Subcopy -->
+                <p class="reveal delay-2 text-base sm:text-lg text-mist max-w-xl leading-relaxed">
+                    Hand-assembled 800-volt electric grand tourers, urban SUVs, and café roadsters engineered for the Sahyadri expressways and coastal boulevards of Maharashtra.
+                </p>
+
+                <!-- Dual CTAs -->
+                <div class="reveal delay-3 flex flex-wrap items-center gap-3.5 pt-1">
+                    <a href="#configurator" class="px-7 py-4 rounded-xl bg-pearl hover:bg-copper text-obsidian font-mono text-xs uppercase tracking-widest font-semibold transition-all duration-300 shadow-xl inline-flex items-center gap-3 group">
+                        <span>Commission Your Build</span>
+                        <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+                    </a>
+                    <a href="#fleet" class="px-7 py-4 rounded-xl bg-titanium hover:bg-graphite text-pearl border hairline-strong font-mono text-xs uppercase tracking-widest font-semibold transition-all">
+                        Explore 3-Model Fleet
+                    </a>
+                </div>
+
+                <!-- Telemetry KPI Strip -->
+                <div class="reveal delay-3 pt-6 border-t hairline grid grid-cols-3 gap-4 font-mono">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider text-mist block">WLTP CERTIFIED RANGE</span>
+                        <span class="text-lg sm:text-xl font-bold text-pearl mt-0.5 block">640 km</span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider text-mist block">0 – 100 KM/H SPRINT</span>
+                        <span class="text-lg sm:text-xl font-bold text-copper mt-0.5 block">2.9 sec</span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider text-mist block">10% – 80% HYPERCHARGE</span>
+                        <span class="text-lg sm:text-xl font-bold text-emeraldEv mt-0.5 block">16 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right High-Res Automotive Editorial Photography & Live HUD Card (6 Cols) -->
+            <div class="lg:col-span-6 relative reveal delay-1">
+                <div class="rounded-[2rem] bg-titanium border hairline-strong p-3 sm:p-4 shadow-[0_28px_70px_rgba(0,0,0,0.65)] relative overflow-hidden group">
+                    <div class="rounded-[1.5rem] overflow-hidden aspect-[4/3] sm:aspect-[16/12] relative bg-obsidian">
+                        <img 
+                            src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1400&q=85" 
+                            onerror="this.src='https://placehold.co/1200x900/14171A/F4F1EA?text=SOLIS+GT-01+Grand+Tourer'"
+                            alt="Sleek dark luxury electric grand tourer in moody architectural lighting" 
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000 ease-atelier"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div>
+
+                        <!-- Top-Left Live Telemetry Pill -->
+                        <div class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-obsidian/80 backdrop-blur-md border hairline font-mono text-[11px] text-pearl flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-copper pulse-dot"></span>
+                            <span>FLAGSHIP • SOLIS GT-01 DUAL MOTOR AWD</span>
+                        </div>
+
+                        <!-- Bottom Floating Telemetry HUD -->
+                        <div class="absolute bottom-4 left-4 right-4 p-4 sm:p-5 rounded-2xl bg-obsidian/85 backdrop-blur-xl border hairline-strong flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <span class="font-mono text-[10px] uppercase tracking-widest text-copper block">POWERTRAIN TELEMETRY</span>
+                                <p class="font-serif text-xl sm:text-2xl text-pearl mt-0.5">612 HP · 890 Nm Instant Torque</p>
+                            </div>
+                            <button 
+                                onclick="openDriveDrawer('Solis GT-01 Grand Tourer', '₹68.50 Lakh • Doorstep Test Drive')" 
+                                class="px-4 py-2.5 rounded-xl bg-copper hover:bg-copperLight text-obsidian font-mono text-xs font-bold transition-colors"
+                            >
+                                Schedule Drive →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 2. INTERACTIVE 3-MODEL VEHICLE GALLERY & SPEC SWITCHER -->
+    <section id="fleet" class="py-24 sm:py-32 px-4 sm:px-8 border-b hairline relative">
+        <div class="max-w-7xl mx-auto pitch-outline p-2 sm:p-4">
+            <div class="pitch-badge items-center gap-2 px-3.5 py-1 rounded-full bg-copper text-obsidian font-mono text-[11px] font-bold mb-4">
+                <span>✦ PITCH UPGRADE 02:</span> Interactive Fleet & Paint Finish Explorer Replaces Static Brochure PDFs
+            </div>
+
+            <!-- Section Header + 3 Model Switcher Tabs -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-copper block">[01] THE 2026 COLLECTION</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal text-pearl mt-2">
+                        Three silhouettes, <span class="italic text-copper">one</span> electric architecture.
+                    </h2>
+                </div>
+
+                <!-- 3 Model Tabs -->
+                <div class="flex flex-wrap gap-2" id="fleet-tabs">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Interactive Studio Gallery Showcase -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+                
+                <!-- Left High-Resolution Vehicle Studio Photo + Paint Swatch Bar (7 Cols) -->
+                <div class="lg:col-span-7 rounded-3xl bg-titanium border hairline-strong p-5 sm:p-7 flex flex-col justify-between shadow-2xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b hairline font-mono text-xs">
+                        <span id="fleet-chassis-code" class="text-pearl font-semibold">CHASSIS 01 • CARBON MONOCOQUE GT</span>
+                        <span id="fleet-active-paint-label" class="text-copper">FINISH: OBSIDIAN CARBON METALLIC</span>
+                    </div>
+
+                    <!-- Studio Photo Container with Color Tint Rim -->
+                    <div id="fleet-photo-frame" class="my-5 rounded-2xl overflow-hidden aspect-[16/10] relative bg-obsidian border-2 border-copper/40 transition-all duration-500 group">
+                        <img 
+                            id="fleet-img"
+                            src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1400&q=85" 
+                            onerror="this.src='https://placehold.co/1200x750/14171A/F4F1EA?text=SOLIS+Studio+View'"
+                            alt="SOLIS Electric Vehicle" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-atelier"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/75 via-transparent to-transparent"></div>
+                        <span id="fleet-delivery-badge" class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border hairline font-mono text-[11px] text-pearl">
+                            Q1 2027 PUNE & MUMBAI ALLOCATION OPEN
+                        </span>
+                    </div>
+
+                    <!-- Interactive Exterior Paint Swatches -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                        <span class="font-mono text-xs uppercase tracking-wider text-mist">EXTERIOR ATELIER FINISHES:</span>
+                        <div class="flex items-center gap-3" id="fleet-swatches">
+                            <!-- Swatches injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Engineering Specs & Direct Action Dossier (5 Cols) -->
+                <div class="lg:col-span-5 rounded-3xl bg-titanium border hairline-strong p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-5">
+                        <div>
+                            <span id="fleet-category" class="font-mono text-xs uppercase tracking-widest text-copper font-semibold">ELECTRIC GRAND TOURER</span>
+                            <h3 id="fleet-name" class="font-serif text-3xl sm:text-4xl font-medium text-pearl mt-1">Solis GT-01 Grand Tourer</h3>
+                            <p id="fleet-desc" class="text-sm text-mist mt-2 leading-relaxed">
+                                Sculpted low-drag fastback coupe engineered for effortless Mumbai–Pune Expressway cruising with adaptive air suspension and electrochromic panoramic glass.
+                            </p>
+                        </div>
+
+                        <!-- 4 Telemetry Spec Tiles -->
+                        <div class="grid grid-cols-2 gap-3 font-mono">
+                            <div class="p-4 rounded-2xl bg-obsidian border hairline">
+                                <span class="text-[10px] text-mist uppercase block">0–100 KM/H</span>
+                                <span id="fleet-sprint" class="text-xl font-bold text-copper mt-1 block">2.9 sec</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-obsidian border hairline">
+                                <span class="text-[10px] text-mist uppercase block">WLTP RANGE</span>
+                                <span id="fleet-range" class="text-xl font-bold text-pearl mt-1 block">640 km</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-obsidian border hairline">
+                                <span class="text-[10px] text-mist uppercase block">DUAL-MOTOR OUTPUT</span>
+                                <span id="fleet-power" class="text-base font-bold text-pearl mt-1 block">612 HP / 890 Nm</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-obsidian border hairline">
+                                <span class="text-[10px] text-mist uppercase block">BATTERY PACK</span>
+                                <span id="fleet-battery" class="text-base font-bold text-emeraldEv mt-1 block">108 kWh 800V</span>
+                            </div>
+                        </div>
+
+                        <!-- Starting Ex-Showroom Value -->
+                        <div class="p-5 rounded-2xl bg-obsidian border border-copper/35 flex items-baseline justify-between">
+                            <div>
+                                <span class="font-mono text-[10px] uppercase tracking-wider text-mist block">EX-SHOWROOM MAHARASHTRA</span>
+                                <span id="fleet-price" class="font-serif text-3xl sm:text-4xl font-semibold text-pearl">₹68.50 Lakh</span>
+                            </div>
+                            <span class="font-mono text-[11px] text-emeraldEv font-semibold">0% Road Tax (MH EV)</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5 pt-2">
+                        <a href="#configurator" onclick="syncConfiguratorWithFleet()" class="w-full py-4 rounded-xl bg-copper hover:bg-copperLight text-obsidian font-mono text-xs uppercase tracking-widest font-bold transition-all flex items-center justify-center gap-2 shadow-lg">
+                            <span>Customize in Bespoke Configurator</span>
+                            <span>↓</span>
+                        </a>
+                        <button onclick="bookSelectedFleetDrive()" class="w-full py-3.5 rounded-xl bg-obsidian hover:bg-graphite text-pearl border hairline-strong font-mono text-xs uppercase tracking-wider font-semibold transition-colors">
+                            Book Doorstep Test Drive
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. INTERACTIVE BESPOKE BUILD & ON-ROAD MAHARASHTRA PRICE CONFIGURATOR -->
+    <section id="configurator" class="py-24 sm:py-32 px-4 sm:px-8 border-b hairline bg-titanium/45 relative">
+        <div class="max-w-7xl mx-auto pitch-outline p-2 sm:p-4">
+            <div class="pitch-badge items-center gap-2 px-3.5 py-1 rounded-full bg-copper text-obsidian font-mono text-[11px] font-bold mb-4">
+                <span>✦ PITCH UPGRADE 03:</span> Live Maharashtra EV Road-Tax Exemption & EMI Configurator Captures High-Intent Builds
+            </div>
+
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="font-mono text-xs uppercase tracking-[0.24em] text-copper block">[02] ATELIER COMMISSION STUDIO</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-normal text-pearl mt-2">
+                    Configure your <span class="italic text-copper">bespoke</span> specification.
+                </h2>
+                <p class="text-sm sm:text-base text-mist mt-2.5">
+                    Select your chassis, exterior finish, vegan Nappa/Alcantara cabin trim, and home wallbox charger to generate an instant Maharashtra on-road quote.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+                
+                <!-- Left 4-Step Configurator Controls (7 Cols) -->
+                <div class="lg:col-span-7 rounded-3xl bg-titanium border hairline-strong p-6 sm:p-9 space-y-7">
+                    
+                    <!-- Step 1: Model Selection -->
+                    <div>
+                        <label class="block font-mono text-xs uppercase tracking-wider text-mist mb-2.5">01. SELECT CHASSIS MODEL</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="cfg-model-btns">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Exterior Paint Finish -->
+                    <div>
+                        <label class="block font-mono text-xs uppercase tracking-wider text-mist mb-2.5">02. EXTERIOR METALLIC / MATTE FINISH</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="cfg-paint-btns">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Cabin Trim -->
+                    <div>
+                        <label class="block font-mono text-xs uppercase tracking-wider text-mist mb-2.5">03. CABIN UPHOLSTERY & TRIM</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="cfg-interior-btns">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Home Charging Package -->
+                    <div>
+                        <label class="block font-mono text-xs uppercase tracking-wider text-mist mb-2.5">04. HOME & EXPRESSWAY CHARGING SUITE</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="cfg-charger-btns">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Live Maharashtra On-Road Quote & EMI Card (5 Cols) -->
+                <div class="lg:col-span-5 rounded-3xl bg-obsidian border border-copper/45 p-7 sm:p-9 shadow-2xl space-y-6 lg:sticky lg:top-28">
+                    <div class="flex items-center justify-between border-b hairline pb-3.5">
+                        <span class="font-mono text-[11px] uppercase tracking-widest text-copper font-bold">COMMISSION SUMMARY</span>
+                        <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emeraldEv/20 text-emeraldEv font-semibold">MH EV POLICY 2026</span>
+                    </div>
+
+                    <div>
+                        <h3 id="cfg-summary-model" class="font-serif text-3xl font-medium text-pearl">Solis GT-01 Grand Tourer</h3>
+                        <p id="cfg-summary-specs" class="font-mono text-xs text-mist mt-1 leading-relaxed">
+                            Obsidian Carbon Metallic • Saddle Vegan Nappa Leather • 22kW Dual-Wallbox Included
+                        </p>
+                    </div>
+
+                    <!-- Itemized Maharashtra On-Road Breakdown -->
+                    <div class="rounded-2xl bg-titanium border hairline divide-y divide-pearl/10 font-mono text-xs">
+                        <div class="p-3.5 flex justify-between">
+                            <span class="text-mist">BASE EX-SHOWROOM</span>
+                            <span id="cfg-base-price" class="font-semibold text-pearl">₹68.50 L</span>
+                        </div>
+                        <div class="p-3.5 flex justify-between">
+                            <span class="text-mist">BESPOKE PAINT, TRIM & CHARGER</span>
+                            <span id="cfg-options-price" class="font-semibold text-copper">+₹1.85 L</span>
+                        </div>
+                        <div class="p-3.5 flex justify-between">
+                            <span class="text-mist">MAHARASHTRA RTO ROAD TAX</span>
+                            <span class="font-bold text-emeraldEv">₹0 (100% EV Exempt)</span>
+                        </div>
+                        <div class="p-3.5 flex justify-between">
+                            <span class="text-mist">ZERO-DEP EV INSURANCE + TCS (1%)</span>
+                            <span id="cfg-ins-tcs" class="font-semibold text-pearl">₹2.46 L</span>
+                        </div>
+                    </div>
+
+                    <!-- Final On-Road & EMI Readout -->
+                    <div class="p-5 rounded-2xl bg-gradient-to-br from-titanium to-graphite border hairline-strong flex items-center justify-between gap-4">
+                        <div>
+                            <span class="font-mono text-[10px] uppercase tracking-wider text-mist block">ON-ROAD PUNE / MUMBAI</span>
+                            <span id="cfg-onroad-total" class="font-serif text-3xl sm:text-4xl font-semibold text-pearl">₹72.81 L</span>
+                        </div>
+                        <div class="text-right font-mono">
+                            <span class="text-[10px] uppercase tracking-wider text-mist block">EST. EMI (80% / 7 YR)</span>
+                            <span id="cfg-emi-val" class="text-base sm:text-lg font-bold text-copper">₹91,400/mo</span>
+                        </div>
+                    </div>
+
+                    <button 
+                        onclick="lockBuildAndOpenDrawer()" 
+                        class="w-full py-4 rounded-xl bg-copper hover:bg-copperLight text-obsidian font-mono text-xs uppercase tracking-widest font-bold transition-all shadow-xl shadow-copper/20"
+                    >
+                        Reserve Build & Book Private Drive →
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. EDITORIAL CHARGING & SANCTUARY LOUNGE SHOWCASE -->
+    <section id="sanctuary" class="py-24 sm:py-32 px-4 sm:px-8 border-b hairline relative">
+        <div class="max-w-7xl mx-auto space-y-14">
+            
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.24em] text-copper block">[03] CHARGING & HOSPITALITY ECOSYSTEM</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal text-pearl mt-2">
+                        Sixteen minutes of <span class="italic text-copper">espresso</span> & stillness.
+                    </h2>
+                </div>
+                <p class="text-sm sm:text-base text-mist max-w-md leading-relaxed">
+                    Every SOLIS ownership includes complimentary access to our private 350kW ultra-fast charging lounges in Lonavala, Pune, and South Mumbai.
+                </p>
+            </div>
+
+            <!-- 2-Column Editorial Photo & Hospitality Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Card 1: Lonavala Expressway 350kW Hypercharge Lounge (7 Cols) -->
+                <div class="lg:col-span-7 rounded-3xl bg-titanium border hairline-strong overflow-hidden flex flex-col justify-between reveal group">
+                    <div class="relative h-64 sm:h-80 overflow-hidden bg-obsidian">
+                        <img 
+                            src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1200&q=85" 
+                            onerror="this.src='https://placehold.co/1000x600/14171A/F4F1EA?text=SOLIS+350kW+Hypercharge+Lounge'"
+                            alt="Modern electric vehicle charging station in architectural sanctuary" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-atelier"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-titanium via-titanium/20 to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border hairline font-mono text-[11px] text-emeraldEv font-semibold">
+                            350KW LIQUID-COOLED HYPERCHARGERS
+                        </span>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-4">
+                        <h3 class="font-serif text-3xl font-medium text-pearl">The Sahyadri Ridge Lounge • Lonavala</h3>
+                        <p class="text-sm text-mist leading-relaxed">
+                            Positioned midway along the Mumbai–Pune Expressway. Plug into a 350kW solar-buffered bay while enjoying single-origin pour-over coffee, private acoustic work pods, and valet glass cleaning.
+                        </p>
+                        <div class="pt-3 border-t hairline flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-pearl/85">
+                            <span>10% → 80% IN 16 MINS</span>
+                            <span class="text-copper">COMPLIMENTARY FOR 5 YEARS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: White-Glove Mobile Valet & Cockpit Craft (5 Cols) -->
+                <div class="lg:col-span-5 rounded-3xl bg-titanium border hairline-strong overflow-hidden flex flex-col justify-between reveal delay-1 group">
+                    <div class="relative h-64 sm:h-80 overflow-hidden bg-obsidian">
+                        <img 
+                            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85" 
+                            onerror="this.src='https://placehold.co/800x600/14171A/F4F1EA?text=SOLIS+Concierge+Care'"
+                            alt="Luxury automotive interior and concierge care" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-atelier"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-titanium via-titanium/20 to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-md border hairline font-mono text-[11px] text-copper font-semibold">
+                            ZERO-DEALERSHIP VISITS
+                        </span>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-4">
+                        <h3 class="font-serif text-3xl font-medium text-pearl">Doorstep Flying-Doctor Telemetry</h3>
+                        <p class="text-sm text-mist leading-relaxed">
+                            Predictive OTA diagnostics alert our Pune & Mumbai engineering stewards before you ever notice a sensor drift—with flatbed loaner delivery straight to your residence.
+                        </p>
+                        <div class="pt-3 border-t hairline flex items-center justify-between font-mono text-xs text-pearl/85">
+                            <span>8-YR / 2,00,000 KM BATTERY</span>
+                            <span class="text-emeraldEv">24/7 CONCIERGE</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PUNE & MUMBAI SANCTUARY SHOWROOMS + FOOTER -->
+    <footer id="concierge" class="py-20 px-4 sm:px-8 bg-obsidian">
+        <div class="max-w-7xl mx-auto space-y-12">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Pune Showroom -->
+                <div class="p-7 sm:p-8 rounded-3xl bg-titanium border hairline space-y-4">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="text-copper font-bold uppercase tracking-widest">PUNE FLAGSHIP SANCTUARY</span>
+                        <span class="text-mist">18.5362° N, 73.8940° E</span>
+                    </div>
+                    <h3 class="font-serif text-3xl text-pearl">Lane 5, Koregaon Park, Pune</h3>
+                    <p class="text-sm text-mist">Private commissioning studio, espresso bar, and 350kW courtyard charging bay. Open 10:30 AM – 08:30 PM.</p>
+                    <button onclick="openDriveDrawer('Solis GT-01 Grand Tourer', 'Koregaon Park Pune Sanctuary')" class="px-5 py-2.5 rounded-xl bg-obsidian hover:bg-copper hover:text-obsidian border hairline-strong font-mono text-xs font-semibold transition-colors">
+                        Book Pune Test Drive →
+                    </button>
+                </div>
+
+                <!-- Mumbai Showroom -->
+                <div class="p-7 sm:p-8 rounded-3xl bg-titanium border hairline space-y-4">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="text-copper font-bold uppercase tracking-widest">MUMBAI SEAFRONT ATELIER</span>
+                        <span class="text-mist">19.0022° N, 72.8156° E</span>
+                    </div>
+                    <h3 class="font-serif text-3xl text-pearl">Dr. Annie Besant Rd, Worli, Mumbai</h3>
+                    <p class="text-sm text-mist">Coastal promenade experience gallery with Sea-Link test drive routes and bespoke material library. Open 10:30 AM – 08:30 PM.</p>
+                    <button onclick="openDriveDrawer('Solis Terra Urban SUV', 'Worli Mumbai Seafront Atelier')" class="px-5 py-2.5 rounded-xl bg-obsidian hover:bg-copper hover:text-obsidian border hairline-strong font-mono text-xs font-semibold transition-colors">
+                        Book Mumbai Test Drive →
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t hairline flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-mist/70">
+                <p>© 2026 SOLIS AUTOMOTIVE ATELIER PVT. LTD. • PUNE & MUMBAI</p>
+                <p class="text-copper">CRAFTED BY ORBITX LABS • LUXURY EV MOBILITY SHOWCASE</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SLIDE-OVER PRIVATE TEST-DRIVE & HOME DELIVERY CONCIERGE DRAWER -->
+    <div id="drive-backdrop" onclick="closeDriveDrawer()" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="drive-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-titanium text-pearl z-50 border-l hairline-strong shadow-2xl transform translate-x-full transition-transform duration-500 ease-atelier flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-6 border-b hairline bg-obsidian flex items-center justify-between">
+            <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-copper font-bold">ATELIER CONCIERGE DESK</span>
+                <h3 class="font-serif text-2xl font-medium text-pearl mt-0.5">Private Test Drive & Build</h3>
+            </div>
+            <button onclick="closeDriveDrawer()" class="w-9 h-9 rounded-xl bg-titanium hover:bg-copper hover:text-obsidian border hairline font-mono text-sm transition-colors">✕</button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-5">
+            <div class="p-4 rounded-2xl bg-obsidian border border-copper/40 space-y-1">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-copper block">COMMISSION / VEHICLE</span>
+                <h4 id="drawer-vehicle-title" class="font-serif text-2xl text-pearl leading-snug">Solis GT-01 Grand Tourer</h4>
+                <p id="drawer-vehicle-sub" class="font-mono text-xs text-mist">₹72.81 L On-Road • Obsidian Carbon Metallic</p>
+            </div>
+
+            <form id="drive-form" onsubmit="submitPrivateDrive(event)" class="space-y-4">
+                <div>
+                    <label class="block font-mono text-[11px] uppercase tracking-wider text-mist mb-1.5">Full Name</label>
+                    <input type="text" id="drv-name" required placeholder="e.g. Aditya Patwardhan" class="w-full px-4 py-3 rounded-xl bg-obsidian border hairline-strong text-sm text-pearl focus:outline-none focus:border-copper">
+                </div>
+
+                <div>
+                    <label class="block font-mono text-[11px] uppercase tracking-wider text-mist mb-1.5">WhatsApp / Mobile Number</label>
+                    <input type="tel" id="drv-phone" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-obsidian border hairline-strong text-sm text-pearl focus:outline-none focus:border-copper">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-mono text-[11px] uppercase tracking-wider text-mist mb-1.5">City</label>
+                        <select id="drv-city" class="w-full px-3.5 py-3 rounded-xl bg-obsidian border hairline-strong text-sm text-pearl focus:outline-none focus:border-copper">
+                            <option value="Pune (Koregaon Park / Doorstep)">Pune</option>
+                            <option value="Mumbai (Worli / Doorstep)">Mumbai</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-mono text-[11px] uppercase tracking-wider text-mist mb-1.5">Experience Mode</label>
+                        <select id="drv-mode" class="w-full px-3.5 py-3 rounded-xl bg-obsidian border hairline-strong text-sm text-pearl focus:outline-none focus:border-copper">
+                            <option value="Home / Office Doorstep Delivery">Doorstep Drive</option>
+                            <option value="Atelier Lounge Private Drive">Lounge Experience</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-mono text-[11px] uppercase tracking-wider text-mist mb-1.5">Preferred Date & Window</label>
+                    <input type="date" id="drv-date" required class="w-full px-4 py-3 rounded-xl bg-obsidian border hairline-strong text-sm text-pearl focus:outline-none focus:border-copper">
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-xl bg-copper hover:bg-copperLight text-obsidian font-mono text-xs uppercase tracking-widest font-bold transition-all shadow-lg mt-2">
+                    Dispatch Build & Drive Pass via WhatsApp →
+                </button>
+            </form>
+
+            <!-- Confirmation Pass -->
+            <div id="drv-confirmation" class="hidden rounded-2xl bg-obsidian border border-copper p-5 space-y-3.5 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-dashed hairline-strong pb-2.5 font-mono text-xs">
+                    <span class="text-emeraldEv font-bold">● ALLOCATION PASS ISSUED</span>
+                    <span id="drv-pass-code" class="text-copper">#SLS-2026</span>
+                </div>
+                <p id="drv-pass-summary" class="font-serif text-xl text-pearl leading-snug"></p>
+                <a id="drv-wa-link" href="#" target="_blank" rel="noopener" class="w-full py-3.5 rounded-xl bg-pearl hover:bg-copper text-obsidian font-mono text-xs uppercase tracking-wider font-bold flex items-center justify-center gap-2 transition-colors">
+                    <span>Open WhatsApp Concierge Chat</span>
+                    <span>↗</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- TOGGLEABLE BOTTOM-LEFT "ORBITX PITCH MODE" PILL -->
+    <div class="fixed bottom-5 left-5 z-40">
+        <div id="solis-pitch-panel" class="hidden mb-3 w-80 sm:w-96 p-5 rounded-3xl bg-obsidian/95 backdrop-blur-xl text-pearl border border-copper shadow-2xl space-y-3">
+            <div class="flex items-center justify-between border-b hairline pb-2.5">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-copper">ORBITX LABS • EV & LUXURY AUTO PITCH</span>
+                <button onclick="toggleSolisPitch()" class="font-mono text-xs text-mist hover:text-pearl">✕</button>
+            </div>
+            <p class="text-xs text-mist leading-relaxed">
+                Why bespoke digital showrooms outperform generic multi-brand dealership portals for luxury EV & mobility brands:
+            </p>
+            <ul class="space-y-2 text-xs text-pearl/90">
+                <li class="flex items-start gap-2">
+                    <span class="font-mono text-copper font-bold">01.</span>
+                    <span><strong>Interactive Paint & Spec Studio:</strong> Lets buyers customize finishes and cabin trims visually instead of scrolling static PDF brochures.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-mono text-copper font-bold">02.</span>
+                    <span><strong>Maharashtra EV Road-Tax Transparency:</strong> Highlights 0% RTO exemption and instant EMI calculations to overcome EV price friction.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="font-mono text-copper font-bold">03.</span>
+                    <span><strong>Doorstep Test-Drive Concierge:</strong> Captures qualified Pune/Mumbai test-drive leads directly into WhatsApp with full vehicle build specs attached.</span>
+                </li>
+            </ul>
+        </div>
+
+        <button onclick="toggleSolisPitch()" class="px-4 py-3 rounded-full bg-titanium hover:bg-graphite text-pearl border border-copper/60 shadow-2xl font-mono text-xs font-semibold flex items-center gap-2.5 transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-copper pulse-dot"></span>
+            <span id="solis-pitch-label">OrbitX Pitch Mode: Off</span>
+        </button>
+    </div>
+
+    <!-- TOAST FEEDBACK -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300 bg-pearl text-obsidian px-5 py-3 rounded-full shadow-2xl font-mono text-xs font-semibold flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-copper"></span>
+        <span id="toast-msg">Updated</span>
+    </div>
+
+    <!-- INTERACTIVE SCRIPT -->
+    <script>
+        // 1. Three-Model EV Fleet Dataset with High-Res Editorial Photography & Color Swatches
+        const fleetModels = [
+            {
+                id: "gt01",
+                tabLabel: "Solis GT-01 Grand Tourer",
+                name: "Solis GT-01 Grand Tourer",
+                category: "ELECTRIC GRAND TOURER",
+                chassis: "CHASSIS 01 • CARBON MONOCOQUE GT",
+                delivery: "Q1 2027 PUNE & MUMBAI ALLOCATION OPEN",
+                desc: "Sculpted low-drag fastback coupe engineered for effortless Mumbai–Pune Expressway cruising with adaptive air suspension and electrochromic panoramic glass.",
+                sprint: "2.9 sec",
+                range: "640 km",
+                power: "612 HP / 890 Nm",
+                battery: "108 kWh 800V",
+                basePriceLakhs: 68.50,
+                img: "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1400&q=85",
+                swatches: [
+                    { name: "Obsidian Carbon Metallic", hex: "#14171A", border: "border-copper/50" },
+                    { name: "Anodized Copper Satin", hex: "#C97A40", border: "border-copper" },
+                    { name: "Sahyadri Slate Matte", hex: "#4A5559", border: "border-emeraldEv/60" }
+                ]
+            },
+            {
+                id: "terra",
+                tabLabel: "Solis Terra Urban SUV",
+                name: "Solis Terra Urban SUV",
+                category: "FLAGSHIP ALL-WHEEL SUV",
+                chassis: "CHASSIS 02 • AIR-RIDE LONG WHEELBASE",
+                delivery: "IMMEDIATE TEST DRIVES • WORLI & KOREGAON PARK",
+                desc: "Commanding three-row architectural luxury SUV featuring rear executive lounge seating, 240mm adjustable ground clearance for monsoon roads, and 28-speaker spatial audio.",
+                sprint: "3.8 sec",
+                range: "590 km",
+                power: "530 HP / 780 Nm",
+                battery: "116 kWh 800V",
+                basePriceLakhs: 74.90,
+                img: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1400&q=85",
+                swatches: [
+                    { name: "Pearl Alabaster Gloss", hex: "#F4F1EA", border: "border-pearl/60" },
+                    { name: "Obsidian Carbon Metallic", hex: "#14171A", border: "border-copper/50" },
+                    { name: "Deccan Forest Metallic", hex: "#2E473B", border: "border-emeraldEv" }
+                ]
+            },
+            {
+                id: "aero",
+                tabLabel: "Solis Aero Café Roadster",
+                name: "Solis Aero Café Roadster",
+                category: "OPEN-TOP TWO-SEAT ROADSTER",
+                chassis: "CHASSIS 03 • ULTRALIGHT FORGED ALLOY",
+                delivery: "LIMITED EDITION • 50 NUMBERED UNITS",
+                desc: "Pure open-air coastal motoring with a retractable carbon hardtop, rear-biased torque vectoring, and bespoke hand-stitched saddle vegan Nappa cockpit.",
+                sprint: "2.7 sec",
+                range: "520 km",
+                power: "580 HP / 820 Nm",
+                battery: "92 kWh 800V",
+                basePriceLakhs: 62.00,
+                img: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1400&q=85",
+                swatches: [
+                    { name: "Anodized Copper Satin", hex: "#C97A40", border: "border-copper" },
+                    { name: "Brushed Titanium Silver", hex: "#8A929A", border: "border-pearl/50" },
+                    { name: "Obsidian Carbon Metallic", hex: "#14171A", border: "border-copper/50" }
+                ]
+            }
+        ];
+
+        let activeFleetIdx = 0;
+        let activeSwatchIdx = 0;
+
+        function renderFleetTabs() {
+            const container = document.getElementById('fleet-tabs');
+            container.innerHTML = fleetModels.map((m, i) => {
+                const isActive = i === activeFleetIdx;
+                return `
+                    <button 
+                        onclick="selectFleetModel(${i})" 
+                        class="px-4 py-2.5 rounded-xl font-mono text-xs font-semibold transition-all ${
+                            isActive 
+                            ? 'bg-pearl text-obsidian shadow-md' 
+                            : 'bg-titanium hover:bg-graphite text-mist hover:text-pearl border hairline'
+                        }"
+                    >
+                        ${m.tabLabel}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectFleetModel(idx) {
+            activeFleetIdx = idx;
+            activeSwatchIdx = 0;
+            renderFleetTabs();
+            renderFleetShowcase();
+        }
+
+        function selectFleetSwatch(sIdx) {
+            activeSwatchIdx = sIdx;
+            renderFleetShowcase();
+        }
+
+        function renderFleetShowcase() {
+            const m = fleetModels[activeFleetIdx];
+            const swatch = m.swatches[activeSwatchIdx];
+
+            document.getElementById('fleet-chassis-code').textContent = m.chassis;
+            document.getElementById('fleet-active-paint-label').textContent = `FINISH: ${swatch.name.toUpperCase()}`;
+            document.getElementById('fleet-img').src = m.img;
+            document.getElementById('fleet-delivery-badge').textContent = m.delivery;
+            document.getElementById('fleet-category').textContent = m.category;
+            document.getElementById('fleet-name').textContent = m.name;
+            document.getElementById('fleet-desc').textContent = m.desc;
+            document.getElementById('fleet-sprint').textContent = m.sprint;
+            document.getElementById('fleet-range').textContent = m.range;
+            document.getElementById('fleet-power').textContent = m.power;
+            document.getElementById('fleet-battery').textContent = m.battery;
+            document.getElementById('fleet-price').textContent = `₹${m.basePriceLakhs.toFixed(2)} Lakh`;
+
+            const frame = document.getElementById('fleet-photo-frame');
+            frame.className = `my-5 rounded-2xl overflow-hidden aspect-[16/10] relative bg-obsidian border-2 ${swatch.border} transition-all duration-500 group`;
+
+            document.getElementById('fleet-swatches').innerHTML = m.swatches.map((sw, idx) => `
+                <button 
+                    type="button"
+                    onclick="selectFleetSwatch(${idx})"
+                    title="${sw.name}"
+                    style="background-color: ${sw.hex};"
+                    class="w-7 h-7 rounded-full border-2 transition-transform ${
+                        idx === activeSwatchIdx ? 'scale-125 border-copper ring-2 ring-copper/40' : 'border-pearl/30 hover:scale-110'
+                    }"
+                ></button>
+            `).join('');
+        }
+
+        function syncConfiguratorWithFleet() {
+            const m = fleetModels[activeFleetIdx];
+            cfgState.modelId = m.id;
+            renderConfigurator();
+            showToast(`Loaded ${m.name} into Configurator`);
+        }
+
+        function bookSelectedFleetDrive() {
+            const m = fleetModels[activeFleetIdx];
+            const sw = m.swatches[activeSwatchIdx];
+            openDriveDrawer(m.name, `₹${m.basePriceLakhs.toFixed(2)} Lakh • ${sw.name}`);
+        }
+
+        // 2. Interactive Bespoke Build & Maharashtra On-Road Price Configurator
+        const cfgPaints = [
+            { id: "obsidian", name: "Obsidian Carbon Metallic", price: 0, hex: "#14171A" },
+            { id: "copper", name: "Anodized Copper Satin", price: 0.95, hex: "#C97A40" },
+            { id: "pearl", name: "Pearl Alabaster Tri-Coat", price: 0.75, hex: "#F4F1EA" }
+        ];
+
+        const cfgInteriors = [
+            { id: "nappa", name: "Saddle Vegan Nappa Leather", price: 0, desc: "Perforated ventilated seats + open-pore walnut trim" },
+            { id: "alcantara", name: "Graphite Alcantara & Forged Carbon", price: 1.15, desc: "Track-bolstered seats + matte forged carbon console" }
+        ];
+
+        const cfgChargers = [
+            { id: "wallbox22", name: "22kW Home Wallbox + Installation", price: 0.90, desc: "Includes site survey & 5-yr expressway hypercharge pass" },
+            { id: "portable", name: "11kW Dual-Mode Travel Charger", price: 0, desc: "Standard smart home socket & Type-2 public cable" }
+        ];
+
+        const cfgState = {
+            modelId: "gt01",
+            paintId: "obsidian",
+            interiorId: "nappa",
+            chargerId: "wallbox22"
+        };
+
+        function setCfgOption(key, val) {
+            cfgState[key] = val;
+            renderConfigurator();
+        }
+
+        function renderConfigurator() {
+            // 1. Model Buttons
+            document.getElementById('cfg-model-btns').innerHTML = fleetModels.map(m => {
+                const active = m.id === cfgState.modelId;
+                return `
+                    <button type="button" onclick="setCfgOption('modelId', '${m.id}')" class="p-3.5 rounded-xl border font-mono text-xs text-left transition-all ${
+                        active ? 'bg-pearl text-obsidian border-pearl font-bold shadow-md' : 'bg-obsidian hairline text-pearl hover:border-copper/50'
+                    }">
+                        <span class="block">${m.name.replace('Solis ', '')}</span>
+                        <span class="text-[11px] ${active ? 'text-obsidian/70' : 'text-copper'}">₹${m.basePriceLakhs.toFixed(2)} L</span>
+                    </button>
+                `;
+            }).join('');
+
+            // 2. Paint Buttons
+            document.getElementById('cfg-paint-btns').innerHTML = cfgPaints.map(p => {
+                const active = p.id === cfgState.paintId;
+                return `
+                    <button type="button" onclick="setCfgOption('paintId', '${p.id}')" class="p-3.5 rounded-xl border font-mono text-xs text-left transition-all flex items-center gap-3 ${
+                        active ? 'bg-obsidian border-copper text-pearl shadow-md' : 'bg-obsidian/60 hairline text-mist hover:text-pearl'
+                    }">
+                        <span style="background:${p.hex};" class="w-5 h-5 rounded-full border border-pearl/30 shrink-0"></span>
+                        <div>
+                            <span class="block font-semibold text-pearl leading-tight">${p.name.split(' ')[0]} ${p.name.split(' ')[1]}</span>
+                            <span class="text-[10px] text-copper">${p.price === 0 ? 'Included' : `+₹${p.price.toFixed(2)} L`}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            // 3. Interior Buttons
+            document.getElementById('cfg-interior-btns').innerHTML = cfgInteriors.map(intItem => {
+                const active = intItem.id === cfgState.interiorId;
+                return `
+                    <button type="button" onclick="setCfgOption('interiorId', '${intItem.id}')" class="p-4 rounded-xl border font-mono text-xs text-left transition-all space-y-1 ${
+                        active ? 'bg-obsidian border-copper text-pearl shadow-md' : 'bg-obsidian/60 hairline text-mist hover:text-pearl'
+                    }">
+                        <div class="flex justify-between gap-2">
+                            <span class="font-semibold text-pearl">${intItem.name}</span>
+                            <span class="text-copper shrink-0">${intItem.price === 0 ? 'Included' : `+₹${intItem.price.toFixed(2)} L`}</span>
+                        </div>
+                        <p class="font-sans text-[11px] text-mist leading-snug">${intItem.desc}</p>
+                    </button>
+                `;
+            }).join('');
+
+            // 4. Charger Buttons
+            document.getElementById('cfg-charger-btns').innerHTML = cfgChargers.map(chg => {
+                const active = chg.id === cfgState.chargerId;
+                return `
+                    <button type="button" onclick="setCfgOption('chargerId', '${chg.id}')" class="p-4 rounded-xl border font-mono text-xs text-left transition-all space-y-1 ${
+                        active ? 'bg-obsidian border-copper text-pearl shadow-md' : 'bg-obsidian/60 hairline text-mist hover:text-pearl'
+                    }">
+                        <div class="flex justify-between gap-2">
+                            <span class="font-semibold text-pearl">${chg.name}</span>
+                            <span class="text-copper shrink-0">${chg.price === 0 ? 'Included' : `+₹${chg.price.toFixed(2)} L`}</span>
+                        </div>
+                        <p class="font-sans text-[11px] text-mist leading-snug">${chg.desc}</p>
+                    </button>
+                `;
+            }).join('');
+
+            // Calculate Maharashtra On-Road Totals
+            const model = fleetModels.find(m => m.id === cfgState.modelId);
+            const paint = cfgPaints.find(p => p.id === cfgState.paintId);
+            const interior = cfgInteriors.find(i => i.id === cfgState.interiorId);
+            const charger = cfgChargers.find(c => c.id === cfgState.chargerId);
+
+            const baseEx = model.basePriceLakhs;
+            const optionsTotal = paint.price + interior.price + charger.price;
+            const totalExShowroom = baseEx + optionsTotal;
+            // Maharashtra EV Policy: 0% Road Tax; Insurance (~2.5%) + 1% TCS
+            const insAndTcs = +(totalExShowroom * 0.035).toFixed(2);
+            const onRoadTotal = +(totalExShowroom + insAndTcs).toFixed(2);
+
+            // EMI Calculation (80% Loan, 8.65% p.a., 7 Years = 84 months)
+            const loanPrincipalRupees = (onRoadTotal * 100000) * 0.80;
+            const r = 8.65 / 12 / 100;
+            const n = 84;
+            const emi = Math.round((loanPrincipalRupees * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1));
+
+            document.getElementById('cfg-summary-model').textContent = model.name;
+            document.getElementById('cfg-summary-specs').textContent = `${paint.name} • ${interior.name} • ${charger.name}`;
+            document.getElementById('cfg-base-price').textContent = `₹${baseEx.toFixed(2)} L`;
+            document.getElementById('cfg-options-price').textContent = optionsTotal === 0 ? '₹0.00 L' : `+₹${optionsTotal.toFixed(2)} L`;
+            document.getElementById('cfg-ins-tcs').textContent = `₹${insAndTcs.toFixed(2)} L`;
+            document.getElementById('cfg-onroad-total').textContent = `₹${onRoadTotal.toFixed(2)} L`;
+            document.getElementById('cfg-emi-val').textContent = `₹${emi.toLocaleString('en-IN')}/mo`;
+        }
+
+        function lockBuildAndOpenDrawer() {
+            const model = fleetModels.find(m => m.id === cfgState.modelId);
+            const paint = cfgPaints.find(p => p.id === cfgState.paintId);
+            const onRoad = document.getElementById('cfg-onroad-total').textContent;
+            openDriveDrawer(model.name, `${onRoad} On-Road MH • ${paint.name}`);
+        }
+
+        // 3. Slide-Over Private Test-Drive & Concierge Drawer
+        let currentBuildTitle = "Solis GT-01 Grand Tourer";
+        let currentBuildSub = "₹72.81 L On-Road • Obsidian Carbon Metallic";
+
+        function openDriveDrawer(title, sub) {
+            currentBuildTitle = title;
+            currentBuildSub = sub;
+            document.getElementById('drawer-vehicle-title').textContent = title;
+            document.getElementById('drawer-vehicle-sub').textContent = sub;
+
+            document.getElementById('drv-confirmation').classList.add('hidden');
+            document.getElementById('drive-form').classList.remove('hidden');
+
+            const drawer = document.getElementById('drive-drawer');
+            const backdrop = document.getElementById('drive-backdrop');
+            backdrop.classList.remove('hidden');
+            setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+            drawer.classList.remove('translate-x-full');
+        }
+
+        function closeDriveDrawer() {
+            const drawer = document.getElementById('drive-drawer');
+            const backdrop = document.getElementById('drive-backdrop');
+            drawer.classList.add('translate-x-full');
+            backdrop.classList.add('opacity-0');
+            setTimeout(() => backdrop.classList.add('hidden'), 300);
+        }
+
+        function submitPrivateDrive(e) {
+            e.preventDefault();
+            const name = document.getElementById('drv-name').value.trim();
+            const phone = document.getElementById('drv-phone').value.trim();
+            const city = document.getElementById('drv-city').value;
+            const mode = document.getElementById('drv-mode').value;
+            const date = document.getElementById('drv-date').value;
+            const passCode = `#SLS-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            document.getElementById('drv-pass-code').textContent = passCode;
+            document.getElementById('drv-pass-summary').textContent = `${name} • ${currentBuildTitle} (${city} on ${date})`;
+
+            const waMsg = `Hello SOLIS Automotive Atelier!%0APrivate Test Drive & Build Pass (${passCode}):%0A• Client: ${name} (${phone})%0A• Vehicle: ${currentBuildTitle}%0A• Spec: ${currentBuildSub}%0A• City & Mode: ${city} — ${mode}%0A• Preferred Date: ${date}`;
+            document.getElementById('drv-wa-link').href = `https://wa.me/919823055100?text=${encodeURIComponent(waMsg).replace(/%250A/g, '%0A')}`;
+
+            document.getElementById('drive-form').classList.add('hidden');
+            document.getElementById('drv-confirmation').classList.remove('hidden');
+            showToast("Private Drive & Build Pass Issued!");
+        }
+
+        // 4. OrbitX Pitch Mode Toggle
+        function toggleSolisPitch() {
+            document.body.classList.toggle('pitch-active');
+            const active = document.body.classList.contains('pitch-active');
+            document.getElementById('solis-pitch-label').textContent = active ? "OrbitX Pitch Mode: Active" : "OrbitX Pitch Mode: Off";
+            const panel = document.getElementById('solis-pitch-panel');
+            if (active) panel.classList.remove('hidden');
+            else panel.classList.add('hidden');
+        }
+
+        // 5. Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = msg;
+            box.classList.remove('translate-y-10', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('translate-y-10', 'opacity-0');
+            }, 2800);
+        }
+
+        // 6. Initialize on Window Load
+        window.onload = function () {
+            const drvDate = document.getElementById('drv-date');
+            if (drvDate) drvDate.valueAsDate = new Date();
+
+            renderFleetTabs();
+            renderFleetShowcase();
+            renderConfigurator();
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        };
+    </script>
+</body>
+</html>

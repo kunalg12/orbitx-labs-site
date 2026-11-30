@@ -149,6 +149,17 @@ const conceptShowcases = [
     frameBg: "#F5F2EC",
     demoHref: "/demos/aurelia-residences",
   },
+  {
+    slug: "solis-mobility",
+    subtitle: "SOLIS Mobility · Pune & Mumbai · 2026",
+    title: "Bespoke EV & Urban Mobility Sanctuary",
+    description:
+      "Explore an obsidian-and-copper automotive flagship featuring a 3-model EV fleet gallery, live paint swatches, on-road & EMI build configurator, private drive drawer, and Pitch Mode.",
+    tags: ["Automotive UI", "Build Configurator", "Live Telemetry", "Pitch Mode"],
+    preview: "/previews/solis-mobility.png",
+    frameBg: "#0B0D0F",
+    demoHref: "/demos/solis-mobility",
+  },
 ];
 
 function ProjectCard({ project, index }: { project: (typeof projects)[0]; index: number }) {
@@ -456,7 +467,7 @@ export function FeaturedWork() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(2, 1fr)",
+            gridTemplateColumns: "repeat(3, 1fr)",
             gap: "24px",
             marginTop: "24px",
           }}

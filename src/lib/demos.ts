@@ -45,6 +45,15 @@ export const DESIGN_DEMOS: DesignDemo[] = [
     badge: "Concept Design",
     frameBackground: "#F5F2EC",
   },
+  {
+    slug: "solis-mobility",
+    title: "SOLIS EV Sanctuary",
+    subtitle: "Bespoke EV & Urban Mobility · Pune & Mumbai",
+    htmlPath: "/designs/solis-mobility.html",
+    caseStudyPath: "/work/solis-mobility",
+    badge: "Concept Design",
+    frameBackground: "#0B0D0F",
+  },
 ];
 
 export function getDesignDemo(slug: string): DesignDemo | null {

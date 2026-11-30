@@ -1,0 +1,25 @@
+{
+  "slug": "solis-mobility",
+  "title": "SOLIS EV Sanctuary",
+  "category": "Web Platform",
+  "year": 2026,
+  "client": "SOLIS Mobility · Pune & Mumbai",
+  "heroImage": "/previews/solis-mobility.png",
+  "thumbnailImage": "/previews/solis-mobility.png",
+  "emoji": "⚡",
+  "color": "#0B0D0F",
+  "accentColor": "#C97A40",
+  "tags": ["Automotive UI", "Vehicle Configurator", "Telemetry Specs", "Concept"],
+  "badge": "Live Design",
+  "description": "A bespoke electric grand tourer and urban mobility sanctuary for SOLIS in Pune & Mumbai — featuring an interactive 3-model fleet gallery with live paint swatches, a bespoke build & EMI configurator, private test-drive concierge drawer, and OrbitX Pitch Mode.",
+  "challenge": "Luxury EV startups often split showroom storytelling, trim selection, and on-road pricing math across disconnected dealer portals that dilute craft and slow down test-drive bookings.",
+  "solution": "Crafted a dark obsidian-and-anodized-copper automotive flagship pairing Cormorant Garamond, Plus Jakarta Sans, and JetBrains Mono with interactive fleet telemetry tabs, live exterior finish swatches, an on-road + EMI vehicle configurator, a private drive concierge drawer, and OrbitX Pitch Mode.",
+  "outcomes": [
+    { "metric": "3", "label": "Interactive EV fleet models" },
+    { "metric": "Live", "label": "On-road & EMI configurator" },
+    { "metric": "Instant", "label": "Private drive concierge drawer" }
+  ],
+  "tech": ["HTML5", "Tailwind CSS", "Cormorant Garamond", "JetBrains Mono", "Interactive JS"],
+  "demoUrl": "/demos/solis-mobility",
+  "featured": true
+}
