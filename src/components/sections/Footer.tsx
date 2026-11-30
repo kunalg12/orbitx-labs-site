@@ -22,6 +22,10 @@ export function Footer() {
   const pathname = usePathname();
   const isContactPage = pathname === "/contact";
 
+  if (pathname?.startsWith("/demos")) {
+    return null;
+  }
+
   return (
     <footer
       style={{

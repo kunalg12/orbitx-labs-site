@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wood & Sand Cafe | Artisanal Coffee & Kitchen • Ahilyanagar</title>
+    
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sand: '#F6F1EA',
+                        oak: '#EBE3D7',
+                        espresso: '#1E1916',
+                        terracotta: '#C27D4B',
+                        sage: '#6D7868',
+                        cream: '#FAF8F5',
+                        charcoal: '#2A231F'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    transitionTimingFunction: {
+                        'editorial': 'cubic-bezier(0.16, 1, 0.3, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tactile Sand & Paper Grain Overlay */
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Editorial Scroll-Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 100ms; }
+        .reveal-delay-2 { transition-delay: 200ms; }
+        .reveal-delay-3 { transition-delay: 300ms; }
+
+        /* Floating Gentle Animation for Hero Visuals */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(0.6deg); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(8px) rotate(-0.8deg); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 7s ease-in-out infinite;
+        }
+        .animate-float-reverse {
+            animation: floatReverse 8s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F6F1EA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C8BDB0;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C27D4B;
+        }
+
+        /* Pitch Mode Hotspot Pulse */
+        @keyframes pitchPulse {
+            0% { box-shadow: 0 0 0 0 rgba(194, 125, 75, 0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(194, 125, 75, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(194, 125, 75, 0); }
+        }
+        .pitch-badge {
+            display: none;
+            animation: pitchPulse 2.2s infinite;
+        }
+        body.pitch-active .pitch-badge {
+            display: inline-flex;
+        }
+        body.pitch-active .pitch-outline {
+            outline: 2px dashed rgba(194, 125, 75, 0.65);
+            outline-offset: 6px;
+            border-radius: 1.5rem;
+        }
+
+        /* Smooth Menu Card Entrance */
+        @keyframes cardFadeIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .menu-item-enter {
+            animation: cardFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-sand text-espresso font-sans antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
+
+    <!-- Subtle Natural Grain Overlay -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Floating Glassmorphic Pill Navigation -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-30 transition-all duration-500 ease-editorial py-5 px-4 sm:px-8">
+        <nav class="max-w-6xl mx-auto rounded-full bg-cream/80 backdrop-blur-md border border-espresso/10 shadow-[0_8px_30px_rgb(30,25,22,0.06)] px-5 sm:px-8 py-3 flex items-center justify-between transition-all duration-500" id="nav-pill">
+            
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-full bg-espresso text-sand flex items-center justify-center font-serif italic text-lg tracking-tight group-hover:bg-terracotta transition-colors duration-300">
+                    W&S
+                </div>
+                <div>
+                    <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-espresso block leading-none">Wood & Sand</span>
+                    <span class="text-[10px] uppercase tracking-[0.22em] text-espresso/60 font-medium block mt-0.5">Cafe • Savedi</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-espresso/80">
+                <a href="#philosophy" class="hover:text-terracotta transition-colors">Philosophy</a>
+                <a href="#menu" class="hover:text-terracotta transition-colors">Curated Menu</a>
+                <a href="#atmosphere" class="hover:text-terracotta transition-colors">Atmosphere</a>
+                <a href="#visit" class="hover:text-terracotta transition-colors">Visit & Reserve</a>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <!-- Interactive Order Tray Trigger -->
+                <button onclick="toggleTray()" class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-oak/80 hover:bg-oak text-espresso text-xs sm:text-sm font-medium transition-all duration-300 border border-espresso/10">
+                    <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <span class="hidden sm:inline">Table Tray</span>
+                    <span id="tray-count" class="inline-flex items-center justify-center w-5 h-5 text-[11px] font-bold rounded-full bg-espresso text-sand transition-transform duration-300">2</span>
+                </button>
+
+                <!-- Primary Reserve Button -->
+                <button onclick="openBookingModal()" class="px-4 sm:px-5 py-2 rounded-full bg-espresso hover:bg-terracotta text-sand text-xs sm:text-sm font-medium transition-all duration-300 shadow-sm hover:shadow-md">
+                    Book Table
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen pt-32 pb-20 sm:pt-40 sm:pb-28 px-4 sm:px-8 flex items-center overflow-hidden">
+        <!-- Ambient Warm Radial Glows -->
+        <div class="absolute top-20 -left-24 w-96 h-96 bg-terracotta/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-0 w-[30rem] h-[30rem] bg-sage/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center relative z-10">
+            
+            <!-- Left Editorial Copy -->
+            <div class="lg:col-span-7 space-y-7 pitch-outline p-2">
+                <!-- Pitch Mode Annotation -->
+                <div class="pitch-badge items-center gap-2 px-3 py-1 rounded-full bg-terracotta text-white text-xs font-semibold shadow-lg">
+                    <span>✦ Pitch Upgrade #1:</span> Editorial First Impression & Live Status
+                </div>
+
+                <!-- Live Status Pill -->
+                <div class="reveal inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cream border border-espresso/10 shadow-xs">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sage opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sage"></span>
+                    </span>
+                    <span id="live-status-text" class="text-xs font-medium tracking-wide text-espresso/80">Open Now • Gulmohar Rd, Savedi • Closes 11:00 PM</span>
+                </div>
+
+                <!-- Editorial Headline -->
+                <h1 class="reveal reveal-delay-1 font-serif text-5xl sm:text-6xl lg:text-[4.4rem] font-medium leading-[1.05] tracking-tight text-espresso">
+                    Where warm wood meets <span class="italic font-normal text-terracotta">slow-roasted</span> mornings.
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="reveal reveal-delay-2 text-base sm:text-lg text-espresso/75 max-w-xl leading-relaxed font-normal">
+                    An artisanal coffeehouse & wood-fired kitchen in the heart of Ahilyanagar. Crafted for unhurried conversations, single-origin pours, and honest comfort food.
+                </p>
+
+                <!-- Hero CTA Group -->
+                <div class="reveal reveal-delay-3 flex flex-wrap items-center gap-3.5 pt-2">
+                    <a href="#menu" class="px-7 py-3.5 rounded-full bg-espresso hover:bg-terracotta text-sand text-sm font-medium transition-all duration-300 shadow-lg shadow-espresso/15 flex items-center gap-2 group">
+                        <span>Explore Interactive Menu</span>
+                        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                    <button onclick="openBookingModal()" class="px-6 py-3.5 rounded-full bg-cream hover:bg-oak text-espresso border border-espresso/15 text-sm font-medium transition-all duration-300">
+                        Reserve a Table
+                    </button>
+                    <button onclick="toggleTray()" class="px-5 py-3.5 rounded-full text-espresso/80 hover:text-terracotta text-sm font-medium underline underline-offset-4 decoration-espresso/25 hover:decoration-terracotta transition-colors">
+                        Direct Order (0% Fee)
+                    </button>
+                </div>
+
+                <!-- Social Proof / Micro Stats -->
+                <div class="reveal reveal-delay-3 pt-6 border-t border-espresso/10 grid grid-cols-3 gap-4 max-w-md">
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">4.7 ★</p>
+                        <p class="text-xs text-espresso/60 mt-0.5">Savedi Guest Favorite</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">15 hrs</p>
+                        <p class="text-xs text-espresso/60 mt-0.5">Daily 8 AM – 11 PM</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">100%</p>
+                        <p class="text-xs text-espresso/60 mt-0.5">Freshly Ground & Baked</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Tactile Collage Cards -->
+            <div class="lg:col-span-5 relative">
+                <div class="relative mx-auto max-w-md lg:max-w-none">
+                    <!-- Main Feature Image Card -->
+                    <div class="rounded-[2rem] overflow-hidden shadow-2xl shadow-espresso/15 border-4 border-cream bg-oak aspect-[4/5] relative group">
+                        <img 
+                            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=85" 
+                            onerror="this.src='https://placehold.co/800x1000/EBE3D7/1E1916?text=Wood+%26+Sand+Interior'"
+                            alt="Warm wooden aesthetic interior of Wood & Sand Cafe" 
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000 ease-editorial"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/10 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 text-sand">
+                            <span class="text-[11px] uppercase tracking-[0.2em] text-sand/80 block mb-1">Gulmohar Road Sanctuary</span>
+                            <p class="font-serif text-2xl italic">“Designed for lingering over one more cup.”</p>
+                        </div>
+                    </div>
+
+                    <!-- Floating Card 1: Signature Pour -->
+                    <div class="hidden sm:flex items-center gap-3.5 p-3.5 rounded-2xl bg-cream/95 backdrop-blur-md border border-espresso/10 shadow-xl absolute -left-8 top-10 animate-float-slow max-w-[230px]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=200&q=80" 
+                            onerror="this.src='https://placehold.co/120x120/C27D4B/FAF8F5?text=Latte'"
+                            alt="Hazelnut Cortado" 
+                            class="w-14 h-14 rounded-xl object-cover shrink-0"
+                        >
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta">Barista Pick</span>
+                            <p class="font-serif text-base font-semibold text-espresso leading-tight">Roasted Hazelnut Cortado</p>
+                            <p class="text-xs text-espresso/60 mt-0.5">₹185 • Freshly Pulled</p>
+                        </div>
+                    </div>
+
+                    <!-- Floating Card 2: Wood-Fired Specialty -->
+                    <div class="hidden sm:flex items-center gap-3.5 p-3.5 rounded-2xl bg-espresso text-sand shadow-xl absolute -right-5 -bottom-6 animate-float-reverse max-w-[245px]">
+                        <div class="w-11 h-11 rounded-xl bg-terracotta/20 text-terracotta flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-serif text-base font-medium leading-tight">Artisanal Sourdough & Wood-Fired Kitchen</p>
+                            <p class="text-[11px] text-sand/70 mt-0.5">Baked to order in Savedi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE WOOD & SAND PHILOSOPHY (Editorial Split Section) -->
+    <section id="philosophy" class="py-20 sm:py-28 px-4 sm:px-8 bg-oak/55 border-y border-espresso/10 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Sticky Editorial Intro -->
+                <div class="lg:col-span-5 lg:sticky lg:top-32 space-y-5 reveal">
+                    <span class="text-xs font-semibold uppercase tracking-[0.24em] text-terracotta">Our Philosophy</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-medium leading-[1.1] text-espresso">
+                        An antidote to <span class="italic">rushed</span> dining.
+                    </h2>
+                    <p class="text-espresso/75 text-base leading-relaxed">
+                        At Wood & Sand, every texture tells a story—from warm natural teak tables and soft sunlit corners to the aroma of freshly ground Arabica beans. We believe a neighborhood cafe should feel like a living room you never want to leave.
+                    </p>
+                    <div class="pt-3 flex items-center gap-4">
+                        <div class="h-px w-12 bg-terracotta"></div>
+                        <span class="font-serif italic text-lg text-espresso/80">Est. in Savedi, Ahilyanagar</span>
+                    </div>
+                </div>
+
+                <!-- Right Interactive USP Pillar Cards -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- Pillar 1 -->
+                    <div class="reveal p-7 rounded-3xl bg-cream border border-espresso/10 hover:border-terracotta/50 hover:shadow-xl hover:shadow-espresso/5 transition-all duration-500 group">
+                        <div class="w-12 h-12 rounded-2xl bg-sand flex items-center justify-center text-terracotta mb-5 group-hover:bg-terracotta group-hover:text-white transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-espresso mb-2">Nature-Inspired Ambience</h3>
+                        <p class="text-sm text-espresso/70 leading-relaxed">
+                            Earthy sand tones, warm oak finishes, and soft acoustic warmth curated to calm the senses the moment you step off Gulmohar Road.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="reveal reveal-delay-1 p-7 rounded-3xl bg-cream border border-espresso/10 hover:border-terracotta/50 hover:shadow-xl hover:shadow-espresso/5 transition-all duration-500 group">
+                        <div class="w-12 h-12 rounded-2xl bg-sand flex items-center justify-center text-terracotta mb-5 group-hover:bg-terracotta group-hover:text-white transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-espresso mb-2">Crafted Coffee</h3>
+                        <p class="text-sm text-espresso/70 leading-relaxed">
+                            Dialed-in espresso shots, velvety micro-foam lattes, and slow-steeped cold brews crafted with precision and passion.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="reveal p-7 rounded-3xl bg-cream border border-espresso/10 hover:border-terracotta/50 hover:shadow-xl hover:shadow-espresso/5 transition-all duration-500 group">
+                        <div class="w-12 h-12 rounded-2xl bg-sand flex items-center justify-center text-sage mb-5 group-hover:bg-sage group-hover:text-white transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-espresso mb-2">Fresh & Honest Food</h3>
+                        <p class="text-sm text-espresso/70 leading-relaxed">
+                            Hand-stretched wood-fired pizzas, silky artisanal pastas, and crisp small plates made from scratch—never mass-produced.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 4 -->
+                    <div class="reveal reveal-delay-1 p-7 rounded-3xl bg-espresso text-sand border border-espresso shadow-lg transition-all duration-500 group">
+                        <div class="w-12 h-12 rounded-2xl bg-terracotta/20 flex items-center justify-center text-terracotta mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-sand mb-2">Experience Over Transaction</h3>
+                        <p class="text-sm text-sand/75 leading-relaxed">
+                            Whether you’re working solo with a laptop or celebrating with friends over dinner, hospitality always comes before table turnover.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CURATED INTERACTIVE MENU SHOWCASE -->
+    <section id="menu" class="py-24 sm:py-32 px-4 sm:px-8 relative">
+        <div class="max-w-6xl mx-auto pitch-outline p-2 sm:p-4">
+            
+            <!-- Pitch Mode Annotation -->
+            <div class="flex justify-center mb-4">
+                <div class="pitch-badge items-center gap-2 px-3.5 py-1.5 rounded-full bg-terracotta text-white text-xs font-semibold shadow-lg">
+                    <span>✦ Pitch Upgrade #2:</span> Visual Editorial Menu + Commission-Free Direct Table Tray (Replaces Clunky Petpooja UI)
+                </div>
+            </div>
+
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-xs font-semibold uppercase tracking-[0.24em] text-terracotta">From The Kitchen & Bar</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-medium text-espresso mt-2">
+                    Curated for every <span class="italic">craving.</span>
+                </h2>
+                <p class="text-sm sm:text-base text-espresso/70 mt-3">
+                    Tap any dish to add it to your Table Tray for instant table-side ordering or direct WhatsApp takeaway.
+                </p>
+            </div>
+
+            <!-- Category Filter Pills & Dietary Toggle -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 reveal">
+                <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto max-w-full pb-2 md:pb-0 no-scrollbar">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Veg Only Filter Switch -->
+                <button id="veg-toggle" onclick="toggleVegFilter()" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-cream border border-espresso/15 text-xs font-medium text-espresso hover:border-sage transition-all shrink-0">
+                    <span id="veg-indicator" class="w-3.5 h-3.5 rounded-sm border border-green-700 flex items-center justify-center">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-700"></span>
+                    </span>
+                    <span id="veg-label">Show Pure Veg Only: Off</span>
+                </button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Menu Items Rendered Dynamically via JS -->
+            </div>
+
+            <!-- Bottom Direct Order Banner -->
+            <div class="mt-12 p-6 sm:p-8 rounded-3xl bg-oak/70 border border-espresso/10 flex flex-col sm:flex-row items-center justify-between gap-6 reveal">
+                <div class="flex items-center gap-4 text-center sm:text-left">
+                    <div class="w-12 h-12 rounded-2xl bg-espresso text-sand flex items-center justify-center shrink-0 hidden sm:flex">
+                        <svg class="w-6 h-6 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-serif text-2xl font-semibold text-espresso">Ordering for a group or takeaway in Savedi?</h4>
+                        <p class="text-sm text-espresso/70">Build your tray above and send it straight to our kitchen—zero aggregator markups.</p>
+                    </div>
+                </div>
+                <button onclick="toggleTray()" class="px-6 py-3 rounded-full bg-espresso hover:bg-terracotta text-sand text-sm font-medium transition-all shrink-0 shadow-md">
+                    Review Your Tray (<span id="banner-tray-count">2</span> Items)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ATMOSPHERE & MOMENTS (Interactive Time-of-Day Mood Switcher) -->
+    <section id="atmosphere" class="py-24 sm:py-32 px-4 sm:px-8 transition-colors duration-700 bg-espresso text-sand relative overflow-hidden">
+        <!-- Dynamic Mood Glow -->
+        <div id="mood-glow" class="absolute -top-24 right-10 w-[34rem] h-[34rem] bg-terracotta/20 rounded-full blur-3xl transition-all duration-700 pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 reveal">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.24em] text-terracotta">Atmosphere & Moments</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-medium text-sand mt-2">
+                        One sanctuary, <span class="italic text-terracotta">three</span> distinct moods.
+                    </h2>
+                </div>
+
+                <!-- Interactive Time-of-Day Switcher Pills -->
+                <div class="inline-flex p-1.5 rounded-full bg-charcoal border border-sand/15 self-start lg:self-auto">
+                    <button onclick="setMood('morning')" id="mood-btn-morning" class="mood-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 bg-terracotta text-white shadow">
+                        ☀ Morning Brew • 8 AM
+                    </button>
+                    <button onclick="setMood('afternoon')" id="mood-btn-afternoon" class="mood-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 text-sand/70 hover:text-sand">
+                        🌿 Work & Unwind • 2 PM
+                    </button>
+                    <button onclick="setMood('evening')" id="mood-btn-evening" class="mood-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 text-sand/70 hover:text-sand">
+                        🕯 Golden Hour • 8 PM
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Mood Display Card -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-charcoal/80 border border-sand/10 rounded-[2rem] p-6 sm:p-10 backdrop-blur-md reveal">
+                <div class="lg:col-span-6 rounded-2xl overflow-hidden aspect-[16/11] relative">
+                    <img 
+                        id="mood-image"
+                        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" 
+                        onerror="this.src='https://placehold.co/800x550/2A231F/F6F1EA?text=Morning+Pour+at+Wood+%26+Sand'"
+                        alt="Cafe Atmosphere" 
+                        class="w-full h-full object-cover transition-all duration-700"
+                    >
+                    <div class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-espresso/80 backdrop-blur-md text-xs font-medium text-sand border border-sand/15" id="mood-tag">
+                        Sunlit Courtyard & Fresh Croissants
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 space-y-6">
+                    <h3 id="mood-title" class="font-serif text-3xl sm:text-4xl font-medium text-sand leading-tight">
+                        Golden morning light & the first espresso pull.
+                    </h3>
+                    <p id="mood-desc" class="text-sand/75 text-base leading-relaxed">
+                        Start your morning along Gulmohar Road with quiet acoustic playlists, warm sunlight filtering onto teak tables, and freshly steamed velvety flat whites paired with toasted artisanal sandwiches.
+                    </p>
+
+                    <!-- Recommended Pairing Box -->
+                    <div class="p-5 rounded-2xl bg-espresso/90 border border-sand/10 flex items-center justify-between gap-4">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-terracotta font-semibold">Recommended Pairing</span>
+                            <p id="mood-pairing" class="font-serif text-xl text-sand mt-0.5">Roasted Hazelnut Cortado + Pesto Grilled Panini</p>
+                        </div>
+                        <button onclick="addMoodPairing()" class="px-4 py-2.5 rounded-full bg-terracotta hover:bg-terracotta/90 text-white text-xs font-semibold transition-transform active:scale-95 shrink-0">
+                            + Add Pairing
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISIT, RESERVATIONS & DIRECT CONTACT SECTION -->
+    <section id="visit" class="py-24 sm:py-32 px-4 sm:px-8 relative">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pitch-outline p-2 sm:p-4">
+            
+            <!-- Left Location & Direct Channels -->
+            <div class="lg:col-span-5 space-y-7 reveal">
+                <div class="pitch-badge items-center gap-2 px-3 py-1 rounded-full bg-terracotta text-white text-xs font-semibold shadow-lg">
+                    <span>✦ Pitch Upgrade #3:</span> Local SEO + 1-Tap WhatsApp & Table Booking
+                </div>
+
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.24em] text-terracotta">Find Us in Ahilyanagar</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-medium text-espresso mt-2">
+                        Pull up a chair at <span class="italic">Wood & Sand.</span>
+                    </h2>
+                </div>
+
+                <div class="space-y-5 text-sm sm:text-base">
+                    <!-- Address -->
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream border border-espresso/10">
+                        <div class="w-10 h-10 rounded-xl bg-oak flex items-center justify-center text-terracotta shrink-0 mt-0.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-espresso">Cafe Address</p>
+                            <p class="text-espresso/75 mt-0.5 leading-relaxed">
+                                Gulmohar Rd, Savedi,<br>
+                                Ahilyanagar, Maharashtra 414003
+                            </p>
+                            <a href="https://maps.google.com/?q=Wood+and+Sand+Cafe+Gulmohar+Rd+Savedi+Ahilyanagar+414003" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-semibold text-terracotta hover:underline mt-2">
+                                Open in Google Maps →
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Hours -->
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream border border-espresso/10">
+                        <div class="w-10 h-10 rounded-xl bg-oak flex items-center justify-center text-sage shrink-0 mt-0.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-espresso">Opening Hours</p>
+                            <p class="text-espresso/75 mt-0.5">Open All Days: 08:00 AM – 11:00 PM</p>
+                            <p class="text-xs text-sage font-medium mt-1">Breakfast • All-Day Coffee • Wood-Fired Dinner</p>
+                        </div>
+                    </div>
+
+                    <!-- Direct Phone & Email -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <a href="tel:+919028376563" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-espresso hover:bg-terracotta text-sand text-sm font-medium transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <span>+91 90283 76563</span>
+                        </a>
+                        <a href="https://wa.me/919028376563?text=Hi%20Wood%20%26%20Sand%20Cafe%2C%20I%27d%20like%20to%20inquire%20about%20a%20table%20or%20order." target="_blank" rel="noopener" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-[#25D366]/15 hover:bg-[#25D366]/25 text-espresso border border-[#25D366]/40 text-sm font-semibold transition-colors">
+                            <span>WhatsApp Concierge</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Embedded Table Reservation Card -->
+            <div class="lg:col-span-7 reveal reveal-delay-1">
+                <div class="p-7 sm:p-10 rounded-[2rem] bg-cream border border-espresso/10 shadow-xl shadow-espresso/5">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Instant Table Request</span>
+                            <h3 class="font-serif text-3xl font-medium text-espresso mt-1">Reserve Your Corner</h3>
+                        </div>
+                        <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-oak text-xs font-medium text-espresso/80">No Booking Fee</span>
+                    </div>
+
+                    <form id="inline-booking-form" onsubmit="handleBookingSubmit(event, 'inline')" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5">Your Name</label>
+                                <input type="text" required placeholder="e.g. Aarav Deshmukh" class="w-full px-4 py-3 rounded-xl bg-sand/70 border border-espresso/15 text-sm text-espresso focus:outline-none focus:border-terracotta transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5">Phone / WhatsApp</label>
+                                <input type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-sand/70 border border-espresso/15 text-sm text-espresso focus:outline-none focus:border-terracotta transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5">Guests</label>
+                                <select class="w-full px-4 py-3 rounded-xl bg-sand/70 border border-espresso/15 text-sm text-espresso focus:outline-none focus:border-terracotta">
+                                    <option>2 Guests (Cozy Table)</option>
+                                    <option>4 Guests (Window Booth)</option>
+                                    <option>6 Guests (Group Table)</option>
+                                    <option>8+ Celebration</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5">Date</label>
+                                <input type="date" id="inline-date" required class="w-full px-4 py-3 rounded-xl bg-sand/70 border border-espresso/15 text-sm text-espresso focus:outline-none focus:border-terracotta">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5">Preferred Time</label>
+                                <select class="w-full px-4 py-3 rounded-xl bg-sand/70 border border-espresso/15 text-sm text-espresso focus:outline-none focus:border-terracotta">
+                                    <option>09:30 AM (Morning Brew)</option>
+                                    <option>01:30 PM (Lunch)</option>
+                                    <option>05:30 PM (Evening Coffee)</option>
+                                    <option selected>08:00 PM (Dinner)</option>
+                                    <option>09:30 PM (Late Bites)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5">Occasion or Seating Preference (Optional)</label>
+                            <input type="text" placeholder="e.g. Quiet corner with power socket, Birthday surprise..." class="w-full px-4 py-3 rounded-xl bg-sand/70 border border-espresso/15 text-sm text-espresso focus:outline-none focus:border-terracotta">
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-full bg-espresso hover:bg-terracotta text-sand text-sm font-semibold tracking-wide transition-all duration-300 shadow-lg shadow-espresso/10 mt-2">
+                            Confirm Instant Table Reservation
+                        </button>
+                    </form>
+
+                    <!-- Inline Confirmation State -->
+                    <div id="inline-booking-success" class="hidden text-center py-8 space-y-4">
+                        <div class="w-14 h-14 rounded-full bg-sage/20 text-sage flex items-center justify-center mx-auto">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <h4 class="font-serif text-3xl font-medium text-espresso">We’re preparing your table!</h4>
+                        <p class="text-sm text-espresso/75 max-w-md mx-auto">
+                            Your reservation request at <strong>Wood & Sand Cafe (Savedi)</strong> has been logged. A WhatsApp confirmation is ready to send to our host desk.
+                        </p>
+                        <div class="pt-2 flex justify-center gap-3">
+                            <a href="https://wa.me/919028376563?text=Hi%20Wood%20%26%20Sand%20Cafe%2C%20I%20just%20reserved%20a%20table%20online!" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-full bg-espresso text-sand text-xs font-semibold">
+                                Send via WhatsApp
+                            </a>
+                            <button onclick="resetInlineBooking()" class="px-5 py-2.5 rounded-full bg-oak text-espresso text-xs font-semibold">
+                                Book Another
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLEAN EDITORIAL FOOTER (Removes Generic POS Watermark) -->
+    <footer class="bg-espresso text-sand/80 py-14 px-4 sm:px-8 border-t border-sand/10">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <div>
+                <div class="flex items-center gap-3">
+                    <span class="font-serif text-3xl font-semibold text-sand">Wood & Sand Cafe</span>
+                </div>
+                <p class="text-sm text-sand/60 mt-2 max-w-md">
+                    Gulmohar Rd, Savedi, Ahilyanagar, Maharashtra 414003 • woodnsand09@gmail.com
+                </p>
+            </div>
+
+            <div class="flex flex-wrap gap-6 text-sm">
+                <a href="#philosophy" class="hover:text-terracotta transition-colors">Philosophy</a>
+                <a href="#menu" class="hover:text-terracotta transition-colors">Menu</a>
+                <a href="#atmosphere" class="hover:text-terracotta transition-colors">Atmosphere</a>
+                <a href="mailto:woodnsand09@gmail.com" class="hover:text-terracotta transition-colors">Email Us</a>
+            </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto mt-10 pt-6 border-t border-sand/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sand/50">
+            <p>© 2026 Wood & Sand Cafe, Ahilyanagar. All Rights Reserved.</p>
+            <p class="text-sand/70">Bespoke Digital Experience Concept • Crafted for Wood & Sand</p>
+        </div>
+    </footer>
+
+    <!-- SLIDE-OVER DIRECT ORDER / TABLE TRAY DRAWER -->
+    <div id="tray-backdrop" onclick="toggleTray()" class="fixed inset-0 bg-espresso/50 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="tray-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream text-espresso z-50 shadow-2xl transform translate-x-full transition-transform duration-500 ease-editorial flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-6 border-b border-espresso/10 flex items-center justify-between bg-sand/60">
+            <div>
+                <span class="text-[11px] uppercase tracking-widest text-terracotta font-bold">Direct Cafe Ordering</span>
+                <h3 class="font-serif text-2xl font-semibold text-espresso">Your Table Tray</h3>
+            </div>
+            <button onclick="toggleTray()" class="w-9 h-9 rounded-full bg-oak hover:bg-espresso hover:text-sand flex items-center justify-center transition-colors">
+                ✕
+            </button>
+        </div>
+
+        <!-- Order Mode Selector -->
+        <div class="px-6 pt-4">
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-full bg-oak/70 text-xs font-semibold">
+                <button onclick="setOrderMode('Dine-In Table')" id="mode-dinein" class="py-2 rounded-full bg-espresso text-sand transition-all">Dine-In (Table QR)</button>
+                <button onclick="setOrderMode('Self-Pickup')" id="mode-pickup" class="py-2 rounded-full text-espresso/70 hover:text-espresso transition-all">Savedi Takeaway</button>
+            </div>
+        </div>
+
+        <!-- Tray Items List -->
+        <div id="tray-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Rendered via JS -->
+        </div>
+
+        <!-- Drawer Footer Checkout -->
+        <div class="p-6 border-t border-espresso/10 bg-sand/60 space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-espresso/70">
+                    <span>Subtotal</span>
+                    <span id="tray-subtotal">₹0</span>
+                </div>
+                <div class="flex justify-between text-sage font-medium text-xs">
+                    <span>Platform Commission (Direct)</span>
+                    <span>₹0 (Saved ~28%)</span>
+                </div>
+                <div class="flex justify-between text-lg font-bold text-espresso pt-2 border-t border-espresso/10">
+                    <span>Estimated Total</span>
+                    <span id="tray-total">₹0</span>
+                </div>
+            </div>
+
+            <button onclick="sendOrderToWhatsApp()" class="w-full py-3.5 rounded-full bg-espresso hover:bg-terracotta text-sand text-sm font-semibold transition-all shadow-lg flex items-center justify-center gap-2">
+                <span>Send Order Direct via WhatsApp</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+            </button>
+        </div>
+    </aside>
+
+    <!-- TABLE RESERVATION MODAL -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/60 backdrop-blur-xs">
+        <div class="bg-cream rounded-[2rem] max-w-lg w-full p-7 sm:p-9 border border-espresso/10 shadow-2xl relative animate-cardFadeIn">
+            <button onclick="closeBookingModal()" class="absolute top-6 right-6 w-9 h-9 rounded-full bg-oak hover:bg-espresso hover:text-sand flex items-center justify-center text-sm transition-colors">✕</button>
+            
+            <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Wood & Sand Concierge</span>
+            <h3 class="font-serif text-3xl font-medium text-espresso mt-1 mb-5">Reserve a Table</h3>
+            
+            <form onsubmit="handleBookingSubmit(event, 'modal')" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1">Full Name</label>
+                    <input type="text" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl bg-sand/70 border border-espresso/15 text-sm focus:outline-none focus:border-terracotta">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1">Guests</label>
+                        <select class="w-full px-4 py-3 rounded-xl bg-sand/70 border border-espresso/15 text-sm focus:outline-none focus:border-terracotta">
+                            <option>2 People</option>
+                            <option>4 People</option>
+                            <option>6 People</option>
+                            <option>8+ Group</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1">Time Slot</label>
+                        <select class="w-full px-4 py-3 rounded-xl bg-sand/70 border border-espresso/15 text-sm focus:outline-none focus:border-terracotta">
+                            <option>10:00 AM</option>
+                            <option>01:30 PM</option>
+                            <option>06:00 PM</option>
+                            <option selected>08:30 PM</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-full bg-espresso hover:bg-terracotta text-sand text-sm font-semibold transition-colors mt-2">
+                    Request Table Confirmation
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-20 right-5 z-50 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300 bg-espresso text-sand px-5 py-3 rounded-full shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 border border-sand/15">
+        <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+        <span id="toast-msg">Added to your table tray</span>
+    </div>
+
+    <!-- FLOATING PITCH MODE / REDESIGN HIGHLIGHTS WIDGET (Bottom-Left) -->
+    <div class="fixed bottom-5 left-5 z-40">
+        <!-- Expanded Pitch Summary Card -->
+        <div id="pitch-card" class="hidden mb-3 w-80 sm:w-96 p-5 rounded-3xl bg-espresso text-sand border border-terracotta/50 shadow-2xl space-y-3">
+            <div class="flex items-center justify-between border-b border-sand/10 pb-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Owner Pitch Deck • Live Mode</span>
+                <button onclick="togglePitchMode()" class="text-xs text-sand/60 hover:text-sand">Hide</button>
+            </div>
+            <p class="text-xs text-sand/80 leading-relaxed">
+                Showing how this custom build upgrades <strong>woodnsand.com</strong> from a basic Petpooja template into a high-converting hospitality brand:
+            </p>
+            <ul class="space-y-2 text-xs text-sand/90">
+                <li class="flex items-start gap-2">
+                    <span class="text-terracotta font-bold">01.</span>
+                    <span><strong>Bespoke Luxury Identity:</strong> Warm editorial typography & photography that matches the Savedi cafe interior.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-terracotta font-bold">02.</span>
+                    <span><strong>Zero-Commission Ordering:</strong> Direct WhatsApp & Table QR tray saves 25–30% aggregator fees.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-terracotta font-bold">03.</span>
+                    <span><strong>Instant Table Reservations:</strong> Captures dinner & group bookings directly on mobile.</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Toggle Pill Button -->
+        <button onclick="togglePitchMode()" id="pitch-toggle-btn" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-espresso hover:bg-charcoal text-sand border border-terracotta/50 shadow-xl text-xs font-semibold transition-all duration-300 group">
+            <span class="w-2.5 h-2.5 rounded-full bg-terracotta animate-pulse"></span>
+            <span id="pitch-btn-text">Pitch Mode: Off</span>
+        </button>
+    </div>
+
+    <!-- INTERACTIVE APPLICATION LOGIC -->
+    <script>
+        // 1. Curated Menu Dataset (Authentic to Wood & Sand Cafe Offerings)
+        const menuData = [
+            {
+                id: 1,
+                name: "Roasted Hazelnut Cortado",
+                category: "Crafted Coffee & Brews",
+                price: 185,
+                veg: true,
+                badge: "Barista Signature",
+                desc: "Double-shot house Arabica espresso balanced with silky steamed milk and roasted Piedmont hazelnut.",
+                img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                name: "Wood & Sand Cold Brew Tonic",
+                category: "Crafted Coffee & Brews",
+                price: 210,
+                veg: true,
+                badge: "Refreshing",
+                desc: "18-hour slow-steeped single-estate cold brew poured over artisanal tonic water and dehydrated Valencia orange.",
+                img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                name: "Classic Vietnamese Shakerato",
+                category: "Crafted Coffee & Brews",
+                price: 195,
+                veg: true,
+                badge: "Guest Favorite",
+                desc: "Bold dark-roast decoction vigorously shaken over ice with sweetened condensed milk for a velvety crema.",
+                img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                name: "Smoked Burrata & Basil Margherita",
+                category: "Wood-Fired Pizza",
+                price: 395,
+                veg: true,
+                badge: "Chef's Pick",
+                desc: "48-hour fermented sourdough crust, San Marzano tomato passata, fresh creamy burrata, and cold-pressed olive oil.",
+                img: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                name: "Fiery Peri-Peri Chicken & Jalapeño Pizza",
+                category: "Wood-Fired Pizza",
+                price: 445,
+                veg: false,
+                badge: "Bestseller",
+                desc: "Char-grilled peri-peri chicken morsels, caramelized onions, pickled jalapeños, and aged mozzarella.",
+                img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                name: "Truffle Mushroom & Parmesan Fettuccine",
+                category: "Artisanal Pasta",
+                price: 365,
+                veg: true,
+                badge: "Rich & Creamy",
+                desc: "Al dente ribbon pasta tossed in roasted wild mushroom velouté, white truffle oil, and 24-month parmesan.",
+                img: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 7,
+                name: "Sun-Dried Tomato & Pesto Penne",
+                category: "Artisanal Pasta",
+                price: 340,
+                veg: true,
+                badge: "House Pesto",
+                desc: "Fresh sweet basil & pine-nut pesto swirled with cream, blistered cherry tomatoes, and toasted garlic focaccia.",
+                img: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 8,
+                name: "Crispy Herb Chicken Smash Burger",
+                category: "Gourmet Burgers & Wraps",
+                price: 310,
+                veg: false,
+                badge: "Hearty",
+                desc: "Buttermilk-brined crispy chicken breast, smoked cheddar, chipotle aioli, and dill pickles on a toasted brioche bun.",
+                img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 9,
+                name: "Chargrilled Paneer & Harissa Wrap",
+                category: "Gourmet Burgers & Wraps",
+                price: 265,
+                veg: true,
+                badge: "Light & Crisp",
+                desc: "Cottage cheese skewers glazed in smoky rose harissa, crunchy slaw, and mint yogurt wrapped in warm tortilla.",
+                img: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 10,
+                name: "Crispy Chicken Sidders & Truffle Fries",
+                category: "Momos & Small Plates",
+                price: 275,
+                veg: false,
+                badge: "Savedi Favorite",
+                desc: "Golden panko-crusted chicken tenders served alongside parmesan-dusted truffle fries and house garlic dip.",
+                img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 11,
+                name: "Pan-Seared Schezwan & Herb Momos",
+                category: "Momos & Small Plates",
+                price: 220,
+                veg: true,
+                badge: "Must Try",
+                desc: "Delicate hand-folded dumplings pan-seared to a crisp base, drizzled with roasted sesame and chili-garlic glaze.",
+                img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 12,
+                name: "Pesto Grilled Sourdough Sandwich",
+                category: "Momos & Small Plates",
+                price: 245,
+                veg: true,
+                badge: "All-Day Classic",
+                desc: "Artisanal multigrain sourdough layered with basil pesto, grilled zucchini, mozzarella, and caramelized onions.",
+                img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        const categories = [
+            "All Signatures",
+            "Crafted Coffee & Brews",
+            "Wood-Fired Pizza",
+            "Artisanal Pasta",
+            "Gourmet Burgers & Wraps",
+            "Momos & Small Plates"
+        ];
+
+        // State
+        let activeCategory = "All Signatures";
+        let vegOnly = false;
+        let orderMode = "Dine-In Table";
+        let tray = [
+            { id: 1, name: "Roasted Hazelnut Cortado", price: 185, qty: 1 },
+            { id: 4, name: "Smoked Burrata & Basil Margherita", price: 395, qty: 1 }
+        ];
+
+        // 2. Render Category Tabs & Menu Grid
+        function renderCategories() {
+            const container = document.getElementById('category-tabs');
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === activeCategory;
+                return `
+                    <button 
+                        onclick="selectCategory('${cat}')" 
+                        class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-300 ${
+                            isActive 
+                            ? 'bg-espresso text-sand shadow-md' 
+                            : 'bg-cream text-espresso/75 hover:bg-oak border border-espresso/10'
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderMenu();
+        }
+
+        function toggleVegFilter() {
+            vegOnly = !vegOnly;
+            const label = document.getElementById('veg-label');
+            const btn = document.getElementById('veg-toggle');
+            label.textContent = vegOnly ? "Show Pure Veg Only: On" : "Show Pure Veg Only: Off";
+            if (vegOnly) {
+                btn.classList.add('bg-sage/15', 'border-sage');
+            } else {
+                btn.classList.remove('bg-sage/15', 'border-sage');
+            }
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const filtered = menuData.filter(item => {
+                const catMatch = activeCategory === "All Signatures" || item.category === activeCategory;
+                const vegMatch = !vegOnly || item.veg;
+                return catMatch && vegMatch;
+            });
+
+            grid.innerHTML = filtered.map((item, idx) => `
+                <article style="animation-delay: ${idx * 45}ms" class="menu-item-enter rounded-3xl bg-cream border border-espresso/10 overflow-hidden hover:border-terracotta/50 hover:shadow-xl hover:shadow-espresso/5 transition-all duration-500 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-oak">
+                            <img 
+                                src="${item.img}" 
+                                onerror="this.src='https://placehold.co/600x400/EBE3D7/1E1916?text=${encodeURIComponent(item.name)}'"
+                                alt="${item.name}" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-editorial"
+                            >
+                            <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-espresso/85 backdrop-blur-xs text-sand text-[11px] font-medium">
+                                    ${item.badge}
+                                </span>
+                            </div>
+                            <!-- Veg / Non-Veg Symbol -->
+                            <div class="absolute top-3.5 right-3.5 w-6 h-6 rounded-md bg-cream/95 flex items-center justify-center shadow-xs" title="${item.veg ? 'Pure Vegetarian' : 'Contains Chicken/Egg'}">
+                                <span class="w-3.5 h-3.5 border ${item.veg ? 'border-green-700' : 'border-red-700'} flex items-center justify-center">
+                                    <span class="w-1.5 h-1.5 rounded-full ${item.veg ? 'bg-green-700' : 'bg-red-700'}"></span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 pb-4">
+                            <div class="flex items-start justify-between gap-3">
+                                <h3 class="font-serif text-2xl font-semibold text-espresso leading-snug group-hover:text-terracotta transition-colors">
+                                    ${item.name}
+                                </h3>
+                                <span class="font-sans font-bold text-base text-espresso shrink-0">₹${item.price}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-espresso/70 mt-2 leading-relaxed">
+                                ${item.desc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between">
+                        <span class="text-[11px] uppercase tracking-wider text-espresso/45 font-medium">${item.category.split('&')[0]}</span>
+                        <button 
+                            onclick="addToTray(${item.id})" 
+                            class="px-4 py-2 rounded-full bg-sand hover:bg-espresso text-espresso hover:text-sand border border-espresso/15 text-xs font-semibold transition-all duration-300 active:scale-95">
+                            + Add to Tray
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 3. Direct Order Tray Drawer Logic
+        function addToTray(id) {
+            const product = menuData.find(m => m.id === id);
+            if (!product) return;
+            const existing = tray.find(t => t.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                tray.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+            }
+            updateTrayUI();
+            showToast(`Added "${product.name}" to your tray`);
+        }
+
+        function updateQty(id, delta) {
+            const idx = tray.findIndex(t => t.id === id);
+            if (idx === -1) return;
+            tray[idx].qty += delta;
+            if (tray[idx].qty <= 0) {
+                tray.splice(idx, 1);
+            }
+            updateTrayUI();
+        }
+
+        function updateTrayUI() {
+            const totalItems = tray.reduce((acc, item) => acc + item.qty, 0);
+            const subtotal = tray.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+            document.getElementById('tray-count').textContent = totalItems;
+            document.getElementById('banner-tray-count').textContent = totalItems;
+            document.getElementById('tray-subtotal').textContent = `₹${subtotal}`;
+            document.getElementById('tray-total').textContent = `₹${subtotal}`;
+
+            const container = document.getElementById('tray-items');
+            if (tray.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 space-y-3">
+                        <p class="font-serif text-2xl text-espresso/60">Your table tray is empty</p>
+                        <p class="text-xs text-espresso/50">Explore our handcrafted brews & wood-fired plates to begin.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = tray.map(item => `
+                <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-sand/70 border border-espresso/10">
+                    <div>
+                        <h4 class="font-serif text-lg font-semibold text-espresso leading-tight">${item.name}</h4>
+                        <p class="text-xs text-espresso/65 mt-0.5">₹${item.price} × ${item.qty} = <strong class="text-espresso">₹${item.price * item.qty}</strong></p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-cream rounded-full px-2 py-1 border border-espresso/15">
+                        <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-full hover:bg-oak text-sm font-bold flex items-center justify-center">−</button>
+                        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                        <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-full hover:bg-oak text-sm font-bold flex items-center justify-center">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleTray() {
+            const drawer = document.getElementById('tray-drawer');
+            const backdrop = document.getElementById('tray-backdrop');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                backdrop.classList.remove('hidden');
+                setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+                drawer.classList.remove('translate-x-full');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('opacity-0');
+                setTimeout(() => backdrop.classList.add('hidden'), 300);
+            }
+        }
+
+        function setOrderMode(mode) {
+            orderMode = mode;
+            const dineBtn = document.getElementById('mode-dinein');
+            const pickBtn = document.getElementById('mode-pickup');
+            if (mode === 'Dine-In Table') {
+                dineBtn.className = "py-2 rounded-full bg-espresso text-sand transition-all";
+                pickBtn.className = "py-2 rounded-full text-espresso/70 hover:text-espresso transition-all";
+            } else {
+                pickBtn.className = "py-2 rounded-full bg-espresso text-sand transition-all";
+                dineBtn.className = "py-2 rounded-full text-espresso/70 hover:text-espresso transition-all";
+            }
+        }
+
+        function sendOrderToWhatsApp() {
+            if (tray.length === 0) {
+                showToast("Please add at least one item first");
+                return;
+            }
+            const lines = tray.map(i => `• ${i.qty}x ${i.name} (₹${i.price * i.qty})`).join('%0A');
+            const total = tray.reduce((acc, i) => acc + i.price * i.qty, 0);
+            const msg = `Hello Wood & Sand Cafe!%0AI'd like to place a *${orderMode}* order:%0A%0A${lines}%0A%0A*Estimated Total: ₹${total}*`;
+            window.open(`https://wa.me/919028376563?text=${msg}`, '_blank');
+        }
+
+        // 4. Interactive Atmosphere & Moments Switcher
+        const moods = {
+            morning: {
+                tag: "Sunlit Courtyard & Fresh Croissants",
+                title: "Golden morning light & the first espresso pull.",
+                desc: "Start your morning along Gulmohar Road with quiet acoustic playlists, warm sunlight filtering onto teak tables, and freshly steamed velvety flat whites paired with toasted artisanal sandwiches.",
+                pairing: "Roasted Hazelnut Cortado + Pesto Grilled Sourdough",
+                pairingIds: [1, 12],
+                img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85",
+                glow: "bg-terracotta/25"
+            },
+            afternoon: {
+                tag: "Quiet Corners • High-Speed Wi-Fi",
+                title: "Focused afternoons & slow-steeped cold brews.",
+                desc: "Designed for remote creatives, readers, and unhurried catch-ups. Settle into a comfortable oak booth with refreshing cold brew tonics and light sharing plates.",
+                pairing: "Wood & Sand Cold Brew Tonic + Pan-Seared Momos",
+                pairingIds: [2, 11],
+                img: "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=900&q=85",
+                glow: "bg-sage/25"
+            },
+            evening: {
+                tag: "Warm Amber Glow • Wood-Fired Oven",
+                title: "Candlelit evenings, sourdough crusts & conversation.",
+                desc: "As dusk settles over Savedi, our lighting softens into warm amber tones while blistered wood-fired pizzas and truffle pastas emerge fresh from the kitchen.",
+                pairing: "Smoked Burrata Margherita + Truffle Fettuccine",
+                pairingIds: [4, 6],
+                img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85",
+                glow: "bg-terracotta/35"
+            }
+        };
+
+        let currentMoodKey = 'morning';
+
+        function setMood(key) {
+            currentMoodKey = key;
+            const m = moods[key];
+            document.getElementById('mood-tag').textContent = m.tag;
+            document.getElementById('mood-title').textContent = m.title;
+            document.getElementById('mood-desc').textContent = m.desc;
+            document.getElementById('mood-pairing').textContent = m.pairing;
+            document.getElementById('mood-image').src = m.img;
+
+            const glow = document.getElementById('mood-glow');
+            glow.className = `absolute -top-24 right-10 w-[34rem] h-[34rem] rounded-full blur-3xl transition-all duration-700 pointer-events-none ${m.glow}`;
+
+            ['morning', 'afternoon', 'evening'].forEach(k => {
+                const btn = document.getElementById(`mood-btn-${k}`);
+                if (k === key) {
+                    btn.className = "mood-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 bg-terracotta text-white shadow";
+                } else {
+                    btn.className = "mood-btn px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 text-sand/70 hover:text-sand";
+                }
+            });
+        }
+
+        function addMoodPairing() {
+            const ids = moods[currentMoodKey].pairingIds;
+            ids.forEach(id => {
+                const product = menuData.find(m => m.id === id);
+                if (!product) return;
+                const existing = tray.find(t => t.id === id);
+                if (existing) existing.qty += 1;
+                else tray.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+            });
+            updateTrayUI();
+            showToast("Added curated mood pairing to your tray!");
+        }
+
+        // 5. Table Booking Modal & Form Handlers
+        function openBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleBookingSubmit(e, source) {
+            e.preventDefault();
+            if (source === 'modal') {
+                closeBookingModal();
+                showToast("Table request confirmed! Check WhatsApp for details.");
+            } else {
+                document.getElementById('inline-booking-form').classList.add('hidden');
+                document.getElementById('inline-booking-success').classList.remove('hidden');
+                showToast("Reservation logged at Wood & Sand Cafe!");
+            }
+        }
+
+        function resetInlineBooking() {
+            document.getElementById('inline-booking-form').reset();
+            document.getElementById('inline-booking-form').classList.remove('hidden');
+            document.getElementById('inline-booking-success').classList.add('hidden');
+        }
+
+        // 6. Pitch Mode Toggle for Client Presentation
+        function togglePitchMode() {
+            document.body.classList.toggle('pitch-active');
+            const active = document.body.classList.contains('pitch-active');
+            document.getElementById('pitch-btn-text').textContent = active ? "Pitch Mode: Active" : "Pitch Mode: Off";
+            const card = document.getElementById('pitch-card');
+            if (active) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        }
+
+        // 7. Toast Notification Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('translate-y-10', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+            }, 3000);
+        }
+
+        // 8. Scroll Reveal & Navbar Condensation on Window Load
+        window.onload = function () {
+            // Set default date to today for reservation form
+            const dateInput = document.getElementById('inline-date');
+            if (dateInput) {
+                dateInput.valueAsDate = new Date();
+            }
+
+            renderCategories();
+            renderMenu();
+            updateTrayUI();
+
+            // IntersectionObserver for smooth editorial reveals
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Navbar condense on scroll
+            const navbar = document.getElementById('navbar');
+            const navPill = document.getElementById('nav-pill');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    navbar.classList.remove('py-5');
+                    navbar.classList.add('py-3');
+                    navPill.classList.add('bg-cream/95', 'shadow-lg');
+                } else {
+                    navbar.classList.add('py-5');
+                    navbar.classList.remove('py-3');
+                    navPill.classList.remove('bg-cream/95', 'shadow-lg');
+                }
+            });
+        };
+    </script>
+</body>
+</html>

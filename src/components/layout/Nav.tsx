@@ -24,6 +24,10 @@ export function Nav() {
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
+  if (pathname?.startsWith("/demos")) {
+    return null;
+  }
+
   return (
     <>
       <nav

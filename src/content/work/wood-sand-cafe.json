@@ -1,0 +1,25 @@
+{
+  "slug": "wood-sand-cafe",
+  "title": "Wood & Sand Cafe",
+  "category": "Web Platform",
+  "year": 2026,
+  "client": "Wood & Sand Cafe · Savedi, Ahilyanagar",
+  "heroImage": "/previews/wood-sand-cafe.png",
+  "thumbnailImage": "/previews/wood-sand-cafe.png",
+  "emoji": "☕",
+  "color": "#F6F1EA",
+  "accentColor": "#C27D4B",
+  "tags": ["Editorial Design", "Interactive Menu", "Table Tray", "Concept"],
+  "badge": "Live Design",
+  "description": "A luxury editorial coffeehouse and wood-fired kitchen concept for Wood & Sand Cafe in Savedi, Ahilyanagar — built with an interactive filterable menu, zero-commission WhatsApp table tray, day-to-night atmosphere switcher, and Pitch Mode.",
+  "challenge": "Independent specialty cafes often send guests to generic link-trees or high-commission delivery apps that hide the tactile warmth of the space and cut into direct dine-in and takeaway margins.",
+  "solution": "Crafted an editorial web concept blending Cormorant Garamond and Plus Jakarta Sans over warm sand and espresso tones, featuring live open status, Pure Veg and category menu filtering, an interactive table tray with WhatsApp ordering, time-of-day mood previews, table booking, and an agency Pitch Mode.",
+  "outcomes": [
+    { "metric": "0%", "label": "Commission direct orders" },
+    { "metric": "3", "label": "Day-to-night mood views" },
+    { "metric": "Live", "label": "Interactive Pitch Mode" }
+  ],
+  "tech": ["HTML5", "Tailwind CSS", "Cormorant Garamond", "Plus Jakarta Sans", "Interactive JS"],
+  "demoUrl": "/demos/wood-sand-cafe",
+  "featured": true
+}

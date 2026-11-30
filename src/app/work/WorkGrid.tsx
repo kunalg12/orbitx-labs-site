@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import type { CaseStudy } from "@/types/work";
@@ -105,31 +106,70 @@ export function WorkGrid({ initialProjects }: { initialProjects: CaseStudy[] }) 
                   <div
                     style={{
                       height: "160px",
-                      background: `linear-gradient(135deg, color-mix(in srgb, ${project.accentColor} 18%, var(--color-bg-ink)) 0%, var(--color-bg-ink) 100%)`,
+                      background: project.thumbnailImage
+                        ? "var(--color-bg-ink)"
+                        : `linear-gradient(135deg, color-mix(in srgb, ${project.accentColor} 18%, var(--color-bg-ink)) 0%, var(--color-bg-ink) 100%)`,
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
                       position: "relative",
+                      overflow: "hidden",
                     }}
                   >
-                    <div
-                      style={{
-                        width: "56px",
-                        height: "56px",
-                        borderRadius: "15px",
-                        background: project.accentColor,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        fontSize: "20px",
-                        fontWeight: 700,
-                        color: "#FFFFFF",
-                        fontFamily: "var(--font-display)",
-                        boxShadow: `0 4px 16px ${project.accentColor}50`,
-                      }}
-                    >
-                      {project.title.slice(0, 2).toUpperCase()}
-                    </div>
+                    {project.thumbnailImage ? (
+                      <Image
+                        src={project.thumbnailImage}
+                        alt={`${project.title} preview`}
+                        fill
+                        sizes="(max-width: 900px) 50vw, 33vw"
+                        style={{
+                          objectFit: "cover",
+                          objectPosition: "top center",
+                        }}
+                      />
+                    ) : (
+                      <div
+                        style={{
+                          width: "56px",
+                          height: "56px",
+                          borderRadius: "15px",
+                          background: project.accentColor,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          fontSize: "20px",
+                          fontWeight: 700,
+                          color: "#FFFFFF",
+                          fontFamily: "var(--font-display)",
+                          boxShadow: `0 4px 16px ${project.accentColor}50`,
+                        }}
+                      >
+                        {project.title.slice(0, 2).toUpperCase()}
+                      </div>
+                    )}
+
+                    {project.badge && (
+                      <div
+                        style={{
+                          position: "absolute",
+                          top: "12px",
+                          left: "12px",
+                          padding: "4px 10px",
+                          borderRadius: "var(--radius-full)",
+                          background: "rgba(52, 199, 89, 0.88)",
+                          backdropFilter: "blur(12px)",
+                          fontSize: "10px",
+                          fontWeight: 700,
+                          color: "#FFFFFF",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "5px",
+                        }}
+                      >
+                        <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#FFFFFF" }} />
+                        {project.badge}
+                      </div>
+                    )}
 
                     <div
                       style={{

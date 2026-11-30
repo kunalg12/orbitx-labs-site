@@ -16,5 +16,7 @@ export interface CaseStudy {
   outcomes: { metric: string; label: string }[];
   tech: string[];
   url?: string;
+  demoUrl?: string;
+  badge?: string;
   featured: boolean;
 }

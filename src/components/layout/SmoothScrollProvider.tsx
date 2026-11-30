@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
@@ -9,7 +10,12 @@ export function SmoothScrollProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
+  const isDemoRoute = pathname?.startsWith("/demos") ?? false;
+
   useEffect(() => {
+    if (isDemoRoute) return;
+
     const lenis = new Lenis({
       autoRaf: false,       // CRITICAL: disable internal RAF — GSAP ticker drives it
       duration: 1.0,
@@ -31,7 +37,7 @@ export function SmoothScrollProvider({
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
-  }, []);
+  }, [isDemoRoute]);
 
   return <>{children}</>;
 }

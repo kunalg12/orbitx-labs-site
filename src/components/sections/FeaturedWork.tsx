@@ -404,6 +404,166 @@ export function FeaturedWork() {
             <ProjectCard key={p.slug} project={p} index={i + 1} />
           ))}
         </div>
+
+        {/* Interactive Design Concept Spotlight */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.5, ease: [0.25, 1, 0.5, 1] }}
+          className="apple-card concept-spotlight"
+          style={{
+            marginTop: "24px",
+            overflow: "hidden",
+            borderRadius: "var(--radius-2xl)",
+            display: "grid",
+            gridTemplateColumns: "1.15fr 1fr",
+            alignItems: "stretch",
+          }}
+        >
+          <div
+            style={{
+              position: "relative",
+              minHeight: "260px",
+              background: "#F6F1EA",
+              overflow: "hidden",
+            }}
+          >
+            <Image
+              src="/previews/wood-sand-cafe.png"
+              alt="Wood & Sand Cafe interactive luxury editorial design preview"
+              fill
+              sizes="(max-width: 900px) 100vw, 55vw"
+              style={{
+                objectFit: "cover",
+                objectPosition: "top center",
+                transition: "transform 400ms ease",
+              }}
+              className="preview-img"
+            />
+            <div
+              style={{
+                position: "absolute",
+                top: "14px",
+                left: "14px",
+                display: "flex",
+                gap: "6px",
+              }}
+            >
+              <span
+                style={{
+                  padding: "4px 10px",
+                  borderRadius: "var(--radius-full)",
+                  background: "rgba(0, 0, 0, 0.65)",
+                  backdropFilter: "blur(12px) saturate(180%)",
+                  fontSize: "11px",
+                  fontWeight: 600,
+                  color: "#FFFFFF",
+                }}
+              >
+                Design Concept
+              </span>
+              <span
+                style={{
+                  padding: "4px 9px",
+                  borderRadius: "var(--radius-full)",
+                  background: "rgba(52, 199, 89, 0.88)",
+                  backdropFilter: "blur(12px)",
+                  fontSize: "10px",
+                  fontWeight: 700,
+                  color: "#FFFFFF",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "4px",
+                }}
+              >
+                <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "#FFF" }} />
+                Interactive
+              </span>
+            </div>
+          </div>
+
+          <div
+            style={{
+              padding: "28px 32px",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+            }}
+          >
+            <div
+              style={{
+                fontSize: "12px",
+                color: "var(--color-text-muted)",
+                fontWeight: 500,
+                marginBottom: "6px",
+              }}
+            >
+              Wood & Sand Cafe · Savedi, Ahilyanagar · 2026
+            </div>
+
+            <h3
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "24px",
+                fontWeight: 700,
+                color: "var(--color-text-primary)",
+                letterSpacing: "-0.02em",
+                marginBottom: "10px",
+                lineHeight: 1.2,
+              }}
+            >
+              Luxury Editorial Cafe Redesign
+            </h3>
+
+            <p
+              style={{
+                fontSize: "14px",
+                color: "var(--color-text-secondary)",
+                lineHeight: 1.6,
+                marginBottom: "20px",
+              }}
+            >
+              Explore our live interactive hospitality concept featuring pure-veg and category menu filters, a zero-commission WhatsApp table tray, day-to-night mood switcher, and agency Pitch Mode.
+            </p>
+
+            <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", marginBottom: "22px" }}>
+              {["Editorial UI", "Interactive Menu", "Table Tray", "Pitch Mode"].map((tag) => (
+                <span
+                  key={tag}
+                  style={{
+                    fontSize: "11px",
+                    fontWeight: 500,
+                    padding: "3px 9px",
+                    borderRadius: "var(--radius-sm)",
+                    background: "color-mix(in srgb, var(--color-bg-surface) 80%, transparent)",
+                    color: "var(--color-text-secondary)",
+                    border: "1px solid var(--color-border)",
+                  }}
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+              <Link
+                href="/demos/wood-sand-cafe"
+                className="btn-apple-primary"
+                style={{ fontSize: "13px", padding: "10px 18px" }}
+              >
+                Launch Live Design ↗
+              </Link>
+              <Link
+                href="/work/wood-sand-cafe"
+                className="btn-apple-secondary"
+                style={{ fontSize: "13px", padding: "10px 16px" }}
+              >
+                Case Study
+              </Link>
+            </div>
+          </div>
+        </motion.div>
       </div>
 
       <style>{`
@@ -412,6 +572,7 @@ export function FeaturedWork() {
         }
         @media (max-width: 900px) {
           .work-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 18px !important; }
+          .concept-spotlight { grid-template-columns: 1fr !important; }
         }
         @media (max-width: 640px) {
           .work-grid { grid-template-columns: 1fr !important; }

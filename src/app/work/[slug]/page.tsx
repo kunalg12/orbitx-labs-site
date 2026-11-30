@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { getAllWork, getWorkBySlug } from "@/lib/work";
 import type { Metadata } from "next";
@@ -167,6 +168,62 @@ export default async function CaseStudyPage({ params }: Props) {
         }}
       >
         <div className="container">
+          {(work.heroImage || work.thumbnailImage) && (
+            <div
+              style={{
+                marginBottom: "56px",
+                borderRadius: "var(--radius-2xl)",
+                overflow: "hidden",
+                border: "1px solid var(--color-border)",
+                background: "var(--color-bg-surface)",
+                boxShadow: "var(--shadow-raised)",
+              }}
+            >
+              <div
+                style={{
+                  position: "relative",
+                  width: "100%",
+                  aspectRatio: "16 / 8.5",
+                  background: "var(--color-bg-ink)",
+                }}
+              >
+                <Image
+                  src={work.heroImage || work.thumbnailImage!}
+                  alt={`${work.title} preview`}
+                  fill
+                  sizes="(max-width: 1200px) 100vw, 1200px"
+                  style={{ objectFit: "cover", objectPosition: "top center" }}
+                  priority
+                />
+              </div>
+              {work.demoUrl && (
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "16px",
+                    flexWrap: "wrap",
+                    padding: "16px 24px",
+                    borderTop: "1px solid var(--color-border)",
+                    background: "var(--color-bg-surface)",
+                  }}
+                >
+                  <div style={{ fontSize: "14px", color: "var(--color-text-secondary)" }}>
+                    Interactive prototype hosted on OrbitX Labs — test menu filters, table tray, and Pitch Mode.
+                  </div>
+                  <Link
+                    href={work.demoUrl}
+                    className="btn-apple-primary"
+                    style={{ fontSize: "13px", padding: "9px 18px" }}
+                  >
+                    Launch interactive design →
+                  </Link>
+                </div>
+              )}
+            </div>
+          )}
+
           <div
             style={{
               display: "grid",
@@ -268,6 +325,25 @@ export default async function CaseStudyPage({ params }: Props) {
 
           {/* CTA row */}
           <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
+            {work.demoUrl && (
+              <Link
+                href={work.demoUrl}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  padding: "12px 24px",
+                  background: work.accentColor,
+                  color: "#fff",
+                  borderRadius: "9999px",
+                  fontSize: "14px",
+                  fontWeight: 600,
+                  textDecoration: "none",
+                }}
+              >
+                Open interactive design →
+              </Link>
+            )}
             {work.url && (
               <a
                 href={work.url}
