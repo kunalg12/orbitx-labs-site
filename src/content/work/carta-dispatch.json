@@ -1,0 +1,25 @@
+{
+  "slug": "carta-dispatch",
+  "title": "The Carta Dispatch",
+  "category": "Web Platform",
+  "year": 2026,
+  "client": "Carta Roast & Table · Ahilyanagar & Pune",
+  "heroImage": "/previews/carta-dispatch.png",
+  "thumbnailImage": "/previews/carta-dispatch.png",
+  "emoji": "🗞️",
+  "color": "#F6F2E9",
+  "accentColor": "#A55336",
+  "tags": ["Broadsheet UI", "Menu Ledger", "Order Slip", "Concept"],
+  "badge": "Live Design",
+  "description": "A broadsheet newspaper editorial concept for Carta Roast & Table in Ahilyanagar & Pune — featuring a cycling lead-essay dispatch, filterable roast & table ledger with a live order slip for WhatsApp pre-orders, neighborhood room booking, and Pitch Mode HUD.",
+  "challenge": "Independent specialty roasteries often look indistinguishable when forced into generic POS menus or square grid templates that strip out storytelling and brand recall.",
+  "solution": "Crafted an ink-on-newsprint broadsheet publication pairing Playfair Display, Newsreader, and JetBrains Mono with interactive dispatch essays, a ledger-style menu with a live WhatsApp order slip, instant table reservations, and a multi-step Pitch Mode HUD.",
+  "outcomes": [
+    { "metric": "3", "label": "Rotating editorial dispatches" },
+    { "metric": "Live", "label": "Menu ledger & order slip" },
+    { "metric": "2 Cities", "label": "Ahilyanagar & Pune rooms" }
+  ],
+  "tech": ["HTML5", "CSS Grid", "Playfair Display", "Newsreader", "Interactive JS"],
+  "demoUrl": "/demos/carta-dispatch",
+  "featured": true
+}

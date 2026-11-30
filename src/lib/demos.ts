@@ -72,6 +72,15 @@ export const DESIGN_DEMOS: DesignDemo[] = [
     badge: "Concept Design",
     frameBackground: "#FAF6F0",
   },
+  {
+    slug: "carta-dispatch",
+    title: "The Carta Dispatch",
+    subtitle: "Broadsheet Roastery & Dining Room · Ahilyanagar & Pune",
+    htmlPath: "/designs/carta-dispatch.html",
+    caseStudyPath: "/work/carta-dispatch",
+    badge: "Concept Design",
+    frameBackground: "#F6F2E9",
+  },
 ];
 
 export function getDesignDemo(slug: string): DesignDemo | null {

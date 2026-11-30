@@ -182,6 +182,17 @@ const conceptShowcases = [
     frameBg: "#FAF6F0",
     demoHref: "/demos/lumina-botanicals",
   },
+  {
+    slug: "carta-dispatch",
+    subtitle: "Carta Roast & Table · Ahilyanagar & Pune · 2026",
+    title: "The Carta Dispatch Broadsheet",
+    description:
+      "Explore a broadsheet editorial roastery concept with cycling lead essays, a filterable roast & dining ledger, live WhatsApp order slip, table reservations, and Pitch Mode HUD.",
+    tags: ["Broadsheet UI", "Menu Ledger", "Order Slip", "Pitch Mode"],
+    preview: "/previews/carta-dispatch.png",
+    frameBg: "#F6F2E9",
+    demoHref: "/demos/carta-dispatch",
+  },
 ];
 
 function ProjectCard({ project, index }: { project: (typeof projects)[0]; index: number }) {
